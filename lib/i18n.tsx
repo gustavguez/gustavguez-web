@@ -77,7 +77,7 @@ export const DICT = {
       p: [
         <>I’m a software developer in Uruguay and I’ve been building products for <strong>more than 17 years</strong>. I’m a partner at Solcre, Dendra and Bloque, where we make software, artificial intelligence, brands and websites.</>,
         <>I started with PHP and Node, and I’ve worked with Angular since its early days. Today I’m all in on <strong>artificial intelligence</strong>.</>,
-        <>I’ve always liked teaching. I gave technical talks for years, and now I want to take that habit further: <strong>explain things clearly, without losing rigor</strong>, for people who are starting out and for people who already code.</>,
+        <>I’ve always liked teaching. I gave technical talks for years and today I organize <a href="https://www.meetup.com/angular-mvd/" target="_blank" rel="noopener noreferrer">Angular MVD</a>, the Angular community in Uruguay. Now I want to take that habit further: <strong>explain things clearly, without losing rigor</strong>, for people who are starting out and for people who already code.</>,
       ],
       pLong: 'I don’t know everything, and I say so. What I share, I’ve tried first: if something failed, you’ll see that too.',
       more: 'More about me', talks: 'Past talks', yt: 'Watch on YouTube ↗', ytShort: '▶ Watch on YouTube', slides: '↓ Download slides',
@@ -174,7 +174,7 @@ export const DICT = {
       p: [
         <>Soy desarrollador de software en Uruguay y hace <strong>más de 17 años</strong> que construyo productos. Soy socio en Solcre, Dendra y Bloque, donde hacemos software, inteligencia artificial, marcas y sitios web.</>,
         <>Arranqué con PHP y Node, y trabajo con Angular desde sus inicios. Hoy estoy metido de lleno en la <strong>inteligencia artificial</strong>.</>,
-        <>Siempre me gustó enseñar. Di charlas técnicas durante años y ahora quiero llevar esa costumbre más lejos: <strong>explicar con claridad, sin perder rigor</strong>, para quien empieza y para quien ya programa.</>,
+        <>Siempre me gustó enseñar. Di charlas técnicas durante años y hoy organizo <a href="https://www.meetup.com/angular-mvd/" target="_blank" rel="noopener noreferrer">Angular MVD</a>, la comunidad de Angular en Uruguay. Ahora quiero llevar esa costumbre más lejos: <strong>explicar con claridad, sin perder rigor</strong>, para quien empieza y para quien ya programa.</>,
       ],
       pLong: 'No sé todo, y lo digo. Lo que comparto lo probé antes: si algo falló, también lo vas a ver.',
       more: 'Más sobre mí', talks: 'Charlas anteriores', yt: 'Ver en YouTube ↗', ytShort: '▶ Ver en YouTube', slides: '↓ Descargar diapositivas',

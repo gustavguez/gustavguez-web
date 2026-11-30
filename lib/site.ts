@@ -28,6 +28,11 @@ export const COMPANIES = [
   { name: 'Bloque', url: 'https://www.bloque.com.uy/', role: { en: 'Partner', es: 'Socio' } as T, logo: '/img/companies/bloque.svg', logoMono: true, logoH: 36, logoW: 36, desc: { en: 'Boutique web design and development studio. We make websites, apps, SEO and e-commerce for companies that can’t afford to look improvised online.', es: 'Estudio boutique de diseño y desarrollo web. Hacemos sitios, apps, SEO y e-commerce para empresas que no pueden verse improvisadas en internet.' } as T },
 ];
 
+// Comunidades que organizo. Se muestran debajo de las empresas, en una tarjeta aparte (no van al footer).
+export const COMMUNITIES = [
+  { name: 'Angular MVD', url: 'https://www.meetup.com/angular-mvd/', role: { en: 'Organizer', es: 'Organizador' } as T, logo: '/img/companies/angular-mvd.png', logoH: 40, logoW: 36, desc: { en: 'The Angular community in Uruguay. Meetups and talks to share what we learn building with Angular.', es: 'La comunidad de Angular en Uruguay. Meetups y charlas para compartir lo que aprendemos construyendo con Angular.' } as T },
+];
+
 // Redes del footer. Mientras la URL esté vacía se muestran en gris como «pronto».
 export const SOCIAL = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gustavguez' },

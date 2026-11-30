@@ -175,6 +175,8 @@ nav.main a.btn,nav.main a.btn:hover{color:var(--accent-ink)}
 /* sobre mí */
 .about{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,80px)}
 .about .txt{display:grid;gap:18px;font-size:18px;color:var(--muted);max-width:60ch}
+.about .txt a{color:var(--accent);text-decoration:none;font-weight:600}
+.about .txt a:hover{text-decoration:underline}
 .about .txt strong{color:var(--fg);font-weight:600}
 @media (max-width:860px){.about{grid-template-columns:1fr}}
 
@@ -267,6 +269,14 @@ aside.side{display:grid;gap:18px;align-content:start;position:sticky;top:96px}
 .xp-logo img{display:block;max-width:100%}
 .xp-logo-mono{display:block;max-width:100%;background:var(--fg);-webkit-mask:no-repeat left center/contain;mask:no-repeat left center/contain}
 @media (max-width:860px){.xp{grid-template-columns:1fr}}
+.xp-community{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:18px 22px;background:var(--surface);display:flex;align-items:center;gap:18px}
+.xp-community-logo{flex:none;display:flex}
+.xp-community-logo img{display:block}
+.xp-community-txt{display:grid;gap:4px;flex:1;min-width:0}
+.xp-community-txt h3{margin:0}
+.xp-community-txt p{color:var(--muted);font-size:15px;margin:0}
+.xp-community .co-link{flex:none}
+@media (max-width:860px){.xp-community{flex-wrap:wrap;align-items:flex-start;padding:22px}.xp-community-txt{flex-basis:calc(100% - 54px)}.xp-community .co-link{flex-basis:100%}}
 .ch-stage{display:grid;grid-template-columns:260px 1fr;gap:28px;padding-block:32px;border-bottom:1px solid var(--line)}
 .ch-eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;min-width:0}
 .ch-eps div{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
