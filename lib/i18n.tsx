@@ -1,0 +1,221 @@
+// Idiomas del sitio. Inglés es el principal y vive en la raíz (/, /projects/...).
+// Español vive bajo /es/ (/es/, /es/projects/...). Las URLs son las mismas, solo cambia el prefijo.
+
+export const LOCALES = ['en', 'es'] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = 'en';
+
+// Un texto en los dos idiomas. Se usa en lib/site.ts para los datos editables.
+export type T = { en: string; es: string };
+
+// Ruta en un idioma: lp('es', '/projects/') → '/es/projects/'.
+export const lp = (loc: Locale, path: string) => (loc === DEFAULT_LOCALE ? path : `/${loc}${path === '/' ? '/' : path}`);
+
+// Le saca el prefijo de idioma a una ruta: '/es/blog/' → '/blog/'.
+export const stripLocale = (path: string) => path.replace(/^\/es(?=\/|$)/, '') || '/';
+
+export const localeOf = (path: string): Locale => (/^\/es(\/|$)/.test(path) ? 'es' : 'en');
+
+// Formato de fechas y Open Graph por idioma.
+export const INTL: Record<Locale, string> = { en: 'en-US', es: 'es-UY' };
+export const OG_LOCALE: Record<Locale, string> = { en: 'en_US', es: 'es_UY' };
+
+// Todos los textos fijos de la interfaz. Los textos largos de contenido están en content/ (Markdown).
+export const DICT = {
+  en: {
+    role: 'Software developer',
+    description: 'Gustavo Rodríguez, software developer in Uruguay. I learn, build and share what I find along the way.',
+    homeTitle: 'Gustavo Rodríguez · Software developer in Uruguay',
+    ogAlt: 'Gustavo Rodríguez, software developer in Uruguay',
+    ogImage: '/img/og-default-en.jpg',
+    tagline: 'Learn. Understand. Build.',
+    lang: { label: 'Language', en: 'EN', es: 'ES', switchTo: 'Leer en español', current: 'English' },
+    nav: { home: 'Home', paths: 'Paths', channel: 'The channel', projects: 'Projects', blog: 'Blog', about: 'About', cta: 'See projects', menu: 'Menu', homeAria: 'gustavguez, home' },
+    hero: {
+      h1: ['Learn.', 'Understand.', 'Build'],
+      intro: <>I’m Gustavo Rodríguez. I’ve been building software for more than <strong>17 years</strong>, and I still love exploring new technologies, figuring out how they work and <strong>sharing what I learn</strong>.</>,
+      ctaProjects: 'See my projects', ctaAbout: 'About me', ctaPath: 'Pick your path', ctaWho: 'Get to know me',
+      photoAlt: 'Gustavo Rodríguez smiling, portrait on a dark background',
+      hola: 'hi!', rec: 'REC · channel', term: '$ python agent.py', building: 'building', note: ['always', 'trying things'],
+      tag: 'years building software',
+      ticker: ['Pseudocode', 'HTTP', 'APIs', 'Git', 'Tokens', 'Context', 'Validation', 'Agents', 'MCP', 'Python', 'TypeScript', 'Angular', 'React', 'Node', 'Cost and latency'],
+    },
+    home: {
+      ecoEyebrow: 'Ecosystem', ecoH: 'It all starts with a good guide.', ecoLede: 'Four pieces, all free, made to go through in order or one at a time.',
+      eco: [
+        { t: 'Paths', p: 'Ordered routes, from how code thinks to building agents. You know what to watch first and what comes next.', go: 'SEE THE PATHS' },
+        { t: 'The channel', p: 'Video lessons, free on YouTube, with the repository for every episode.', go: 'SEE THE CHANNEL' },
+        { t: 'Newsletter', p: 'One email when there’s something new, with its repository. No filler.', go: 'GET NOTIFIED' },
+        { t: 'Talks', p: 'Technical talks on Angular between 2020 and 2022, and what comes next.', go: 'SEE THE TALKS' },
+      ],
+      soon: 'COMING SOON',
+      principlesEyebrow: 'What you’ll get in every lesson',
+      quote: <>I show you what I <em>do</em>, not what I say I know.</>,
+      principles: [
+        { dt: 'Code that runs', dd: 'Every lesson comes with its repository and the version of every tool I used.' },
+        { dt: 'Failures in plain sight', dd: 'What goes wrong teaches more than what goes right, so I show that too.' },
+        { dt: 'Numbers, not adjectives', dd: 'Cost, time and errors, measured. If it can’t be measured, it isn’t promised.' },
+        { dt: 'With judgment', dd: 'If I don’t know something, I say so and look into it. Clear explanations without losing technical rigor.' },
+      ],
+      forEyebrow: 'Who it’s for', forH: 'A place with a defined audience, on purpose.',
+      forYes: 'It’s for you if…', forNo: 'It’s not for you if…',
+      yes: ['You’re starting from zero and want to understand how code thinks.', 'You already code and want to go deeper, with fundamentals and judgment.', 'You use AI and want to understand what happens underneath, or be able to check what it does for you.'],
+      no: ['You’re looking for shortcuts to automate everything without understanding it.', 'You want promises of easy money or a guaranteed job.', 'You’re into tricks without fundamentals.'],
+      nowEyebrow: 'Under construction, in the open', nowH: 'What I’m building right now.',
+      projEyebrow: 'Personal projects', projH: 'Things I build to learn.',
+      projLede: 'My own projects, separate from the companies. Each one has its page, its status and the blog posts that tell how it’s going.',
+      blogEyebrow: 'From the blog', blogH: 'What I’ve been writing.', blogAll: 'See all posts',
+    },
+    routes: {
+      eyebrow: 'Learning paths', h: 'The paths are on their way.',
+      lede: 'I’m preparing ordered paths, from how code thinks to building agents. In the meantime, what I’m learning is on the blog and in the projects.',
+      soon: 'Coming soon', req: 'Prerequisite', go: 'SEE PATH', branch: 'Branch · cross-cutting',
+      branchH: 'Real projects, one a month', branchP: 'What you learn on the line, applied to cases with a repo, versions and numbers.', branchGo: 'SEE PROJECTS',
+    },
+    about: {
+      eyebrow: 'About me', h: 'Hi, I’m Gus.',
+      p: [
+        <>I’m a software developer in Uruguay and I’ve been building products for <strong>more than 17 years</strong>. I’m a partner at Solcre, Dendra and Bloque, where we make software, artificial intelligence, brands and websites.</>,
+        <>I started with PHP and Node, and I’ve worked with Angular since its early days. Today I’m all in on <strong>artificial intelligence</strong>.</>,
+        <>I’ve always liked teaching. I gave technical talks for years, and now I want to take that habit further: <strong>explain things clearly, without losing rigor</strong>, for people who are starting out and for people who already code.</>,
+      ],
+      pLong: 'I don’t know everything, and I say so. What I share, I’ve tried first: if something failed, you’ll see that too.',
+      more: 'More about me', talks: 'Past talks', yt: 'Watch on YouTube ↗', ytShort: '▶ Watch on YouTube', slides: '↓ Download slides',
+      watchAria: (t: string) => `Watch the video of ${t}`,
+      metaTitle: 'About me',
+      metaDesc: 'Gustavo Rodríguez, software developer in Uruguay with more than 17 years building products. Partner at Solcre, Dendra and Bloque. Angular talks.',
+    },
+    certs: {
+      eyebrow: 'Certifications', h: 'I learn, I build, and I certify it.',
+      lede: 'Experience shows in what you build. Certifications back it up, and there’s always a next one.',
+      soonTitle: (n: string) => `${n}: coming soon`, lockedAlt: (n: string) => `${n}, still locked`,
+      gridH: 'What backs up the experience.', gridLede: 'Official certifications, verifiable on Credly.', verify: 'Verify ↗',
+    },
+    xp: { eyebrow: 'Experience', h: 'Companies where I build.', lede: 'The companies back up the experience. The personal projects show the curiosity.' },
+    news: {
+      eyebrow: 'One email when there’s something new', h: 'I’ll let you know when there’s something new to read.',
+      lede: 'A new post or progress on a project. No filler.', ok: 'Done! You’re on the list. I’ll write when there’s something new.',
+      honeypot: 'Don’t fill this in:', emailLabel: 'Your email', placeholder: 'you@email.com',
+      soon: 'Coming soon', sending: 'Sending…', submit: 'Notify me', error: 'It couldn’t be sent. Try again in a bit.',
+    },
+    footer: { companies: 'Companies', paths: 'Paths', elsewhere: 'Elsewhere', about: 'About me', channel: 'The channel', projects: 'Projects', blog: 'Blog', newsletter: 'Newsletter' },
+    blog: {
+      metaDesc: 'Gustavo Rodríguez’s blog: notes on what I learn and build as a software developer, with the code, the mistakes and the numbers.',
+      h: 'Notes on what I learn and build.', lede: 'Short posts: the code, the mistakes and the numbers that don’t fit in a video.',
+      filter: 'Filter by topic', all: 'All', example: 'Example', exampleLong: 'Example post', read: 'READ →',
+      empty: <>I’m writing the first post and it’ll be up soon. If you want to know when it’s out, <a href="#aviso">sign up here</a>.</>,
+      home: 'Home', project: 'Project', helpful: 'Was it useful?', helpfulP: 'One email when I publish something new, no filler.', notify: 'Notify me',
+      next: 'Next post', reading: 'read', draft: 'Draft', onlySpanish: 'This post is only available in Spanish for now.', rss: (n: string) => `${n} blog`,
+    },
+    projects: {
+      metaDesc: 'Gustavo Rodríguez’s personal projects: what I build on my own to learn, with a log of every version.',
+      eyebrow: 'Personal projects', h: 'What I build on my own.',
+      lede: 'My own projects, separate from the companies. Each one has its page, its status and the blog posts that tell how it’s going.',
+      see: 'SEE PROJECT →', personal: 'Personal project', status: 'Status', since: 'Since', stack: 'Stack', log: 'Log',
+      learned: 'What I learned along the way', links: 'Links', follow: 'Follow the project', followP: 'One email when there’s progress, no filler.',
+      open: (l: string) => `Open ${l}`,
+    },
+    soon: { eyebrow: 'Coming soon', h: 'This isn’t open yet.', lede: 'The paths and the channel are on their way. For now you can see what I’m working on.', projects: 'See projects', home: 'Back home', title: 'Coming soon' },
+    notFound: { eyebrow: 'Error 404', h: 'This page doesn’t exist.', lede: 'The link may be old or mistyped.', home: 'Back home', projects: 'See projects' },
+    copy: { copy: 'Copy', copied: 'Copied', fallback: 'Select and copy' },
+  },
+  es: {
+    role: 'Desarrollador de software',
+    description: 'Gustavo Rodríguez, desarrollador de software en Uruguay. Aprendo, construyo y comparto lo que descubro.',
+    homeTitle: 'Gustavo Rodríguez · Desarrollador de software en Uruguay',
+    ogAlt: 'Gustavo Rodríguez, desarrollador de software en Uruguay',
+    ogImage: '/img/og-default.jpg',
+    tagline: 'Aprender. Entender. Construir.',
+    lang: { label: 'Idioma', en: 'EN', es: 'ES', switchTo: 'Read in English', current: 'Español' },
+    nav: { home: 'Inicio', paths: 'Recorridos', channel: 'El canal', projects: 'Proyectos', blog: 'Blog', about: 'Sobre mí', cta: 'Ver proyectos', menu: 'Menú', homeAria: 'gustavguez, inicio' },
+    hero: {
+      h1: ['Aprender.', 'Entender.', 'Construir'],
+      intro: <>Soy Gustavo Rodríguez. Hace más de <strong>17 años</strong> que desarrollo software y sigo disfrutando de explorar tecnologías nuevas, entender cómo funcionan y <strong>compartir lo que aprendo</strong>.</>,
+      ctaProjects: 'Ver mis proyectos', ctaAbout: 'Sobre mí', ctaPath: 'Elegí tu recorrido', ctaWho: 'Conocé quién soy',
+      photoAlt: 'Gustavo Rodríguez sonriendo, retrato sobre fondo oscuro',
+      hola: '¡hola!', rec: 'REC · canal', term: '$ python agente.py', building: 'construyendo', note: ['siempre', 'probando cosas'],
+      tag: 'años construyendo software',
+      ticker: ['Pseudocódigo', 'HTTP', 'APIs', 'Git', 'Tokens', 'Contexto', 'Validación', 'Agentes', 'MCP', 'Python', 'TypeScript', 'Angular', 'React', 'Node', 'Costos y latencia'],
+    },
+    home: {
+      ecoEyebrow: 'Ecosistema', ecoH: 'Todo parte de una buena guía.', ecoLede: 'Cuatro piezas, todas gratis, pensadas para recorrerse en orden o de a una.',
+      eco: [
+        { t: 'Recorridos', p: 'Rutas ordenadas, de cómo piensa el código a construir agentes. Sabés qué ver primero y qué después.', go: 'VER LOS RECORRIDOS' },
+        { t: 'El canal', p: 'Las clases en video, gratis en YouTube, con el repositorio de cada episodio.', go: 'VER EL CANAL' },
+        { t: 'Newsletter', p: 'Un correo cuando hay algo nuevo, con su repositorio. Sin relleno.', go: 'RECIBIR EL AVISO' },
+        { t: 'Charlas', p: 'Charlas técnicas sobre Angular entre 2020 y 2022, y lo que viene.', go: 'VER LAS CHARLAS' },
+      ],
+      soon: 'PRÓXIMAMENTE',
+      principlesEyebrow: 'Lo que vas a ver en cada clase',
+      quote: <>Te muestro lo que <em>hago</em>, no lo que digo que sé.</>,
+      principles: [
+        { dt: 'Código que corre', dd: 'Cada clase trae su repositorio y la versión de cada herramienta que usé.' },
+        { dt: 'Las fallas a la vista', dd: 'Lo que sale mal enseña más que lo que sale bien, así que también lo muestro.' },
+        { dt: 'Números, no adjetivos', dd: 'Costo, tiempo y errores medidos. Si no se puede medir, no se promete.' },
+        { dt: 'Con criterio', dd: 'Si no sé algo, lo digo y lo investigo. Explicaciones claras sin perder rigor técnico.' },
+      ],
+      forEyebrow: 'Para quién es', forH: 'Un lugar con público definido, a propósito.',
+      forYes: 'Es para vos si…', forNo: 'No es para vos si…',
+      yes: ['Empezás de cero y querés entender cómo piensa el código.', 'Ya programás y querés profundizar con fundamentos y criterio.', 'Usás IA y querés entender qué pasa por debajo, o poder validar lo que hace por vos.'],
+      no: ['Buscás atajos para automatizarlo todo sin entenderlo.', 'Querés promesas de dinero fácil o empleo garantizado.', 'Te interesan trucos sin fundamentos.'],
+      nowEyebrow: 'En construcción, a la vista', nowH: 'Lo que estoy armando ahora.',
+      projEyebrow: 'Proyectos personales', projH: 'Cosas que construyo para aprender.',
+      projLede: 'Proyectos propios, separados de las empresas. Cada uno tiene su página, su estado y los artículos del blog que cuentan cómo avanza.',
+      blogEyebrow: 'Del blog', blogH: 'Lo que voy escribiendo.', blogAll: 'Ver todos los artículos',
+    },
+    routes: {
+      eyebrow: 'Recorridos de aprendizaje', h: 'Los recorridos se vienen.',
+      lede: 'Estoy preparando recorridos ordenados, de cómo piensa el código a construir agentes. Mientras tanto, lo que voy aprendiendo está en el blog y en los proyectos.',
+      soon: 'Próximamente', req: 'Requisito', go: 'VER RECORRIDO', branch: 'Ramal · transversal',
+      branchH: 'Proyectos reales, uno por mes', branchP: 'Lo que se aprende en la línea, aplicado a casos con repo, versiones y cifras.', branchGo: 'VER PROYECTOS',
+    },
+    about: {
+      eyebrow: 'Sobre mí', h: 'Hola, soy Gus.',
+      p: [
+        <>Soy desarrollador de software en Uruguay y hace <strong>más de 17 años</strong> que construyo productos. Soy socio en Solcre, Dendra y Bloque, donde hacemos software, inteligencia artificial, marcas y sitios web.</>,
+        <>Arranqué con PHP y Node, y trabajo con Angular desde sus inicios. Hoy estoy metido de lleno en la <strong>inteligencia artificial</strong>.</>,
+        <>Siempre me gustó enseñar. Di charlas técnicas durante años y ahora quiero llevar esa costumbre más lejos: <strong>explicar con claridad, sin perder rigor</strong>, para quien empieza y para quien ya programa.</>,
+      ],
+      pLong: 'No sé todo, y lo digo. Lo que comparto lo probé antes: si algo falló, también lo vas a ver.',
+      more: 'Más sobre mí', talks: 'Charlas anteriores', yt: 'Ver en YouTube ↗', ytShort: '▶ Ver en YouTube', slides: '↓ Descargar diapositivas',
+      watchAria: (t: string) => `Ver el video de ${t}`,
+      metaTitle: 'Sobre mí',
+      metaDesc: 'Gustavo Rodríguez, desarrollador de software en Uruguay con más de 17 años construyendo productos. Socio en Solcre, Dendra y Bloque. Charlas de Angular.',
+    },
+    certs: {
+      eyebrow: 'Certificaciones', h: 'Aprendo, construyo y lo certifico.',
+      lede: 'La experiencia se demuestra construyendo. Las certificaciones lo validan, y siempre hay una próxima.',
+      soonTitle: (n: string) => `${n}: próximamente`, lockedAlt: (n: string) => `${n}, por desbloquear`,
+      gridH: 'Lo que respalda la experiencia.', gridLede: 'Certificaciones oficiales, verificables en Credly.', verify: 'Verificar ↗',
+    },
+    xp: { eyebrow: 'Experiencia', h: 'Empresas donde construyo.', lede: 'Las empresas respaldan la experiencia. Los proyectos personales muestran la curiosidad.' },
+    news: {
+      eyebrow: 'Un correo cuando hay algo nuevo', h: 'Te aviso cuando haya algo nuevo para leer.',
+      lede: 'Un artículo nuevo o un avance de un proyecto. Sin relleno.', ok: '¡Listo! Te anoté. Te escribo cuando haya algo nuevo.',
+      honeypot: 'No completes esto:', emailLabel: 'Tu email', placeholder: 'tu@email.com',
+      soon: 'Muy pronto', sending: 'Enviando…', submit: 'Avisame', error: 'No se pudo enviar. Probá de nuevo en un rato.',
+    },
+    footer: { companies: 'Trayectoria empresarial', paths: 'Recorridos', elsewhere: 'En otros lados', about: 'Sobre mí', channel: 'El canal', projects: 'Proyectos', blog: 'Blog', newsletter: 'Newsletter' },
+    blog: {
+      metaDesc: 'El blog de Gustavo Rodríguez: notas de lo que aprendo y construyo como desarrollador de software, con el código, los errores y los números.',
+      h: 'Notas de lo que aprendo y construyo.', lede: 'Artículos cortos: el código, los errores y los números que no entran en un video.',
+      filter: 'Filtrar por tema', all: 'Todos', example: 'Ejemplo', exampleLong: 'Artículo de ejemplo', read: 'LEER →',
+      empty: <>Estoy escribiendo el primer artículo y en breve lo subo. Si querés enterarte cuando salga, <a href="#aviso">anotate acá</a>.</>,
+      home: 'Inicio', project: 'Proyecto', helpful: '¿Te sirvió?', helpfulP: 'Un correo cuando publico algo nuevo, sin relleno.', notify: 'Avisame',
+      next: 'Siguiente artículo', reading: 'de lectura', draft: 'Borrador', onlySpanish: '', rss: (n: string) => `Blog de ${n}`,
+    },
+    projects: {
+      metaDesc: 'Proyectos personales de Gustavo Rodríguez: lo que construyo por mi cuenta para aprender, con la bitácora de cada versión.',
+      eyebrow: 'Proyectos personales', h: 'Lo que construyo por mi cuenta.',
+      lede: 'Proyectos propios, separados de las empresas. Cada uno tiene su página, su estado y los artículos del blog que cuentan cómo avanza.',
+      see: 'VER PROYECTO →', personal: 'Proyecto personal', status: 'Estado', since: 'Desde', stack: 'Stack', log: 'Bitácora',
+      learned: 'Lo que aprendí en el camino', links: 'Enlaces', follow: 'Seguir el proyecto', followP: 'Un correo cuando hay avances, sin relleno.',
+      open: (l: string) => `Abrir ${l}`,
+    },
+    soon: { eyebrow: 'Próximamente', h: 'Esto todavía no está abierto.', lede: 'Los recorridos y el canal se vienen. Por ahora podés ver en qué estoy trabajando.', projects: 'Ver proyectos', home: 'Volver al inicio', title: 'Próximamente' },
+    notFound: { eyebrow: 'Error 404', h: 'Esta página no existe.', lede: 'Puede que el link esté viejo o mal escrito.', home: 'Volver al inicio', projects: 'Ver proyectos' },
+    copy: { copy: 'Copiar', copied: 'Copiado', fallback: 'Seleccioná y copiá' },
+  },
+};
+
+export const t = (loc: Locale) => DICT[loc];

@@ -1,4 +1,6 @@
 // Lee los artículos y proyectos desde /content (archivos Markdown con frontmatter).
+// Idiomas: `slug.md` es la versión en español y `slug.en.md` la versión en inglés.
+// Si falta la versión en inglés, la web en inglés muestra la de español (marcada con `lang: 'es'`).
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -9,6 +11,8 @@ import remarkRehype from 'remark-rehype';
 import rehypeRaw from 'rehype-raw';
 import rehypeShiki from '@shikijs/rehype';
 import rehypeStringify from 'rehype-stringify';
+
+import type { Locale } from './i18n';
 
 const ROOT = path.join(process.cwd(), 'content');
 
@@ -37,6 +41,7 @@ export type Post = {
   project?: string;       // slug de un proyecto para vincularlo
   draft?: boolean;        // true = no se publica
   example?: boolean;      // true = solo se ve con `npm run dev`
+  lang: Locale;           // idioma en el que está escrito este texto
   body: string;
 };
 
@@ -54,18 +59,23 @@ export type Project = {
   links: { label: string; url: string }[];
   cta?: { label: string; url: string }; // botón flotante "Abrir" en la página del proyecto
   log: { when: string; text: string; done?: boolean }[];
+  lang: Locale;
   body: string;
 };
 
-function readDir(dir: string) {
+// Devuelve un archivo por slug, en el idioma pedido si existe (slug.en.md) o en español (slug.md).
+function readDir(dir: string, loc: Locale) {
   const full = path.join(ROOT, dir);
   if (!fs.existsSync(full)) return [];
-  return fs
-    .readdirSync(full)
-    .filter((f) => f.endsWith('.md'))
+  const files = fs.readdirSync(full).filter((f) => f.endsWith('.md'));
+  return files
+    .filter((f) => !/\.[a-z]{2}\.md$/.test(f))
     .map((f) => {
-      const { data, content } = matter(fs.readFileSync(path.join(full, f), 'utf8'));
-      return { slug: f.replace(/\.md$/, ''), data, body: content, file: `${dir}/${f}` };
+      const slug = f.replace(/\.md$/, '');
+      const tr = `${slug}.${loc}.md`;
+      const pick = loc !== 'es' && files.includes(tr) ? tr : f;
+      const { data, content } = matter(fs.readFileSync(path.join(full, pick), 'utf8'));
+      return { slug, data, body: content, file: `${dir}/${pick}`, lang: (pick === f ? 'es' : loc) as Locale };
     });
 }
 
@@ -75,21 +85,21 @@ function need(data: Record<string, unknown>, keys: string[], file: string) {
 
 const toDate = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? String(d) : undefined);
 
-export function getPosts(): Post[] {
-  return readDir('blog')
-    .map(({ slug, data, body, file }) => {
+export function getPosts(loc: Locale = 'es'): Post[] {
+  return readDir('blog', loc)
+    .map(({ slug, data, body, file, lang }) => {
       need(data, ['title', 'description', 'tag'], file);
-      return { ...(data as Omit<Post, 'slug' | 'body'>), date: toDate(data.date), slug, body };
+      return { ...(data as Omit<Post, 'slug' | 'body' | 'lang'>), date: toDate(data.date), slug, body, lang };
     })
     .filter((p) => !p.draft && (IS_DEV || !p.example))
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
 
-export function getProjects(): Project[] {
-  return readDir('projects')
-    .map(({ slug, data, body, file }) => {
+export function getProjects(loc: Locale = 'es'): Project[] {
+  return readDir('projects', loc)
+    .map(({ slug, data, body, file, lang }) => {
       need(data, ['name', 'summary', 'status', 'started'], file);
-      return { statusTone: 'prod', stack: [], order: 0, links: [], log: [], ...data, slug, body } as unknown as Project;
+      return { statusTone: 'prod', stack: [], order: 0, links: [], log: [], ...data, slug, body, lang } as unknown as Project;
     })
     .sort((a, b) => a.order - b.order);
 }

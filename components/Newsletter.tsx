@@ -2,10 +2,12 @@
 
 import { useState, type FormEvent } from 'react';
 import { SITE } from '@/lib/site';
+import { t, type Locale } from '@/lib/i18n';
 
 type Status = 'idle' | 'sending' | 'ok' | 'error';
 
-export default function Newsletter() {
+export default function Newsletter({ loc }: { loc: Locale }) {
+  const d = t(loc).news;
   const on = SITE.newsletterNetlify || !!SITE.newsletterAction;
   const [status, setStatus] = useState<Status>('idle');
 
@@ -30,13 +32,13 @@ export default function Newsletter() {
   return (
     <section className="cta" id="aviso"><div className="wrap">
       <div style={{ display: 'grid', gap: 14 }}>
-        <span className="eyebrow">Un correo cuando hay algo nuevo</span>
-        <h2>Te aviso cuando haya algo nuevo para leer.</h2>
-        <p className="lede">Un artículo nuevo o un avance de un proyecto. Sin relleno.</p>
+        <span className="eyebrow">{d.eyebrow}</span>
+        <h2>{d.h}</h2>
+        <p className="lede">{d.lede}</p>
       </div>
       <div>
         {status === 'ok' ? (
-          <p className="lede" role="status">¡Listo! Te anoté. Te escribo cuando haya algo nuevo.</p>
+          <p className="lede" role="status">{d.ok}</p>
         ) : (
           <form
             className="sub"
@@ -46,15 +48,15 @@ export default function Newsletter() {
             onSubmit={onSubmit}
           >
             <input type="hidden" name="form-name" value="newsletter" />
-            <p hidden><label>No completes esto: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
-            <label htmlFor="email" className="sr-only">Tu email</label>
-            <input id="email" name="email" type="email" required placeholder="tu@email.com" autoComplete="email" disabled={!on || status === 'sending'} />
+            <p hidden><label>{d.honeypot} <input name="bot-field" tabIndex={-1} autoComplete="off" /></label></p>
+            <label htmlFor="email" className="sr-only">{d.emailLabel}</label>
+            <input id="email" name="email" type="email" required placeholder={d.placeholder} autoComplete="email" disabled={!on || status === 'sending'} />
             <button className="btn btn-primary" type="submit" disabled={!on || status === 'sending'}>
-              {!on ? 'Muy pronto' : status === 'sending' ? 'Enviando…' : 'Avisame'}
+              {!on ? d.soon : status === 'sending' ? d.sending : d.submit}
             </button>
           </form>
         )}
-        {status === 'error' && <p role="alert" style={{ marginTop: 10, color: 'var(--muted, inherit)' }}>No se pudo enviar. Probá de nuevo en un rato.</p>}
+        {status === 'error' && <p role="alert" style={{ marginTop: 10, color: 'var(--muted, inherit)' }}>{d.error}</p>}
       </div>
     </div></section>
   );

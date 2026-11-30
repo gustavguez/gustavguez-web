@@ -480,3 +480,11 @@ img{max-width:100%}
 .cert-card:hover{border-color:var(--accent)}
 .cert-card h3{font-size:18px;margin:4px 0 8px}
 @media (max-width:860px){.certs-band-in{grid-template-columns:1fr}.certs-badges{justify-content:flex-start}}
+
+/* selector de idioma (EN / ES) */
+.lang{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:2px;font:600 12px var(--f-mono);letter-spacing:.06em;flex:none}
+.lang a,.lang span{padding:6px 8px;border-radius:4px;text-decoration:none;line-height:1}
+.lang a{color:var(--muted)}
+.lang a:hover{color:var(--fg)}
+.lang span[aria-current]{background:var(--surface-2);color:var(--fg)}
+@media (max-width:860px){ header.site .wrap{gap:10px} }

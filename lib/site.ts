@@ -1,14 +1,13 @@
 // Configuración general del sitio. Casi todo lo que vas a querer cambiar está acá.
+// Los textos van en los dos idiomas: { en: '...', es: '...' }. Los textos fijos de la interfaz están en lib/i18n.tsx.
+import type { T } from './i18n';
 
 export const SITE = {
   name: 'gustavguez',
   // Tu dominio final (se usa para el RSS y al compartir links).
   url: 'https://gustavguez.com',
   author: 'Gustavo Rodríguez',
-  role: 'Desarrollador de software',
   city: 'Montevideo',
-  description:
-    'Gustavo Rodríguez, desarrollador de software en Uruguay. Aprendo, construyo y comparto lo que descubro.',
   years: '17+',
   // LAUNCH = true: la web sale solo con blog y proyectos.
   // Recorridos y canal se muestran bloqueados ("Próximamente").
@@ -24,9 +23,9 @@ export const SITE = {
 
 // logo: archivo en public/img/companies/. logoH/logoW: tamaño en px para que los tres se vean parejos. logoMono: true = logo de un solo color, se pinta con el color del texto (sirve en tema claro y oscuro).
 export const COMPANIES = [
-  { name: 'Solcre', url: 'https://www.solcre.com/', role: 'Socio', logo: '/img/companies/solcre.svg', logoMono: false, logoH: 34, logoW: 123, desc: 'Desarrollamos software e inteligencia artificial que llega a producción. Desde 2007, más de 500 proyectos en 18 países: producto digital, IA, equipos dedicados y consultoría.' },
-  { name: 'Dendra', url: 'https://www.dendra.agency/', role: 'Socio', logo: '/img/companies/dendra.svg', logoMono: true, logoH: 26, logoW: 114, desc: 'Agencia creativa. Hacemos estrategia, ideas, contenido, redes y marketing de performance para marcas que quieren hacerse oír.' },
-  { name: 'Bloque', url: 'https://www.bloque.com.uy/', role: 'Socio', logo: '/img/companies/bloque.svg', logoMono: true, logoH: 36, logoW: 36, desc: 'Estudio boutique de diseño y desarrollo web. Hacemos sitios, apps, SEO y e-commerce para empresas que no pueden verse improvisadas en internet.' },
+  { name: 'Solcre', url: 'https://www.solcre.com/', role: { en: 'Partner', es: 'Socio' } as T, logo: '/img/companies/solcre.svg', logoMono: false, logoH: 34, logoW: 123, desc: { en: 'We build software and artificial intelligence that makes it to production. Since 2007, more than 500 projects in 18 countries: digital product, AI, dedicated teams and consulting.', es: 'Desarrollamos software e inteligencia artificial que llega a producción. Desde 2007, más de 500 proyectos en 18 países: producto digital, IA, equipos dedicados y consultoría.' } as T },
+  { name: 'Dendra', url: 'https://www.dendra.agency/', role: { en: 'Partner', es: 'Socio' } as T, logo: '/img/companies/dendra.svg', logoMono: true, logoH: 26, logoW: 114, desc: { en: 'Creative agency. We do strategy, ideas, content, social media and performance marketing for brands that want to be heard.', es: 'Agencia creativa. Hacemos estrategia, ideas, contenido, redes y marketing de performance para marcas que quieren hacerse oír.' } as T },
+  { name: 'Bloque', url: 'https://www.bloque.com.uy/', role: { en: 'Partner', es: 'Socio' } as T, logo: '/img/companies/bloque.svg', logoMono: true, logoH: 36, logoW: 36, desc: { en: 'Boutique web design and development studio. We make websites, apps, SEO and e-commerce for companies that can’t afford to look improvised online.', es: 'Estudio boutique de diseño y desarrollo web. Hacemos sitios, apps, SEO y e-commerce para empresas que no pueden verse improvisadas en internet.' } as T },
 ];
 
 // Redes del footer. Mientras la URL esté vacía se muestran en gris como «pronto».
@@ -38,46 +37,46 @@ export const SOCIAL = [
 // Charlas anteriores. Se despliegan al hacer clic.
 // slides: link de descarga de las diapositivas. video: el ID de YouTube (lo que va después de v=), vacío si no hay.
 // thumb: imagen de portada del video (en public/). Sin thumb se usa la miniatura de YouTube.
-export const TALKS = [
+export const TALKS: { title: T; when: T; date: T; org: string; orgUrl: string; desc: T; slides: string; video: string; thumb?: string }[] = [
   {
-    title: "Scully, un aliado para las SPA en Angular",
-    when: "Abr 2022",
-    date: "2 de abril de 2022",
+    title: { en: "Scully, an ally for Angular SPAs", es: "Scully, un aliado para las SPA en Angular" },
+    when: { en: "Apr 2022", es: "Abr 2022" },
+    date: { en: "April 2, 2022", es: "2 de abril de 2022" },
     org: "MacaoTech",
     orgUrl: "https://www.youtube.com/c/MacaoTech",
-    desc: "Charla para MacaoTech sobre Scully, un aliado para las SPA en Angular.",
+    desc: { en: "A talk for MacaoTech about Scully, an ally for Angular SPAs.", es: "Charla para MacaoTech sobre Scully, un aliado para las SPA en Angular." },
     slides: "https://drive.google.com/file/d/1i5RaMigdEVIfeHwjuF00DGXV_jFTCFc7/view?usp=sharing",
     video: "K08qSDpOXRY",
     thumb: "/img/talks/scully.jpg",
   },
   {
-    title: "Standalone components, directives and pipes",
-    when: "Nov 2021",
-    date: "17 de noviembre de 2021",
+    title: { en: "Standalone components, directives and pipes", es: "Standalone components, directives and pipes" },
+    when: { en: "Nov 2021", es: "Nov 2021" },
+    date: { en: "November 17, 2021", es: "17 de noviembre de 2021" },
     org: "Angular Montevideo",
     orgUrl: "https://www.meetup.com/Angular-MVD",
-    desc: "Charla para Angular Montevideo sobre llevar Angular hacia un lugar donde los componentes, las directivas y los pipes tienen un papel más central. No se grabó, así que no hay video.",
+    desc: { en: "A talk for Angular Montevideo about taking Angular to a place where components, directives and pipes play a more central role. It wasn’t recorded, so there’s no video.", es: "Charla para Angular Montevideo sobre llevar Angular hacia un lugar donde los componentes, las directivas y los pipes tienen un papel más central. No se grabó, así que no hay video." },
     slides: "https://drive.google.com/file/d/1jQDk7MP_9UsCxdn02kDNezP3Kp_ywY8L/view?usp=sharing",
     video: "",
   },
   {
-    title: "Proyección de contenido usando ng-content",
-    when: "Jul 2021",
-    date: "29 de julio de 2021",
+    title: { en: "Content projection with ng-content", es: "Proyección de contenido usando ng-content" },
+    when: { en: "Jul 2021", es: "Jul 2021" },
+    date: { en: "July 29, 2021", es: "29 de julio de 2021" },
     org: "Angular Montevideo",
     orgUrl: "https://www.meetup.com/Angular-MVD",
-    desc: "Charla para Angular Montevideo sobre proyección de contenido con ng-content, un mecanismo muy parecido al que usábamos en AngularJS.",
+    desc: { en: "A talk for Angular Montevideo about content projection with ng-content, a mechanism very similar to the one we used in AngularJS.", es: "Charla para Angular Montevideo sobre proyección de contenido con ng-content, un mecanismo muy parecido al que usábamos en AngularJS." },
     slides: "https://drive.google.com/file/d/1kEBFV8NXjlONpbYcZXgjuObGGu1VUhYR/view?usp=sharing",
     video: "Hst2V4ZMxlU",
     thumb: "/img/talks/angular.jpg",
   },
   {
-    title: "Introducción a Dynamic Component Loader",
-    when: "Sep 2020",
-    date: "19 de septiembre de 2020",
+    title: { en: "An introduction to Dynamic Component Loader", es: "Introducción a Dynamic Component Loader" },
+    when: { en: "Sep 2020", es: "Sep 2020" },
+    date: { en: "September 19, 2020", es: "19 de septiembre de 2020" },
     org: "Angular Montevideo",
     orgUrl: "https://www.meetup.com/Angular-MVD",
-    desc: "Charla para Angular Montevideo sobre Dynamic Component Loader (DCL): crear instancias de componentes, cargarles información y renderizarlos en tiempo de ejecución.",
+    desc: { en: "A talk for Angular Montevideo about Dynamic Component Loader (DCL): creating component instances, loading data into them and rendering them at runtime.", es: "Charla para Angular Montevideo sobre Dynamic Component Loader (DCL): crear instancias de componentes, cargarles información y renderizarlos en tiempo de ejecución." },
     slides: "https://drive.google.com/file/d/1oUeXKUxtWr9B6WhxEd0_bT_t7N_1JQHG/view?usp=sharing",
     video: "nWLu7-USOxk",
     thumb: "/img/talks/angular.jpg",
@@ -85,23 +84,23 @@ export const TALKS = [
 ];
 
 // Recorridos: por ahora solo se muestran como adelanto bloqueado.
-export const RECORRIDOS = [
-  { n: '0', level: 'Nivel 0', title: 'Básicos de programación', short: 'Datos, decisiones, repeticiones y funciones con diagramas y pseudocódigo.', req: 'Ninguno' },
-  { n: '1', level: 'Nivel 1', title: 'Fundamentos del software', short: 'La web, las APIs, los datos y el camino del código hasta producción.', req: 'Básicos de programación' },
-  { n: '2', level: 'Nivel 2', title: 'Bases de IA', short: 'Tokens, contexto y probabilidad, y cómo validar lo que la IA hace por vos.', req: 'Ninguno de código' },
-  { n: '3', level: 'Nivel 3', title: 'Agentes y MCP', short: 'El agente como bucle, las tools como funciones y lo que lo vuelve confiable.', req: 'Fundamentos + Bases de IA' },
+export const RECORRIDOS: { n: string; level: T; title: T; short: T; req: T }[] = [
+  { n: '0', level: { en: 'Level 0', es: 'Nivel 0' }, title: { en: 'Programming basics', es: 'Básicos de programación' }, short: { en: 'Data, decisions, loops and functions, with diagrams and pseudocode.', es: 'Datos, decisiones, repeticiones y funciones con diagramas y pseudocódigo.' }, req: { en: 'None', es: 'Ninguno' } },
+  { n: '1', level: { en: 'Level 1', es: 'Nivel 1' }, title: { en: 'Software fundamentals', es: 'Fundamentos del software' }, short: { en: 'The web, APIs, data and the road code takes to production.', es: 'La web, las APIs, los datos y el camino del código hasta producción.' }, req: { en: 'Programming basics', es: 'Básicos de programación' } },
+  { n: '2', level: { en: 'Level 2', es: 'Nivel 2' }, title: { en: 'AI basics', es: 'Bases de IA' }, short: { en: 'Tokens, context and probability, and how to check what AI does for you.', es: 'Tokens, contexto y probabilidad, y cómo validar lo que la IA hace por vos.' }, req: { en: 'No code needed', es: 'Ninguno de código' } },
+  { n: '3', level: { en: 'Level 3', es: 'Nivel 3' }, title: { en: 'Agents and MCP', es: 'Agentes y MCP' }, short: { en: 'The agent as a loop, tools as functions, and what makes it reliable.', es: 'El agente como bucle, las tools como funciones y lo que lo vuelve confiable.' }, req: { en: 'Fundamentals + AI basics', es: 'Fundamentos + Bases de IA' } },
 ];
 
-export const NOW = [
-  { tone: 'prod', label: 'En curso', title: 'Armando el canal de YouTube', text: 'Grabando los primeros videos de Básicos de programación: cómo piensa el código, antes de la sintaxis.' },
-  { tone: 'soon', label: 'Después', title: 'Un agente desde cero con Python', text: 'Sin frameworks: el bucle, las tools y la memoria escritos a mano para entender cada pieza.' },
-  { tone: 'soon', label: 'Más adelante', title: 'Sumarle MCPs al agente', text: 'Conectarle herramientas por MCP y contar qué cambia, qué se rompe y cuánto cuesta.' },
+export const NOW: { tone: string; label: T; title: T; text: T }[] = [
+  { tone: 'prod', label: { en: 'In progress', es: 'En curso' }, title: { en: 'Setting up the YouTube channel', es: 'Armando el canal de YouTube' }, text: { en: 'Recording the first Programming basics videos: how code thinks, before the syntax.', es: 'Grabando los primeros videos de Básicos de programación: cómo piensa el código, antes de la sintaxis.' } },
+  { tone: 'soon', label: { en: 'Next', es: 'Después' }, title: { en: 'An agent from scratch in Python', es: 'Un agente desde cero con Python' }, text: { en: 'No frameworks: the loop, the tools and the memory written by hand to understand every piece.', es: 'Sin frameworks: el bucle, las tools y la memoria escritos a mano para entender cada pieza.' } },
+  { tone: 'soon', label: { en: 'Later', es: 'Más adelante' }, title: { en: 'Adding MCPs to the agent', es: 'Sumarle MCPs al agente' }, text: { en: 'Connecting tools to it over MCP and sharing what changes, what breaks and how much it costs.', es: 'Conectarle herramientas por MCP y contar qué cambia, qué se rompe y cuánto cuesta.' } },
 ];
 
 // Certificaciones. badge = imagen oficial en public/img/certs/. url = verificación de la credencial. Para sumar una, agregá un objeto; cuando la obtengas, sacale locked y poné su badge.
-export const CERTS = [
-  { name: 'AWS Certified AI Practitioner', issuer: 'Amazon Web Services', level: 'Foundational', year: '2026', badge: '/img/certs/aws-ai-practitioner.png', url: 'https://cp.certmetrics.com/amazon/en/public/verify/credential/c409124a8ffb4d8e8ff5939c14ad12e7' },
-  { name: 'AWS Certified Solutions Architect – Associate', issuer: 'Amazon Web Services', level: 'Associate', year: '2024', badge: '/img/certs/aws-solutions-architect-associate.png', url: 'https://cp.certmetrics.com/amazon/en/public/verify/credential/009d19c0e52a4284ab95d109b35d54e5' },
+export const CERTS: { name: T; issuer: string; level: string; year: T; badge: string; url: string; locked?: boolean }[] = [
+  { name: { en: 'AWS Certified AI Practitioner', es: 'AWS Certified AI Practitioner' }, issuer: 'Amazon Web Services', level: 'Foundational', year: { en: '2026', es: '2026' }, badge: '/img/certs/aws-ai-practitioner.png', url: 'https://cp.certmetrics.com/amazon/en/public/verify/credential/c409124a8ffb4d8e8ff5939c14ad12e7' },
+  { name: { en: 'AWS Certified Solutions Architect – Associate', es: 'AWS Certified Solutions Architect – Associate' }, issuer: 'Amazon Web Services', level: 'Associate', year: { en: '2024', es: '2024' }, badge: '/img/certs/aws-solutions-architect-associate.png', url: 'https://cp.certmetrics.com/amazon/en/public/verify/credential/009d19c0e52a4284ab95d109b35d54e5' },
   // locked: true = badge "por desbloquear" (se ve con candado y "Próximamente", sin link).
-  { name: 'Certificación de Anthropic', issuer: 'Anthropic', level: '', year: 'Próximamente', badge: '/img/certs/locked.svg', url: '', locked: true },
+  { name: { en: 'Anthropic certification', es: 'Certificación de Anthropic' }, issuer: 'Anthropic', level: '', year: { en: 'Coming soon', es: 'Próximamente' }, badge: '/img/certs/locked.svg', url: '', locked: true },
 ];

@@ -206,3 +206,14 @@ public/                   ← imágenes y archivos que se sirven tal cual
 ```
 
 **Nota:** el sitio se exporta estático (`output: 'export'` en `next.config.ts`). Si algún día necesitás algo de servidor (formularios propios, API routes, login), sacá esa línea y publicalo en Vercel.
+
+---
+
+## Idiomas (inglés y español)
+
+- **Inglés es el idioma principal** y vive en la raíz: `/`, `/projects/`, `/about/`...
+- **Español** vive bajo `/es/`: `/es/`, `/es/projects/`, `/es/about/`...
+- El selector **EN / ES** del header lleva a la misma página en el otro idioma.
+- Textos fijos de la interfaz: `lib/i18n.tsx` (bloque `en` y bloque `es`).
+- Datos editables con texto (empresas, charlas, recorridos, "ahora", certificaciones): `lib/site.ts`, cada texto como `{ en: '...', es: '...' }`.
+- Markdown: `content/projects/slug.md` es español y `content/projects/slug.en.md` es inglés (igual en `content/blog/`). Si falta el `.en.md`, la web en inglés muestra el texto en español.

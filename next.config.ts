@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   output: 'export',
   trailingSlash: true,
   images: { unoptimized: true },
+  // 404 único para las dos versiones (inglés en / y español en /es/).
+  experimental: { globalNotFound: true },
 };
 
 export default nextConfig;

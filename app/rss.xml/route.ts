@@ -1,13 +1,14 @@
 import { Feed } from 'feed';
 import { SITE } from '@/lib/site';
 import { getPosts } from '@/lib/content';
+import { t } from '@/lib/i18n';
 
 export const dynamic = 'force-static';
 
 export function GET() {
   const feed = new Feed({
     title: `Blog de ${SITE.name}`,
-    description: SITE.description,
+    description: t('es').description,
     id: SITE.url,
     link: SITE.url,
     language: 'es',

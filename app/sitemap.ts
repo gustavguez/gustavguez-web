@@ -1,18 +1,25 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/site';
 import { getPosts, getProjects } from '@/lib/content';
+import { lp } from '@/lib/i18n';
 
 export const dynamic = 'force-static';
 
-// Se genera solo en /sitemap.xml con todas las páginas públicas.
+// Se genera solo en /sitemap.xml con todas las páginas públicas, en inglés y en español.
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE.url}${p}`;
+  const page = (path: string, priority: number, lastModified?: string) => ({
+    url: u(lp('en', path)),
+    priority,
+    ...(lastModified ? { lastModified } : {}),
+    alternates: { languages: { en: u(lp('en', path)), es: u(lp('es', path)) } },
+  });
   return [
-    { url: u('/'), priority: 1 },
-    { url: u('/projects/'), priority: 0.8 },
-    { url: u('/blog/'), priority: 0.8 },
-    { url: u('/about/'), priority: 0.7 },
-    ...getProjects().map((p) => ({ url: u(`/projects/${p.slug}/`), priority: 0.8 })),
-    ...getPosts().map((p) => ({ url: u(`/blog/${p.slug}/`), lastModified: p.date, priority: 0.6 })),
+    page('/', 1),
+    page('/projects/', 0.8),
+    page('/blog/', 0.8),
+    page('/about/', 0.7),
+    ...getProjects().map((p) => page(`/projects/${p.slug}/`, 0.8)),
+    ...getPosts().map((p) => page(`/blog/${p.slug}/`, 0.6, p.date)),
   ];
 }

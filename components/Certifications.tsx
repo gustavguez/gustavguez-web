@@ -1,26 +1,28 @@
 import { CERTS } from '@/lib/site';
+import { t, type Locale } from '@/lib/i18n';
 
-// variant "band": franja destacada (antes de las empresas). variant "grid": tarjetas (después de las empresas).
-export default function Certifications({ variant = 'band' }: { variant?: 'band' | 'grid' }) {
+// variant "band": franja destacada. variant "grid": tarjetas.
+export default function Certifications({ loc, variant = 'band' }: { loc: Locale; variant?: 'band' | 'grid' }) {
+  const d = t(loc).certs;
   if (!CERTS.length) return null;
   if (variant === 'band') {
     return (
       <section className="certs-band"><div className="wrap certs-band-in">
         <div className="certs-band-txt">
-          <span className="eyebrow">Certificaciones</span>
-          <h2>Aprendo, construyo y lo certifico.</h2>
-          <p className="lede">La experiencia se demuestra construyendo. Las certificaciones lo validan, y siempre hay una próxima.</p>
+          <span className="eyebrow">{d.eyebrow}</span>
+          <h2>{d.h}</h2>
+          <p className="lede">{d.lede}</p>
         </div>
         <div className="certs-badges">
-          {CERTS.map((c) => ('locked' in c && c.locked) ? (
-            <div key={c.name} className="cert-badge is-locked" title={`${c.name}: próximamente`}>
-              <img src={c.badge} alt={`${c.name}, por desbloquear`} width={132} height={132} />
-              <span><b>{c.issuer}</b>{c.year}</span>
+          {CERTS.map((c) => c.locked ? (
+            <div key={c.badge + c.issuer} className="cert-badge is-locked" title={d.soonTitle(c.name[loc])}>
+              <img src={c.badge} alt={d.lockedAlt(c.name[loc])} width={132} height={132} />
+              <span><b>{c.issuer}</b>{c.year[loc]}</span>
             </div>
           ) : (
-            <a key={c.name} className="cert-badge" href={c.url} target="_blank" rel="noopener noreferrer" title={c.name}>
-              <img src={c.badge} alt={c.name} width={132} height={132} />
-              <span>{c.year}</span>
+            <a key={c.badge} className="cert-badge" href={c.url} target="_blank" rel="noopener noreferrer" title={c.name[loc]}>
+              <img src={c.badge} alt={c.name[loc]} width={132} height={132} />
+              <span>{c.year[loc]}</span>
             </a>
           ))}
         </div>
@@ -29,12 +31,12 @@ export default function Certifications({ variant = 'band' }: { variant?: 'band' 
   }
   return (
     <section style={{ borderTop: '1px solid var(--line)' }}><div className="wrap">
-      <div className="sec-head"><span className="eyebrow">Certificaciones</span><h2>Lo que respalda la experiencia.</h2>
-        <p className="lede">Certificaciones oficiales, verificables en Credly.</p></div>
+      <div className="sec-head"><span className="eyebrow">{d.eyebrow}</span><h2>{d.gridH}</h2>
+        <p className="lede">{d.gridLede}</p></div>
       <div className="certs-grid">{CERTS.map((c) => (
-        <a key={c.name} className="cert-card" href={c.url} target="_blank" rel="noopener noreferrer">
+        <a key={c.badge} className="cert-card" href={c.url} target="_blank" rel="noopener noreferrer">
           <img src={c.badge} alt="" width={88} height={88} />
-          <div><span className="mono" style={{ color: 'var(--dim)', display: 'block' }}>{c.level} · {c.year}</span><h3>{c.name}</h3><span className="co-link">Verificar ↗</span></div>
+          <div><span className="mono" style={{ color: 'var(--dim)', display: 'block' }}>{c.level} · {c.year[loc]}</span><h3>{c.name[loc]}</h3><span className="co-link">{d.verify}</span></div>
         </a>
       ))}</div>
     </div></section>

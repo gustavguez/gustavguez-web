@@ -4,30 +4,37 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 import { SITE } from '@/lib/site';
+import { lp, stripLocale, t, LOCALES, type Locale } from '@/lib/i18n';
 
-const ITEMS = [
-  { href: '/', label: 'Inicio' },
-  { href: '/paths/', label: 'Recorridos', prelaunch: true },
-  { href: '/channel/', label: 'El canal', prelaunch: true },
-  { href: '/projects/', label: 'Proyectos' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/about/', label: 'Sobre mí' },
-].filter((i) => !(SITE.LAUNCH && i.prelaunch));
-
-export default function Header() {
-  const path = usePathname() || '/';
+export default function Header({ loc }: { loc: Locale }) {
+  const full = usePathname() || '/';
+  const path = stripLocale(full); // ruta sin /es
+  const d = t(loc);
   const [open, setOpen] = useState(false);
+  const items = [
+    { href: '/', label: d.nav.home },
+    { href: '/paths/', label: d.nav.paths, prelaunch: true },
+    { href: '/channel/', label: d.nav.channel, prelaunch: true },
+    { href: '/projects/', label: d.nav.projects },
+    { href: '/blog/', label: d.nav.blog },
+    { href: '/about/', label: d.nav.about },
+  ].filter((i) => !(SITE.LAUNCH && i.prelaunch));
   const isOn = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
   return (
     <header className="site"><div className="wrap">
-      <Link className="brand" href="/" aria-label="gustavguez, inicio"><Logo />gustavguez</Link>
-      <button className="menu-btn" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>Menú</button>
+      <Link className="brand" href={lp(loc, '/')} aria-label={d.nav.homeAria}><Logo />gustavguez</Link>
+      <button className="menu-btn" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{d.nav.menu}</button>
       <nav className={`main${open ? ' open' : ''}`} id="nav" onClick={() => setOpen(false)}>
-        {ITEMS.map((i) => (
-          <Link key={i.href} href={i.href} aria-current={isOn(i.href) ? 'page' : undefined}>{i.label}</Link>
+        {items.map((i) => (
+          <Link key={i.href} href={lp(loc, i.href)} aria-current={isOn(i.href) ? 'page' : undefined}>{i.label}</Link>
         ))}
-        <Link className="btn btn-primary" href="/projects/">Ver proyectos</Link>
+        <Link className="btn btn-primary" href={lp(loc, '/projects/')}>{d.nav.cta}</Link>
       </nav>
+      <div className="lang" role="group" aria-label={d.lang.label}>
+        {LOCALES.map((l) => l === loc
+          ? <span key={l} aria-current="true" lang={l}>{d.lang[l]}</span>
+          : <a key={l} href={lp(l, path)} hrefLang={l} lang={l} title={d.lang.switchTo}>{d.lang[l]}</a>)}
+      </div>
     </div></header>
   );
 }
