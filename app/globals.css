@@ -194,7 +194,7 @@ footer.site{border-top:1px solid var(--line);background:var(--surface);padding-b
 .f-top{display:grid;grid-template-columns:1.2fr 2fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .f-top p{color:var(--muted);max-width:34ch;margin-top:14px}
 .companies{display:grid;gap:14px}
-.co-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.co-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .co{display:grid;gap:8px;border:1px solid var(--line);border-radius:8px;padding:18px;text-decoration:none;background:var(--bg);transition:border-color .2s}
 .co-link{color:var(--accent);font-size:14px;font-weight:600;text-decoration:none;justify-self:start}
 .co-link:hover{text-decoration:underline}
@@ -205,7 +205,7 @@ footer.site{border-top:1px solid var(--line);background:var(--surface);padding-b
 .f-cols a{display:block;text-decoration:none;color:var(--muted);padding-block:4px}
 .f-cols a:hover{color:var(--fg)}
 .f-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12px;color:var(--dim)}
-@media (max-width:860px){.f-top{grid-template-columns:1fr}.co-grid{grid-template-columns:1fr}.f-cols{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.f-top{grid-template-columns:1fr}.co-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f-cols{grid-template-columns:1fr 1fr}}
 
 /* RUTA (interior) */
 .r-hero{padding-block:clamp(40px,6vw,80px) clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
@@ -262,7 +262,7 @@ aside.side{display:grid;gap:18px;align-content:start;position:sticky;top:96px}
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:760px){.fit{grid-template-columns:1fr}}
 .testi{border:1px dashed var(--rail);border-radius:8px;padding:18px 22px;color:var(--dim);font-family:var(--f-mono);font-size:13px;margin-top:40px}
-.xp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .xp div{border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--surface);display:grid;gap:8px;align-content:start}
 .xp p{color:var(--muted);font-size:15px}
 .xp-logo{display:flex;align-items:center;height:40px;margin-bottom:10px}

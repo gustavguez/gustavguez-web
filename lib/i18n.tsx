@@ -75,7 +75,7 @@ export const DICT = {
     about: {
       eyebrow: 'About me', h: 'Hi, I’m Gus.',
       p: [
-        <>I’m a software developer in Uruguay and I’ve been building products for <strong>more than 17 years</strong>. I’m a partner at Solcre, Dendra and Bloque, where we make software, artificial intelligence, brands and websites.</>,
+        <>I’m a software developer in Uruguay and I’ve been building products for <strong>more than 17 years</strong>. I’m a partner at Solcre, Dendra, Bloque and Soma, where we make software, artificial intelligence, brands and websites.</>,
         <>I started with PHP and Node, and I’ve worked with Angular since its early days. Today I’m all in on <strong>artificial intelligence</strong>.</>,
         <>I’ve always liked teaching. I gave technical talks for years and today I organize <a href="https://www.meetup.com/angular-mvd/" target="_blank" rel="noopener noreferrer">Angular MVD</a>, the Angular community in Uruguay. Now I want to take that habit further: <strong>explain things clearly, without losing rigor</strong>, for people who are starting out and for people who already code.</>,
       ],
@@ -83,7 +83,7 @@ export const DICT = {
       more: 'More about me', talks: 'Past talks', yt: 'Watch on YouTube ↗', ytShort: '▶ Watch on YouTube', slides: '↓ Download slides',
       watchAria: (t: string) => `Watch the video of ${t}`,
       metaTitle: 'About me',
-      metaDesc: 'Gustavo Rodríguez, software developer in Uruguay with more than 17 years building products. Partner at Solcre, Dendra and Bloque. Angular talks.',
+      metaDesc: 'Gustavo Rodríguez, software developer in Uruguay with more than 17 years building products. Partner at Solcre, Dendra, Bloque and Soma. Angular talks.',
     },
     certs: {
       eyebrow: 'Certifications', h: 'I learn, I build, and I certify it.',
@@ -172,7 +172,7 @@ export const DICT = {
     about: {
       eyebrow: 'Sobre mí', h: 'Hola, soy Gus.',
       p: [
-        <>Soy desarrollador de software en Uruguay y hace <strong>más de 17 años</strong> que construyo productos. Soy socio en Solcre, Dendra y Bloque, donde hacemos software, inteligencia artificial, marcas y sitios web.</>,
+        <>Soy desarrollador de software en Uruguay y hace <strong>más de 17 años</strong> que construyo productos. Soy socio en Solcre, Dendra, Bloque y Soma, donde hacemos software, inteligencia artificial, marcas y sitios web.</>,
         <>Arranqué con PHP y Node, y trabajo con Angular desde sus inicios. Hoy estoy metido de lleno en la <strong>inteligencia artificial</strong>.</>,
         <>Siempre me gustó enseñar. Di charlas técnicas durante años y hoy organizo <a href="https://www.meetup.com/angular-mvd/" target="_blank" rel="noopener noreferrer">Angular MVD</a>, la comunidad de Angular en Uruguay. Ahora quiero llevar esa costumbre más lejos: <strong>explicar con claridad, sin perder rigor</strong>, para quien empieza y para quien ya programa.</>,
       ],
@@ -180,7 +180,7 @@ export const DICT = {
       more: 'Más sobre mí', talks: 'Charlas anteriores', yt: 'Ver en YouTube ↗', ytShort: '▶ Ver en YouTube', slides: '↓ Descargar diapositivas',
       watchAria: (t: string) => `Ver el video de ${t}`,
       metaTitle: 'Sobre mí',
-      metaDesc: 'Gustavo Rodríguez, desarrollador de software en Uruguay con más de 17 años construyendo productos. Socio en Solcre, Dendra y Bloque. Charlas de Angular.',
+      metaDesc: 'Gustavo Rodríguez, desarrollador de software en Uruguay con más de 17 años construyendo productos. Socio en Solcre, Dendra, Bloque y Soma. Charlas de Angular.',
     },
     certs: {
       eyebrow: 'Certificaciones', h: 'Aprendo, construyo y lo certifico.',
