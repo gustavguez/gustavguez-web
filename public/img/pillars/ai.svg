@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1B3358"/><stop offset="1" stop-color="#0A1222"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#77B4EB" stop-opacity=".55"/><stop offset="1" stop-color="#77B4EB" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <g stroke="#2A3D60" stroke-width="2" fill="none">
+    <path d="M120 90 L230 140 L320 180 L410 140 L520 90"/><path d="M120 270 L230 220 L320 180 L410 220 L520 270"/>
+    <path d="M120 90 L230 220"/><path d="M120 270 L230 140"/><path d="M520 90 L410 220"/><path d="M520 270 L410 140"/>
+    <path d="M230 140 L410 140"/><path d="M230 220 L410 220"/><path d="M120 180 L230 140 M120 180 L230 220 M520 180 L410 140 M520 180 L410 220"/>
+  </g>
+  <g stroke="#77B4EB" stroke-width="3" fill="none" opacity=".9">
+    <path d="M120 180 L230 140 L320 180 L410 220 L520 180"/>
+  </g>
+  <circle cx="320" cy="180" r="110" fill="url(#glow)"/>
+  <g fill="#0F1A2E" stroke="#77B4EB" stroke-width="3">
+    <circle cx="120" cy="90" r="10"/><circle cx="120" cy="180" r="12"/><circle cx="120" cy="270" r="10"/>
+    <circle cx="230" cy="140" r="12"/><circle cx="230" cy="220" r="12"/>
+    <circle cx="410" cy="140" r="12"/><circle cx="410" cy="220" r="12"/>
+    <circle cx="520" cy="90" r="10"/><circle cx="520" cy="180" r="12"/><circle cx="520" cy="270" r="10"/>
+  </g>
+  <circle cx="320" cy="180" r="44" fill="#77B4EB"/>
+  <text x="320" y="193" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="36" font-weight="700" fill="#0A1222">AI</text>
+</svg>

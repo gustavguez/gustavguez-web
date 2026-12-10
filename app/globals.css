@@ -498,3 +498,29 @@ img{max-width:100%}
 .lang a:hover{color:var(--fg)}
 .lang span[aria-current]{background:var(--surface-2);color:var(--fg)}
 @media (max-width:860px){ header.site .wrap{gap:10px} }
+
+/* página /angular/: datos destacados, próximas charlas y charlas en tarjetas */
+.facts{display:flex;flex-wrap:wrap;gap:14px}
+.facts>div{display:grid;gap:4px;border:1px solid var(--line);border-radius:8px;padding:16px 20px;background:var(--surface);min-width:160px}
+.facts b{font-size:26px;line-height:1.1;color:var(--fg)}
+.facts span{font-family:var(--f-mono);font-size:12px;color:var(--dim);letter-spacing:.04em}
+.upcoming{display:grid;gap:8px;border:1px dashed var(--rail);border-radius:8px;padding:18px 22px;margin-bottom:22px}
+.upcoming p{margin:0;color:var(--muted)}
+.upcoming a{color:var(--accent);text-decoration:none}
+.talk-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.talk-card{display:grid;gap:10px;align-content:start;border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--surface)}
+.talk-card h3{margin:0}
+.talk-card p{color:var(--muted);font-size:15px;margin:0}
+.talk-card .t-meta{font-family:var(--f-mono);font-size:12px;color:var(--dim)}
+.talk-card .t-meta a{color:var(--accent);text-decoration:none}
+.talk-thumb-empty{display:grid;place-items:center;font-family:var(--f-mono);font-size:34px;color:var(--rail)}
+@media (max-width:760px){.talk-cards{grid-template-columns:1fr}}
+@media (max-width:860px){#organizadores .fit{grid-template-columns:1fr!important}.eco{grid-template-columns:1fr!important}}
+/* tarjetas grandes de Angular e IA en la home */
+.eco a.pillar{padding:0;overflow:hidden;gap:10px}
+.eco a.pillar>*:not(.pillar-img){margin-inline:22px}
+.eco a.pillar>.go{margin-bottom:22px}
+.pillar-img{display:block;aspect-ratio:16/8;overflow:hidden;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.pillar-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.eco a.pillar:hover .pillar-img img{transform:scale(1.04)}
+.eco a.pillar h3{font-size:clamp(22px,2.4vw,30px)}

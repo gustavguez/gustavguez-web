@@ -18,7 +18,7 @@ export default function Hero({ loc }: { loc: Locale }) {
           <p className="intro">{h.intro}</p>
           <div className="hero-cta">
             {SITE.LAUNCH
-              ? <><Link className="btn btn-primary" href={L('/projects/')}>{h.ctaProjects}</Link><Link className="btn btn-ghost" href={L('/about/')}>{h.ctaAbout}</Link></>
+              ? <><Link className="btn btn-primary" href={L('/angular/')}>{h.ctaAngular}</Link><Link className="btn btn-ghost" href={L('/ai/')}>{h.ctaAi}</Link></>
               : <Link className="btn btn-primary" href={L('/paths/')}>{h.ctaPath}</Link>}
             <Link className="btn btn-ghost" href={L('/about/')}>{h.ctaWho}</Link>
           </div>
