@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { SITE, SOCIAL, COMPANIES } from '@/lib/site';
+import { SITE, SOCIAL, COMPANIES, COMMUNITIES } from '@/lib/site';
 import { lp, t, OG_LOCALE, type Locale } from '@/lib/i18n';
 
 type Opts = {
@@ -47,5 +47,7 @@ export function personJsonLd(loc: Locale) {
     address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: 'UY' },
     sameAs: SOCIAL.filter((s) => s.url).map((s) => s.url),
     worksFor: COMPANIES.map((c) => ({ '@type': 'Organization', name: c.name, url: c.url })),
+    memberOf: COMMUNITIES.map((c) => ({ '@type': 'Organization', name: c.name, url: c.url })),
+    knowsAbout: ['Angular', 'TypeScript', 'Web development', 'Artificial intelligence', 'AI agents', 'Model Context Protocol'],
   };
 }

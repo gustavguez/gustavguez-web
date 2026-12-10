@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     page('/', 1),
+    page('/angular/', 0.9),
+    page('/ai/', 0.8),
     page('/projects/', 0.8),
     page('/blog/', 0.8),
     page('/about/', 0.7),

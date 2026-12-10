@@ -32,7 +32,7 @@ export default function Footer({ loc }: { loc: Locale }) {
         {/* Mientras SITE.LAUNCH sea true, el footer muestra sólo lo que ya está abierto. */}
         {!SITE.LAUNCH && <div><h4>{f.paths}</h4>{RECORRIDOS.map((r) => <Link key={r.n} href={L('/paths/')}>{r.title[loc]}</Link>)}</div>}
         <div><h4>gustavguez</h4>
-          <Link href={L('/about/')}>{f.about}</Link>{!SITE.LAUNCH && <Link href={L('/channel/')}>{f.channel}</Link>}<Link href={L('/projects/')}>{f.projects}</Link>
+          <Link href={L('/about/')}>{f.about}</Link><Link href={L('/angular/')}>Angular</Link><Link href={L('/ai/')}>{d.nav.ai}</Link>{!SITE.LAUNCH && <Link href={L('/channel/')}>{f.channel}</Link>}<Link href={L('/projects/')}>{f.projects}</Link>
           <Link href={L('/blog/')}>{f.blog}</Link><a href="#aviso">{f.newsletter}</a><a href="/rss.xml">RSS</a>
         </div>
         <div><h4>{f.elsewhere}</h4>

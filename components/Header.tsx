@@ -13,6 +13,8 @@ export default function Header({ loc }: { loc: Locale }) {
   const [open, setOpen] = useState(false);
   const items = [
     { href: '/', label: d.nav.home },
+    { href: '/angular/', label: d.nav.angular },
+    { href: '/ai/', label: d.nav.ai },
     { href: '/paths/', label: d.nav.paths, prelaunch: true },
     { href: '/channel/', label: d.nav.channel, prelaunch: true },
     { href: '/projects/', label: d.nav.projects },

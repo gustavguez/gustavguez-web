@@ -31,14 +31,37 @@ export const COMPANIES = [
 
 // Comunidades que organizo. Se muestran debajo de las empresas, en una tarjeta aparte (no van al footer).
 export const COMMUNITIES = [
-  { name: 'Angular MVD', url: 'https://www.meetup.com/angular-mvd/', role: { en: 'Organizer', es: 'Organizador' } as T, logo: '/img/companies/angular-mvd.png', logoH: 40, logoW: 36, desc: { en: 'The Angular community in Uruguay. Meetups and talks to share what we learn building with Angular.', es: 'La comunidad de Angular en Uruguay. Meetups y charlas para compartir lo que aprendemos construyendo con Angular.' } as T },
+  { name: 'Angular MVD', url: 'https://www.meetup.com/angular-mvd/', role: { en: 'Organizer since Nov 2026', es: 'Organizador desde nov 2026' } as T, logo: '/img/companies/angular-mvd.png', logoH: 40, logoW: 36, desc: { en: 'The Angular community in Uruguay. Meetups and talks to share what we learn building with Angular.', es: 'La comunidad de Angular en Uruguay. Meetups y charlas para compartir lo que aprendemos construyendo con Angular.' } as T },
 ];
 
 // Redes del footer. Mientras la URL esté vacía se muestran en gris como «pronto».
 export const SOCIAL = [
+  { label: 'GitHub', url: 'https://github.com/gustavguez' },
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gustavguez' },
   { label: 'X (Twitter)', url: 'https://x.com/gustavguez' },
 ];
+
+// Contacto para organizadores de eventos (página /angular/). Si el email está vacío, el botón lleva a LinkedIn.
+export const SPEAKING = {
+  email: '',
+  fallback: 'https://www.linkedin.com/in/gustavguez',
+};
+
+// Números de Angular MVD para la página /angular/, tal como aparecen en meetup.com/angular-mvd. Un número vacío no se muestra.
+export const ANGULAR_MVD_STATS: { value: string; label: T }[] = [
+  { value: '2.000', label: { en: 'members on Meetup', es: 'miembros en Meetup' } },
+  { value: '110', label: { en: 'past events', es: 'eventos realizados' } },
+  { value: '4,8 ★', label: { en: 'rating from 312 reviews', es: 'de valoración en 312 reseñas' } },
+];
+
+// Próximas charlas. Cuando no hay ninguna, la página muestra la invitación a organizadores.
+export const UPCOMING_TALKS: { title: T; date: T; event: string; url: string }[] = [];
+
+// Temas que puedo dar como charla. Vacío = no se muestra la lista.
+export const TALK_TOPICS: { title: T; desc: T }[] = [];
+
+// Open source relacionado con Angular. Se muestra en /angular/.
+export const ANGULAR_OSS: { name: string; url: string; desc: T; year: string }[] = [];
 
 // Charlas anteriores. Se despliegan al hacer clic.
 // slides: link de descarga de las diapositivas. video: el ID de YouTube (lo que va después de v=), vacío si no hay.
