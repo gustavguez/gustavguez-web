@@ -16,6 +16,10 @@ export default function Talks({ loc }: { loc: Locale }) {
                   <img src={x.thumb || `https://i.ytimg.com/vi/${x.video}/hqdefault.jpg`} alt="" loading="lazy" />
                   <span className="play" aria-hidden="true">▶</span>
                 </a>
+              : x.thumb
+                ? <a className="talk-thumb" href={x.slides} target="_blank" rel="noopener noreferrer" aria-label={`${d.slides}: ${title}`}>
+                    <img src={x.thumb} alt="" loading="lazy" />
+                  </a>
               : <div className="talk-thumb talk-thumb-empty" aria-hidden="true"><span>&lt;/&gt;</span></div>}
             <span className="t-meta">{x.date[loc]} · <a href={x.orgUrl} target="_blank" rel="noopener noreferrer">{x.org}</a></span>
             <h3>{title}</h3>

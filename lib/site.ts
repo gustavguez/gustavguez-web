@@ -76,7 +76,7 @@ export const TALKS: { title: T; when: T; date: T; org: string; orgUrl: string; d
     desc: { en: "A talk for MacaoTech about Scully, an ally for Angular SPAs.", es: "Charla para MacaoTech sobre Scully, un aliado para las SPA en Angular." },
     slides: "https://drive.google.com/file/d/1i5RaMigdEVIfeHwjuF00DGXV_jFTCFc7/view?usp=sharing",
     video: "K08qSDpOXRY",
-    thumb: "/img/talks/scully.jpg",
+    thumb: "/img/talks/scully-sitios-estaticos.jpg",
   },
   {
     title: { en: "Standalone components, directives and pipes", es: "Standalone components, directives and pipes" },
@@ -97,7 +97,7 @@ export const TALKS: { title: T; when: T; date: T; org: string; orgUrl: string; d
     desc: { en: "A talk for Angular Montevideo about content projection with ng-content, a mechanism very similar to the one we used in AngularJS.", es: "Charla para Angular Montevideo sobre proyección de contenido con ng-content, un mecanismo muy parecido al que usábamos en AngularJS." },
     slides: "https://drive.google.com/file/d/1kEBFV8NXjlONpbYcZXgjuObGGu1VUhYR/view?usp=sharing",
     video: "Hst2V4ZMxlU",
-    thumb: "/img/talks/angular.jpg",
+    thumb: "/img/talks/ng-content.jpg",
   },
   {
     title: { en: "An introduction to Dynamic Component Loader", es: "Introducción a Dynamic Component Loader" },
