@@ -45,8 +45,10 @@ export default function HomeView({ loc }: { loc: Locale }) {
       )}
 
       <About loc={loc} short />
-      <Experience loc={loc} />
-      <Certifications loc={loc} variant="band" />
+      <div className="home-compact">
+        <Experience loc={loc} />
+        <Certifications loc={loc} variant="band" />
+      </div>
     </>
   );
 }

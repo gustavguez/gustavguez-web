@@ -533,3 +533,33 @@ img{max-width:100%}
 .pillar-compact .go{margin-top:2px}
 .eco a.pillar-compact:hover .pillar-img img{transform:scale(1.06)}
 @media (max-width:420px){.eco a.pillar-compact{grid-template-columns:104px 1fr}}
+/* formulario "invitame a dar una charla" */
+form.speak{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+form.speak label{display:grid;gap:6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+form.speak .full{grid-column:1/-1}
+form.speak input,form.speak textarea{background:var(--surface);border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:12px 14px;font:15px var(--f-body);text-transform:none;letter-spacing:0;resize:vertical}
+form.speak input::placeholder,form.speak textarea::placeholder{color:var(--dim)}
+form.speak input:focus,form.speak textarea:focus{border-color:var(--accent);outline:none}
+form.speak button{justify-content:center}
+@media (max-width:560px){form.speak{grid-template-columns:1fr}}
+/* foto de charla en /angular */
+.speaker-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.speaker-photo{border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:780/620;background:var(--surface-2)}
+.speaker-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){.speaker-hero{grid-template-columns:1fr}}
+/* home: empresas y certificaciones en versión compacta */
+.home-compact section{padding-block:clamp(40px,5vw,64px)}
+.home-compact .sec-head{margin-bottom:24px}
+.home-compact .sec-head .lede{display:none}
+.home-compact .xp{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.home-compact .xp div{padding:16px;gap:4px}
+.home-compact .xp p{display:none}
+.home-compact .xp-logo{height:30px;margin-bottom:6px}
+.home-compact .xp-logo img,.home-compact .xp-logo-mono{transform:scale(.8);transform-origin:left center}
+.home-compact .xp h3{font-size:18px;margin:0}
+.home-compact .xp-community{padding:12px 16px;margin-top:10px}
+.home-compact .xp-community-txt p{display:none}
+.home-compact .certs-band-txt .lede{display:none}
+.home-compact .certs-band h2{font-size:clamp(26px,3vw,36px)}
+.home-compact .cert-badge img{width:96px;height:96px}
+@media (max-width:860px){.home-compact .xp{grid-template-columns:1fr 1fr}}

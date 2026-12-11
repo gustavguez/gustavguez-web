@@ -13,7 +13,7 @@ export default function Hero({ loc }: { loc: Locale }) {
     <>
       <section className="hero"><div className="wrap hero-grid">
         <div className="hero-copy">
-          <span className="eyebrow">{SITE.author} / {d.role} / {SITE.city}</span>
+          <span className="eyebrow">{SITE.author} / {h.eyebrow} / {SITE.city}</span>
           <h1><span>{h.h1[0]}</span><span>{h.h1[1]}</span><span className="c">{h.h1[2]}<span className="dot">.</span></span></h1>
           <p className="intro">{h.intro}</p>
           <div className="hero-cta">

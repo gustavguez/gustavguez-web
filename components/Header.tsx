@@ -6,7 +6,7 @@ import Logo from './Logo';
 import { SITE } from '@/lib/site';
 import { lp, stripLocale, t, LOCALES, type Locale } from '@/lib/i18n';
 
-export default function Header({ loc }: { loc: Locale }) {
+export default function Header({ loc, hasPosts = true }: { loc: Locale; hasPosts?: boolean }) {
   const full = usePathname() || '/';
   const path = stripLocale(full); // ruta sin /es
   const d = t(loc);
@@ -18,9 +18,9 @@ export default function Header({ loc }: { loc: Locale }) {
     { href: '/paths/', label: d.nav.paths, prelaunch: true },
     { href: '/channel/', label: d.nav.channel, prelaunch: true },
     { href: '/projects/', label: d.nav.projects },
-    { href: '/blog/', label: d.nav.blog },
+    { href: '/blog/', label: d.nav.blog, empty: !hasPosts },
     { href: '/about/', label: d.nav.about },
-  ].filter((i) => !(SITE.LAUNCH && i.prelaunch));
+  ].filter((i) => !(SITE.LAUNCH && i.prelaunch) && !i.empty);
   const isOn = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.replace(/\/$/, '')));
   return (
     <header className="site"><div className="wrap">

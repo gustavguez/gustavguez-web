@@ -52,7 +52,6 @@ export default async function ProjectView({ loc, slug }: { loc: Locale; slug: st
               : <><b style={{ color: 'var(--fg)' }}>{l.label}</b>&nbsp;<span style={{ color: 'var(--dim)' }}>{l.url}</span></>}</li>
           ))}</ul></div>}
           <div className="box"><h4>{d.stack}</h4><span className="chips">{p.stack.map((x) => <span key={x}>{x}</span>)}</span></div>
-          <div className="box"><h4>{d.follow}</h4><p style={{ color: 'var(--muted)', fontSize: 15 }}>{d.followP}</p><a className="btn btn-primary" href="#aviso" style={{ justifyContent: 'center' }}>{t(loc).blog.notify}</a></div>
         </aside>
       </div>
       {cta && (

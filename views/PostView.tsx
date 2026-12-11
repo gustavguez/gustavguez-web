@@ -28,7 +28,6 @@ export default async function PostView({ loc, slug }: { loc: Locale; slug: strin
         <div className="prose" lang={post.lang} dangerouslySetInnerHTML={{ __html: html }} />
         <aside className="side">
           {project && <div className="box"><h4>{d.project}</h4><Link className="rel" href={L(`/projects/${project.slug}/`)}><span className="rel-thumb">◆</span><span><b>{project.name}</b><span>{project.status}</span></span></Link></div>}
-          <div className="box"><h4>{d.helpful}</h4><p style={{ color: 'var(--muted)', fontSize: 15 }}>{d.helpfulP}</p><a className="btn btn-primary" href="#aviso" style={{ justifyContent: 'center' }}>{d.notify}</a></div>
         </aside>
       </div>
       {next.slug !== post.slug && (
