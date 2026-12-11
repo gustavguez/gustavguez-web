@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PillarCards from './PillarCards';
 import { lp, t, type Locale } from '@/lib/i18n';
 
 export default function About({ loc, short = false, page = false }: { loc: Locale; short?: boolean; page?: boolean }) {
@@ -16,10 +17,7 @@ export default function About({ loc, short = false, page = false }: { loc: Local
       </div>
       <div style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
         <span className="mono" style={{ color: 'var(--dim)' }}>{d.elsewhereH}</span>
-        <div className="eco" style={{ gridTemplateColumns: '1fr' }}>
-          <Link href={lp(loc, '/angular/')}><h3>Angular</h3><p>{d.toAngular}</p><span className="go">→</span></Link>
-          <Link href={lp(loc, '/ai/')}><h3>{t(loc).nav.ai}</h3><p>{d.toAi}</p><span className="go">→</span></Link>
-        </div>
+        <PillarCards loc={loc} stacked compact />
       </div>
     </div></section>
   );

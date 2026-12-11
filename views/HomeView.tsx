@@ -5,6 +5,7 @@ import Hero from '@/components/Hero';
 import PostCard from '@/components/PostCard';
 import ProjectCard from '@/components/ProjectCard';
 import About from '@/components/About';
+import PillarCards from '@/components/PillarCards';
 import Experience from '@/components/Experience';
 import Certifications from '@/components/Certifications';
 import { getPosts, getProjects } from '@/lib/content';
@@ -25,14 +26,7 @@ export default function HomeView({ loc }: { loc: Locale }) {
 
       <section id="ecosistema"><div className="wrap">
         <div className="sec-head"><span className="eyebrow">{d.pillars.eyebrow}</span><h2>{d.pillars.h}</h2><p className="lede">{d.pillars.lede}</p></div>
-        <div className="eco" style={{ gridTemplateColumns: 'repeat(2,minmax(0,1fr))' }}>
-          {([['/angular/', d.pillars.angular, '/img/pillars/angular.jpg'], ['/ai/', d.pillars.ai, '/img/pillars/ai.svg']] as const).map(([href, x, img], i) => (
-            <Link key={href} className="pillar" href={lp(loc, href)}>
-              <span className="pillar-img"><img src={img} alt="" loading="lazy" /></span>
-              <span className="mono" style={{ color: 'var(--dim)' }}>0{i + 1}</span><h3>{x.t}</h3><p>{x.p}</p><span className="go">{x.go} →</span>
-            </Link>
-          ))}
-        </div>
+        <PillarCards loc={loc} />
       </div></section>
 
       <section style={line}><div className="wrap">
