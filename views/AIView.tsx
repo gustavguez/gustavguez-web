@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import RoutesMap from '@/components/RoutesMap';
 import Lock from '@/components/Lock';
-import { NOW } from '@/lib/site';
+import { NOW, SITE } from '@/lib/site';
 import { toneClass } from '@/lib/content';
 import { lp, t, type Locale } from '@/lib/i18n';
 
@@ -15,21 +15,20 @@ export default function AIView({ loc }: { loc: Locale }) {
   const ECO = [
     { ...h.eco[0], href: lp(loc, '/paths/'), lock: true },
     { ...h.eco[1], href: lp(loc, '/channel/'), lock: true },
-    { ...h.eco[2], href: '#aviso', lock: false },
   ];
   return (
     <>
       <section style={{ paddingTop: 'clamp(40px,5vw,72px)' }}><div className="wrap">
         <div className="sec-head"><span className="eyebrow">{d.eyebrow}</span><h1 className="h2">{d.h}</h1><p className="lede">{d.lede}</p></div>
-        <div className="eco" style={{ gridTemplateColumns: 'repeat(3,minmax(0,1fr))' }}>{ECO.map((x, i) => {
-          const inner = <><span className="mono" style={{ color: 'var(--dim)' }}>0{i + 1}</span><h3>{x.t}</h3><p>{x.p}</p><span className="go">{x.lock ? h.soon : `${x.go} →`}</span></>;
-          return x.lock ? <Lock key={x.t} href={x.href} title={all.soon.title}>{inner}</Lock> : <a key={x.t} href={x.href}>{inner}</a>;
-        })}</div>
+        {!SITE.LAUNCH && <div className="eco" style={{ gridTemplateColumns: 'repeat(2,minmax(0,1fr))' }}>{ECO.map((x, i) => {
+          const inner = <><span className="mono" style={{ color: 'var(--dim)' }}>0{i + 1}</span><h3>{x.t}</h3><p>{x.p}</p><span className="go">{`${x.go} →`}</span></>;
+          return <Lock key={x.t} href={x.href} title={all.soon.title}>{inner}</Lock>;
+        })}</div>}
       </div></section>
 
-      <RoutesMap loc={loc} />
+      {!SITE.LAUNCH && <RoutesMap loc={loc} />}
 
-      <section style={line}><div className="wrap principles">
+      <section style={SITE.LAUNCH ? undefined : line}><div className="wrap principles">
         <div style={{ display: 'grid', gap: 18 }}><span className="eyebrow">{h.principlesEyebrow}</span><p className="quote">{h.quote}</p></div>
         <dl className="plist">{h.principles.map((p) => <div key={p.dt}><dt>{p.dt}</dt><dd>{p.dd}</dd></div>)}</dl>
       </div></section>

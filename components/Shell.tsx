@@ -3,9 +3,10 @@ import type { Metadata, Viewport } from 'next';
 import '@/app/globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import Newsletter from '@/components/Newsletter';
+import SpeakForm from '@/components/SpeakForm';
 import CopyButtons from '@/components/CopyButtons';
 import { SITE } from '@/lib/site';
+import { getPosts } from '@/lib/content';
 import { t, OG_LOCALE, type Locale } from '@/lib/i18n';
 
 export const shellMetadata = (loc: Locale): Metadata => ({
@@ -43,9 +44,9 @@ export default function Shell({ loc, children }: { loc: Locale; children: React.
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@600;700&display=swap" />
       </head>
       <body>
-        <Header loc={loc} />
+        <Header loc={loc} hasPosts={getPosts(loc).length > 0} />
         <main>{children}</main>
-        <Newsletter loc={loc} />
+        <SpeakForm loc={loc} />
         <Footer loc={loc} />
         <CopyButtons />
       </body>
