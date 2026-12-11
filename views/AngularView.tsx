@@ -1,4 +1,5 @@
 // Página /angular/: el resumen de todo lo que hago con Angular (charlas, comunidad, artículos, open source).
+import { ext } from '@/lib/ext';
 import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import Talks from '@/components/Talks';
@@ -36,7 +37,7 @@ export default function AngularView({ loc }: { loc: Locale }) {
         <div className="sec-head"><span className="eyebrow">{d.talksEyebrow}</span><h2>{d.talksH}</h2><p className="lede">{d.talksLede}</p></div>
         {UPCOMING_TALKS.length > 0 && <div className="upcoming">
           <span className="mono" style={{ color: 'var(--dim)' }}>{d.upcomingEyebrow}</span>
-          {UPCOMING_TALKS.map((u) => <a key={u.url} href={u.url} target="_blank" rel="noopener noreferrer"><b>{u.title[loc]}</b> · {u.event} · {u.date[loc]}</a>)}
+          {UPCOMING_TALKS.map((u) => <a key={u.url} href={ext(u.url)} target="_blank" rel="noopener"><b>{u.title[loc]}</b> · {u.event} · {u.date[loc]}</a>)}
         </div>}
         <Talks loc={loc} />
       </div></section>
@@ -44,9 +45,9 @@ export default function AngularView({ loc }: { loc: Locale }) {
       <section style={line}><div className="wrap">
         <div className="sec-head"><span className="eyebrow">{d.communityEyebrow}</span><h2>{d.communityH}</h2><p className="lede">{d.communityLede}</p></div>
         <div className="xp-community" style={{ marginTop: 0 }}>
-          <a className="xp-community-logo" href={mvd.url} target="_blank" rel="noopener noreferrer" aria-label={mvd.name}><img src={mvd.logo} alt="" width={mvd.logoW} height={mvd.logoH} /></a>
+          <a className="xp-community-logo" href={ext(mvd.url)} target="_blank" rel="noopener" aria-label={mvd.name}><img src={mvd.logo} alt="" width={mvd.logoW} height={mvd.logoH} /></a>
           <div className="xp-community-txt"><span className="mono" style={{ color: 'var(--dim)' }}>{mvd.role[loc]}</span><h3>{mvd.name}</h3><p>{mvd.desc[loc]}</p></div>
-          <a className="co-link" href={mvd.url} target="_blank" rel="noopener noreferrer">{host(mvd.url)}</a>
+          <a className="co-link" href={ext(mvd.url)} target="_blank" rel="noopener">{host(mvd.url)}</a>
         </div>
         {stats.length > 0 && <div className="facts" style={{ marginTop: 14 }}>{stats.map((s) => <div key={s.label.en}><b>{s.value}</b><span>{s.label[loc]}</span></div>)}</div>}
       
@@ -62,7 +63,7 @@ export default function AngularView({ loc }: { loc: Locale }) {
       {ANGULAR_OSS.length > 0 && <section style={line}><div className="wrap">
         <div className="sec-head"><span className="eyebrow">{d.ossEyebrow}</span><h2>{d.ossH}</h2></div>
         <div className="post-grid">{ANGULAR_OSS.map((o) => (
-          <a className="proj-card" key={o.url} href={o.url} target="_blank" rel="noopener noreferrer">
+          <a className="proj-card" key={o.url} href={ext(o.url)} target="_blank" rel="noopener">
             <span className="mono" style={{ color: 'var(--dim)' }}>{o.year}</span><h3>{o.name}</h3><p>{o.desc[loc]}</p><span className="go">GITHUB ↗</span>
           </a>
         ))}</div>

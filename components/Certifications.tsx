@@ -1,3 +1,4 @@
+import { ext } from '@/lib/ext';
 import { CERTS } from '@/lib/site';
 import { t, type Locale } from '@/lib/i18n';
 
@@ -20,7 +21,7 @@ export default function Certifications({ loc, variant = 'band' }: { loc: Locale;
               <span><b>{c.issuer}</b>{c.year[loc]}</span>
             </div>
           ) : (
-            <a key={c.badge} className="cert-badge" href={c.url} target="_blank" rel="noopener noreferrer" title={c.name[loc]}>
+            <a key={c.badge} className="cert-badge" href={ext(c.url)} target="_blank" rel="noopener" title={c.name[loc]}>
               <img src={c.badge} alt={c.name[loc]} width={132} height={132} />
               <span>{c.year[loc]}</span>
             </a>
@@ -34,7 +35,7 @@ export default function Certifications({ loc, variant = 'band' }: { loc: Locale;
       <div className="sec-head"><span className="eyebrow">{d.eyebrow}</span><h2>{d.gridH}</h2>
         <p className="lede">{d.gridLede}</p></div>
       <div className="certs-grid">{CERTS.map((c) => (
-        <a key={c.badge} className="cert-card" href={c.url} target="_blank" rel="noopener noreferrer">
+        <a key={c.badge} className="cert-card" href={ext(c.url)} target="_blank" rel="noopener">
           <img src={c.badge} alt="" width={88} height={88} />
           <div><span className="mono" style={{ color: 'var(--dim)', display: 'block' }}>{c.level} · {c.year[loc]}</span><h3>{c.name[loc]}</h3><span className="co-link">{d.verify}</span></div>
         </a>

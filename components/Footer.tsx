@@ -1,3 +1,4 @@
+import { ext } from '@/lib/ext';
 import Link from 'next/link';
 import Logo from './Logo';
 import { SITE, SOCIAL, RECORRIDOS } from '@/lib/site';
@@ -27,7 +28,7 @@ export default function Footer({ loc }: { loc: Locale }) {
           {hasPosts && <Link href={L('/blog/')}>{f.blog}</Link>}<a href="#charla">{f.newsletter}</a><a href="/rss.xml">RSS</a>
         </div>
         <div><h4>{f.elsewhere}</h4>
-          {SOCIAL.filter((s) => s.url).map((s) => <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
+          {SOCIAL.filter((s) => s.url).map((s) => <a key={s.label} href={ext(s.url)} target="_blank" rel="noopener">{s.label}</a>)}
         </div>
       </div>
       <div className="f-bottom"><span>© {new Date().getFullYear()} {SITE.author} · {SITE.city}, Uruguay</span><span>{d.tagline}</span></div>

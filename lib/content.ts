@@ -22,7 +22,7 @@ function rehypeExternalLinks() {
   return (tree: HNode) => {
     const walk = (n: HNode) => {
       if (n.type === 'element' && n.tagName === 'a' && /^https?:\/\//.test(String(n.properties?.href ?? ''))) {
-        n.properties = { ...n.properties, target: '_blank', rel: ['noopener', 'noreferrer'] };
+        n.properties = { ...n.properties, target: '_blank', rel: ['noopener'] };
       }
       n.children?.forEach(walk);
     };
