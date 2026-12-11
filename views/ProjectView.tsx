@@ -1,3 +1,4 @@
+import { ext } from '@/lib/ext';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PostRow from '@/components/PostRow';
@@ -48,14 +49,14 @@ export default async function ProjectView({ loc, slug }: { loc: Locale; slug: st
         <aside className="side">
           {p.links.length > 0 && <div className="box"><h4>{d.links}</h4><ul>{p.links.map((l) => (
             <li key={l.label}>{l.url.startsWith('http')
-              ? <a href={l.url} target="_blank" rel="noopener noreferrer"><b>{l.label}</b> ↗</a>
+              ? <a href={ext(l.url)} target="_blank" rel="noopener"><b>{l.label}</b> ↗</a>
               : <><b style={{ color: 'var(--fg)' }}>{l.label}</b>&nbsp;<span style={{ color: 'var(--dim)' }}>{l.url}</span></>}</li>
           ))}</ul></div>}
           <div className="box"><h4>{d.stack}</h4><span className="chips">{p.stack.map((x) => <span key={x}>{x}</span>)}</span></div>
         </aside>
       </div>
       {cta && (
-        <a className="project-cta" href={cta.url} target="_blank" rel="noopener noreferrer">
+        <a className="project-cta" href={ext(cta.url)} target="_blank" rel="noopener">
           <span className="project-cta-text">
             <b>{cta.label}</b>
             <small>{cta.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</small>
