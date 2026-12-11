@@ -6,7 +6,7 @@ import { lp, t, type Locale } from '@/lib/i18n';
 export default function PillarCards({ loc, stacked = false, compact = false }: { loc: Locale; stacked?: boolean; compact?: boolean }) {
   const p = t(loc).pillars;
   const items = [
-    { href: '/angular/', x: p.angular, img: '/img/pillars/angular.jpg' },
+    { href: '/angular/', x: p.angular, img: '/img/pillars/angular.svg' },
     { href: '/ai/', x: p.ai, img: '/img/pillars/ai.svg' },
   ];
   return (
@@ -14,7 +14,7 @@ export default function PillarCards({ loc, stacked = false, compact = false }: {
       {items.map(({ href, x, img }, i) => (
         compact
           ? <Link key={href} className="pillar-compact" href={lp(loc, href)}>
-              <span className="pillar-img"><img src={img} alt="" loading="lazy" /></span>
+              <span className="pillar-img"><img src={img.replace('.svg', '-sq.svg')} alt="" loading="lazy" /></span>
               <span className="pc-txt"><h3>{x.t}</h3><p>{x.p}</p><span className="go">{x.go} →</span></span>
             </Link>
           : <Link key={href} className="pillar" href={lp(loc, href)}>
