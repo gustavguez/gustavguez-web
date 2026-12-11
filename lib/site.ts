@@ -87,6 +87,7 @@ export const TALKS: { title: T; when: T; date: T; org: string; orgUrl: string; d
     desc: { en: "A talk for Angular Montevideo about taking Angular to a place where components, directives and pipes play a more central role. It wasn’t recorded, so there’s no video.", es: "Charla para Angular Montevideo sobre llevar Angular hacia un lugar donde los componentes, las directivas y los pipes tienen un papel más central. No se grabó, así que no hay video." },
     slides: "https://drive.google.com/file/d/1jQDk7MP_9UsCxdn02kDNezP3Kp_ywY8L/view?usp=sharing",
     video: "",
+    thumb: "/img/talks/standalone.jpg",
   },
   {
     title: { en: "Content projection with ng-content", es: "Proyección de contenido usando ng-content" },
@@ -108,7 +109,7 @@ export const TALKS: { title: T; when: T; date: T; org: string; orgUrl: string; d
     desc: { en: "A talk for Angular Montevideo about Dynamic Component Loader (DCL): creating component instances, loading data into them and rendering them at runtime.", es: "Charla para Angular Montevideo sobre Dynamic Component Loader (DCL): crear instancias de componentes, cargarles información y renderizarlos en tiempo de ejecución." },
     slides: "https://drive.google.com/file/d/1oUeXKUxtWr9B6WhxEd0_bT_t7N_1JQHG/view?usp=sharing",
     video: "nWLu7-USOxk",
-    thumb: "/img/talks/angular.jpg",
+    thumb: "/img/talks/dynamic-component-loader.jpg",
   },
 ];
 
