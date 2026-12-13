@@ -15,11 +15,10 @@ export default function Footer({ loc }: { loc: Locale }) {
   return (
     <footer className="site"><div className="wrap">
       <div className="f-top">
-        <div>
+        <div className="f-brand">
           <Link className="brand" href={L('/')}><Logo />gustavguez</Link>
           <p>{d.description}</p>
         </div>
-      </div>
       <div className="f-cols">
         {/* Mientras SITE.LAUNCH sea true, el footer muestra sólo lo que ya está abierto. */}
         {!SITE.LAUNCH && <div><h4>{f.paths}</h4>{RECORRIDOS.map((r) => <Link key={r.n} href={L('/paths/')}>{r.title[loc]}</Link>)}</div>}
@@ -30,6 +29,7 @@ export default function Footer({ loc }: { loc: Locale }) {
         <div><h4>{f.elsewhere}</h4>
           {SOCIAL.filter((s) => s.url).map((s) => <a key={s.label} href={ext(s.url)} target="_blank" rel="noopener">{s.label}</a>)}
         </div>
+      </div>
       </div>
       <div className="f-bottom"><span>© {new Date().getFullYear()} {SITE.author} · {SITE.city}, Uruguay</span><span>{d.tagline}</span></div>
     </div></footer>
