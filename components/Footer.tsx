@@ -31,7 +31,7 @@ export default function Footer({ loc }: { loc: Locale }) {
         </div>
       </div>
       </div>
-      <div className="f-bottom"><span>© {new Date().getFullYear()} {SITE.author} · {SITE.city}, Uruguay</span><span>{d.tagline}</span></div>
+      <div className="f-bottom"><span>© {new Date().getFullYear()} {SITE.author} · Uruguay</span><span>{d.tagline}</span></div>
     </div></footer>
   );
 }
