@@ -82,7 +82,7 @@ export const DICT = {
       communityEyebrow: 'Community', communityH: 'Angular MVD.', communityLede: 'I joined the organizing team in November 2026. These are the community’s numbers on Meetup.',
       writingEyebrow: 'Writing', writingH: 'Angular articles.', writingEmpty: 'The first Angular articles are on their way, in English and Spanish.', writingAll: 'See the whole blog',
       ossEyebrow: 'Open source', ossH: 'Angular code I’ve shared.',
-      talkPhotoAlt: 'Gus giving a talk in front of an audience', talkPhotosLabel: 'Photos from my talks', talkPhotoAlts: ['Gus presenting Angular 18 at an Angular MVD meetup', 'Gus going over the agenda at an Angular MVD meetup'], speakEyebrow: 'For organizers', speakH: 'Want me to speak at your event?', speakLede: 'Meetups, conferences or companies: write to me and we’ll talk.',
+      talkPhotoAlt: 'Gus giving a talk in front of an audience', talkPhotosLabel: 'Photos from my talks', talkPhotoPrev: 'Previous photo', talkPhotoNext: 'Next photo', talkPhotoAlts: ['Gus presenting Angular 18 at an Angular MVD meetup', 'Gus going over the agenda at an Angular MVD meetup'], speakEyebrow: 'For organizers', speakH: 'Want me to speak at your event?', speakLede: 'Meetups, conferences or companies: write to me and we’ll talk.',
       speakCta: 'Get in touch', toAi: 'I also teach AI from the ground up →',
     },
     aiPage: {
@@ -210,7 +210,7 @@ export const DICT = {
       communityEyebrow: 'Comunidad', communityH: 'Angular MVD.', communityLede: 'Me sumé a la organización en noviembre de 2026. Estos son los números de la comunidad en Meetup.',
       writingEyebrow: 'Escritura', writingH: 'Artículos de Angular.', writingEmpty: 'Los primeros artículos de Angular están en camino, en español y en inglés.', writingAll: 'Ver todo el blog',
       ossEyebrow: 'Open source', ossH: 'Código de Angular que compartí.',
-      talkPhotoAlt: 'Gus dando una charla frente al público', talkPhotosLabel: 'Fotos de mis charlas', talkPhotoAlts: ['Gus presentando Angular 18 en una meetup de Angular MVD', 'Gus repasando la agenda en una meetup de Angular MVD'], speakEyebrow: 'Para organizadores', speakH: '¿Querés que hable en tu evento?', speakLede: 'Meetups, conferencias o empresas: escribime y lo hablamos.',
+      talkPhotoAlt: 'Gus dando una charla frente al público', talkPhotosLabel: 'Fotos de mis charlas', talkPhotoPrev: 'Foto anterior', talkPhotoNext: 'Foto siguiente', talkPhotoAlts: ['Gus presentando Angular 18 en una meetup de Angular MVD', 'Gus repasando la agenda en una meetup de Angular MVD'], speakEyebrow: 'Para organizadores', speakH: '¿Querés que hable en tu evento?', speakLede: 'Meetups, conferencias o empresas: escribime y lo hablamos.',
       speakCta: 'Escribime', toAi: 'También enseño IA desde la base →',
     },
     aiPage: {

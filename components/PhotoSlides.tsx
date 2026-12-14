@@ -1,34 +1,38 @@
 'use client';
-// Carrusel de fotos para la hero de /angular/: pasa solo cada 5 s, se pausa al pasar el mouse
-// y respeta "reducir movimiento". Los puntos de abajo permiten elegir la foto.
+// Carrusel de fotos para la hero de /angular/: pasa solo cada `seconds` segundos (el contador
+// se reinicia al cambiar de foto a mano). Flechas al pasar el mouse y puntos abajo para elegir.
 import { useEffect, useState } from 'react';
 
 export type Slide = { src: string; alt: string; pos?: string };
 
-export default function PhotoSlides({ slides, label }: { slides: Slide[]; label: string }) {
+export default function PhotoSlides({ slides, label, prev, next, seconds = 5 }: {
+  slides: Slide[]; label: string; prev: string; next: string; seconds?: number;
+}) {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const go = (d: number) => setI((n) => (n + d + slides.length) % slides.length);
 
   useEffect(() => {
-    if (paused || slides.length < 2) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const id = setInterval(() => setI((n) => (n + 1) % slides.length), 5000);
-    return () => clearInterval(id);
-  }, [paused, slides.length]);
+    if (slides.length < 2) return;
+    const id = setTimeout(() => setI((n) => (n + 1) % slides.length), seconds * 1000);
+    return () => clearTimeout(id);
+  }, [i, seconds, slides.length]);
 
   return (
-    <div className="speaker-photo slides" role="region" aria-roledescription="carousel" aria-label={label}
-      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div className="speaker-photo slides" role="region" aria-roledescription="carousel" aria-label={label}>
       {slides.map((s, n) => (
         <img key={s.src} src={s.src} alt={s.alt} aria-hidden={n !== i} className={n === i ? 'on' : undefined}
           style={s.pos ? { objectPosition: s.pos } : undefined} loading={n === 0 ? 'eager' : 'lazy'} />
       ))}
-      {slides.length > 1 && <div className="slides-dots">
-        {slides.map((s, n) => (
-          <button key={s.src} type="button" aria-label={`${n + 1} / ${slides.length}`} aria-current={n === i}
-            className={n === i ? 'on' : undefined} onClick={() => setI(n)} />
-        ))}
-      </div>}
+      {slides.length > 1 && <>
+        <button type="button" className="slides-arrow prev" aria-label={prev} onClick={() => go(-1)}>‹</button>
+        <button type="button" className="slides-arrow next" aria-label={next} onClick={() => go(1)}>›</button>
+        <div className="slides-dots">
+          {slides.map((s, n) => (
+            <button key={s.src} type="button" aria-label={`${n + 1} / ${slides.length}`} aria-current={n === i}
+              className={n === i ? 'on' : undefined} onClick={() => setI(n)} />
+          ))}
+        </div>
+      </>}
     </div>
   );
 }

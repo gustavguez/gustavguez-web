@@ -552,7 +552,12 @@ form.speak button{justify-content:center}
 .slides-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
 .slides-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .3s ease,background .3s ease}
 .slides-dots button.on{width:22px;background:#fff}
-@media (prefers-reduced-motion:reduce){.slides img,.slides-dots button{transition:none}}
+.slides-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:99px;border:0;background:rgba(10,18,34,.6);color:#fff;font-size:26px;line-height:1;padding:0 0 3px;cursor:pointer;opacity:0;transition:opacity .25s ease,background .2s ease;backdrop-filter:blur(4px)}
+.slides-arrow.prev{left:12px}.slides-arrow.next{right:12px}
+.slides-arrow:hover{background:rgba(10,18,34,.85)}
+.slides:hover .slides-arrow,.slides-arrow:focus-visible{opacity:1}
+@media (hover:none){.slides-arrow{opacity:1;width:34px;height:34px;font-size:22px}}
+@media (prefers-reduced-motion:reduce){.slides img,.slides-dots button,.slides-arrow{transition:none}}
 @media (max-width:860px){.speaker-hero{grid-template-columns:1fr}}
 /* home: empresas y certificaciones en versión compacta */
 .home-compact section{padding-block:clamp(40px,5vw,64px)}
