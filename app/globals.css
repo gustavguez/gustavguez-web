@@ -546,6 +546,13 @@ form.speak button{justify-content:center}
 .speaker-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
 .speaker-photo{border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:780/620;background:var(--surface-2)}
 .speaker-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.slides{position:relative}
+.slides img{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+.slides img.on{opacity:1}
+.slides-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.slides-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .3s ease,background .3s ease}
+.slides-dots button.on{width:22px;background:#fff}
+@media (prefers-reduced-motion:reduce){.slides img,.slides-dots button{transition:none}}
 @media (max-width:860px){.speaker-hero{grid-template-columns:1fr}}
 /* home: empresas y certificaciones en versión compacta */
 .home-compact section{padding-block:clamp(40px,5vw,64px)}

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import Talks from '@/components/Talks';
 import PostCard from '@/components/PostCard';
+import PhotoSlides from '@/components/PhotoSlides';
 import { personJsonLd } from '@/lib/seo';
 import { TALKS, COMMUNITIES, ANGULAR_MVD_STATS, ANGULAR_OSS, UPCOMING_TALKS } from '@/lib/site';
 import { getPosts } from '@/lib/content';
@@ -29,7 +30,11 @@ export default function AngularView({ loc }: { loc: Locale }) {
               {d.facts.map((f) => <div key={f.v}><b>{f.v}</b><span>{f.l}</span></div>)}
             </div>
           </div>
-          <div className="speaker-photo"><img src="/img/talks/gus-charla.jpg" alt={d.talkPhotoAlt} /></div>
+          <PhotoSlides label={d.talkPhotosLabel} slides={[
+            { src: '/img/talks/gus-charla.jpg', alt: d.talkPhotoAlt },
+            { src: '/img/talks/angular-18-charla.jpg', alt: d.talkPhotoAlts[0], pos: '72% 50%' },
+            { src: '/img/talks/angular-mvd-agenda.jpg', alt: d.talkPhotoAlts[1], pos: '40% 50%' },
+          ]} />
         </div>
       </div></section>
 
