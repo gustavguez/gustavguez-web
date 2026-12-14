@@ -108,6 +108,15 @@ nav.main a.btn,nav.main a.btn:hover{color:var(--accent-ink)}
 .doodles .t2 b{font-weight:400;animation:blink 1s steps(2,start) infinite}
 @keyframes type{from{max-width:0}to{max-width:20ch}}.doodles .d3 path{animation-delay:.6s}.doodles .d4 path{animation-delay:.8s}
 @keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+/* La foto de la home "respira": zoom y paneo lentos, y los dibujos flotan un poco. */
+.portrait img{transform-origin:50% 30%;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.09) translate(-1.5%,1%)}}
+.doodles .note{animation:float-note 5s ease-in-out 1.5s infinite}
+@keyframes float-note{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-7px)}}
+.doodles .term-mini{animation:float-term 6s ease-in-out 3.6s infinite}
+@keyframes float-term{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-5px)}}
+.doodles .rec{animation:float-rec 4.4s ease-in-out infinite}
+@keyframes float-rec{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(5deg) translateY(4px)}}
 .ticker{border-block:1px solid var(--line);overflow:hidden;font-family:var(--f-mono);font-size:13px;color:var(--muted);white-space:nowrap}
 .ticker div{display:inline-flex;gap:28px;padding-block:14px;animation:tick 40s linear infinite}
 .ticker span::before{content:"◦";color:var(--accent);margin-right:28px}
