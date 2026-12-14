@@ -1,6 +1,6 @@
 // Links externos: a los sitios que no son plataformas grandes les agregamos UTM
 // para que en sus estadísticas se vea que la visita viene de gustavguez.com.
-const SIN_UTM = ['drive.google.com', 'youtube.com', 'youtu.be', 'linkedin.com', 'x.com', 'github.com', 'meetup.com', 'certmetrics.com'];
+const SIN_UTM = ['drive.google.com', 'youtube.com', 'youtu.be', 'linkedin.com', 'x.com', 'instagram.com', 'github.com', 'meetup.com', 'certmetrics.com'];
 
 export function ext(url: string): string {
   if (!url || !/^https?:\/\//.test(url)) return url;
