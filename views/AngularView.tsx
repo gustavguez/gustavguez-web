@@ -30,7 +30,7 @@ export default function AngularView({ loc }: { loc: Locale }) {
               {d.facts.map((f) => <div key={f.v}><b>{f.v}</b><span>{f.l}</span></div>)}
             </div>
           </div>
-          <PhotoSlides seconds={5} label={d.talkPhotosLabel} prev={d.talkPhotoPrev} next={d.talkPhotoNext} slides={[
+          <PhotoSlides seconds={3} label={d.talkPhotosLabel} prev={d.talkPhotoPrev} next={d.talkPhotoNext} slides={[
             { src: '/img/talks/gus-charla.jpg', alt: d.talkPhotoAlt },
             { src: '/img/talks/angular-18-charla.jpg', alt: d.talkPhotoAlts[0], pos: '72% 50%' },
             { src: '/img/talks/angular-mvd-agenda.jpg', alt: d.talkPhotoAlts[1], pos: '40% 50%' },
