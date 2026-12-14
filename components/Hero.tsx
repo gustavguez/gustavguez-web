@@ -1,5 +1,6 @@
 // Hero de la home: titular, foto y los dibujos animados alrededor (nunca sobre la cara).
 import Link from 'next/link';
+import PortraitTilt from '@/components/PortraitTilt';
 import { SITE } from '@/lib/site';
 import { lp, t, type Locale } from '@/lib/i18n';
 
@@ -34,6 +35,7 @@ export default function Hero({ loc }: { loc: Locale }) {
             <span className="hand note">{h.note[0]}<br />{h.note[1]}</span>
             <svg className="d3" style={{ bottom: '15%', right: '7%', width: '42%', height: '7%' }} viewBox="0 0 180 30"><path style={len(220)} d="M4 18 C 40 6, 80 28, 120 14 S 170 10, 176 16" /></svg>
           </div>
+          <PortraitTilt />
           <span className="tag">Gus<b><span className="circ">{SITE.years}<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M58 6 C30 2 6 12 5 30 C4 48 30 57 55 55 C80 53 96 42 95 27 C94 12 74 4 48 8" /></svg></span> {h.tag}</b></span>
         </div>
       </div></section>

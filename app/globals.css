@@ -108,9 +108,11 @@ nav.main a.btn,nav.main a.btn:hover{color:var(--accent-ink)}
 .doodles .t2 b{font-weight:400;animation:blink 1s steps(2,start) infinite}
 @keyframes type{from{max-width:0}to{max-width:20ch}}.doodles .d3 path{animation-delay:.6s}.doodles .d4 path{animation-delay:.8s}
 @keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
-/* La foto de la home "respira": zoom y paneo lentos, y los dibujos flotan un poco. */
-.portrait img{transform-origin:50% 30%;animation:kenburns 12s ease-in-out infinite alternate}
-@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.16) translate(-2.5%,1.5%)}}
+/* La foto de la home se inclina en 3D siguiendo el mouse (o sola, despacio, si no hay mouse)
+   y los dibujos se mueven en otra capa. Las variables --mx y --my las pone PortraitTilt. */
+.portrait{transform:perspective(1000px) rotateX(calc(var(--my,0) * -7deg)) rotateY(calc(var(--mx,0) * 9deg));will-change:transform}
+.portrait img{transform:scale(1.1) translate(calc(var(--mx,0) * -14px),calc(var(--my,0) * -14px))}
+.portrait .doodles{transform:translate(calc(var(--mx,0) * 16px),calc(var(--my,0) * 16px))}
 .doodles .note{animation:float-note 5s ease-in-out 1.5s infinite}
 @keyframes float-note{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-7px)}}
 .doodles .term-mini{animation:float-term 6s ease-in-out 3.6s infinite}
