@@ -90,6 +90,7 @@ export const DICT = {
       eyebrow: 'Artificial intelligence', h: 'AI, explained from the ground up.',
       lede: 'Paths, videos and projects to understand what happens underneath: from how code thinks to building agents. Everything free.',
       toAngular: 'My Angular work: talks and community →',
+      writingEyebrow: 'Writing', writingH: 'AI articles.', writingAll: 'See the whole blog',
     },
     routes: {
       eyebrow: 'Learning paths', h: 'The paths are on their way.',
@@ -218,6 +219,7 @@ export const DICT = {
       eyebrow: 'Inteligencia artificial', h: 'IA, explicada desde la base.',
       lede: 'Recorridos, videos y proyectos para entender qué pasa por debajo: de cómo piensa el código a construir agentes. Todo gratis.',
       toAngular: 'Mi trabajo con Angular: charlas y comunidad →',
+      writingEyebrow: 'Escritura', writingH: 'Artículos de IA.', writingAll: 'Ver todo el blog',
     },
     routes: {
       eyebrow: 'Recorridos de aprendizaje', h: 'Los recorridos se vienen.',

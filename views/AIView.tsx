@@ -1,9 +1,10 @@
-// Página /ai/: recorridos, canal, newsletter y lo que estoy construyendo con IA.
+// Página /ai/: recorridos, canal, artículos de IA y lo que estoy construyendo con IA.
 import Link from 'next/link';
 import RoutesMap from '@/components/RoutesMap';
 import Lock from '@/components/Lock';
 import { NOW, SITE } from '@/lib/site';
-import { toneClass } from '@/lib/content';
+import PostCard from '@/components/PostCard';
+import { getPosts, toneClass } from '@/lib/content';
 import { lp, t, type Locale } from '@/lib/i18n';
 
 const line = { borderTop: '1px solid var(--line)' };
@@ -12,6 +13,8 @@ export default function AIView({ loc }: { loc: Locale }) {
   const all = t(loc);
   const d = all.aiPage;
   const h = all.home;
+  // Artículos del blog con la etiqueta IA (también aparecen en /blog/).
+  const posts = getPosts(loc).filter((p) => /\b(ia|ai)\b/i.test(p.tag));
   const ECO = [
     { ...h.eco[0], href: lp(loc, '/paths/'), lock: true },
     { ...h.eco[1], href: lp(loc, '/channel/'), lock: true },
@@ -27,6 +30,13 @@ export default function AIView({ loc }: { loc: Locale }) {
       </div></section>
 
       {!SITE.LAUNCH && <RoutesMap loc={loc} />}
+
+      {posts.length > 0 && <section style={line}><div className="wrap">
+        <div className="sec-head"><span className="eyebrow">{d.writingEyebrow}</span><h2>{d.writingH}</h2></div>
+        <div className="post-grid">{posts.slice(0, 6).map((p) => <PostCard key={p.slug} post={p} loc={loc} />)}</div>
+        <div style={{ marginTop: 22 }}><Link className="btn btn-ghost" href={lp(loc, '/blog/')}>{d.writingAll}</Link></div>
+      </div></section>}
+
 
       <section style={SITE.LAUNCH ? undefined : line}><div className="wrap principles">
         <div style={{ display: 'grid', gap: 18 }}><span className="eyebrow">{h.principlesEyebrow}</span><p className="quote">{h.quote}</p></div>
