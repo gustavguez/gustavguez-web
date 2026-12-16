@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import PostView from '@/views/PostView';
-import { getPosts } from '@/lib/content';
+import { getPosts, postPaths } from '@/lib/content';
 import { pageMeta } from '@/lib/seo';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPosts('en').find((p) => p.slug === slug);
-  return post ? pageMeta('en', `/blog/${post.slug}/`, { title: post.title, description: post.description, type: 'article' }) : { robots: { index: false } };
+  return post ? pageMeta('en', `/blog/${post.slug}/`, { title: post.title, description: post.description, type: 'article', paths: postPaths(post.id) }) : { robots: { index: false } };
 }
 
 export default async function Page({ params }: Props) {

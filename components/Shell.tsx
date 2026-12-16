@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import SpeakForm from '@/components/SpeakForm';
 import CopyButtons from '@/components/CopyButtons';
 import { SITE } from '@/lib/site';
-import { getPosts } from '@/lib/content';
+import { getPosts, postSwitchMap } from '@/lib/content';
 import { t, OG_LOCALE, type Locale } from '@/lib/i18n';
 
 export const shellMetadata = (loc: Locale): Metadata => ({
@@ -44,7 +44,7 @@ export default function Shell({ loc, children }: { loc: Locale; children: React.
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@600;700&display=swap" />
       </head>
       <body>
-        <Header loc={loc} hasPosts={getPosts(loc).length > 0} />
+        <Header loc={loc} hasPosts={getPosts(loc).length > 0} switchMap={postSwitchMap()} />
         <main>{children}</main>
         <SpeakForm loc={loc} />
         <Footer loc={loc} />

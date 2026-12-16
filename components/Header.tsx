@@ -6,7 +6,8 @@ import Logo from './Logo';
 import { SITE } from '@/lib/site';
 import { lp, stripLocale, t, LOCALES, type Locale } from '@/lib/i18n';
 
-export default function Header({ loc, hasPosts = true }: { loc: Locale; hasPosts?: boolean }) {
+// switchMap: artículos cuyo slug cambia según el idioma (ruta sin prefijo → ruta en cada idioma).
+export default function Header({ loc, hasPosts = true, switchMap = {} }: { loc: Locale; hasPosts?: boolean; switchMap?: Record<string, Partial<Record<Locale, string>>> }) {
   const full = usePathname() || '/';
   const path = stripLocale(full); // ruta sin /es
   const d = t(loc);
@@ -35,7 +36,7 @@ export default function Header({ loc, hasPosts = true }: { loc: Locale; hasPosts
       <div className="lang" role="group" aria-label={d.lang.label}>
         {LOCALES.map((l) => l === loc
           ? <span key={l} aria-current="true" lang={l}>{d.lang[l]}</span>
-          : <a key={l} href={lp(l, path)} hrefLang={l} lang={l} title={d.lang.switchTo}>{d.lang[l]}</a>)}
+          : <a key={l} href={lp(l, switchMap[path]?.[l] ?? path)} hrefLang={l} lang={l} title={d.lang.switchTo}>{d.lang[l]}</a>)}
       </div>
     </div></header>
   );

@@ -32,7 +32,8 @@ function rehypeExternalLinks() {
 const IS_DEV = process.env.NODE_ENV === 'development';
 
 export type Post = {
-  slug: string;
+  id: string;             // nombre del archivo: el mismo en los dos idiomas
+  slug: string;           // URL en este idioma: el campo `slug:` del archivo, o el id si no tiene
   title: string;
   description: string;
   date?: string;          // AAAA-MM-DD. Sin fecha = "Borrador"
@@ -89,7 +90,8 @@ export function getPosts(loc: Locale = 'es'): Post[] {
   return readDir('blog', loc)
     .map(({ slug, data, body, file, lang }) => {
       need(data, ['title', 'description', 'tag'], file);
-      return { ...(data as Omit<Post, 'slug' | 'body' | 'lang'>), date: toDate(data.date), slug, body, lang };
+      const url = typeof data.slug === 'string' && data.slug ? data.slug : slug;
+      return { ...(data as Omit<Post, 'id' | 'slug' | 'body' | 'lang'>), date: toDate(data.date), id: slug, slug: url, body, lang };
     })
     .filter((p) => !p.draft && (IS_DEV || !p.example))
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
@@ -102,6 +104,23 @@ export function getProjects(loc: Locale = 'es'): Project[] {
       return { statusTone: 'prod', stack: [], order: 0, links: [], log: [], ...data, slug, body, lang } as unknown as Project;
     })
     .sort((a, b) => a.order - b.order);
+}
+
+// La ruta de un artículo en cada idioma (sin el prefijo /es): { en: '/blog/english-slug/', es: '/blog/slug-en-espanol/' }.
+// Sirve para el selector EN / ES, el hreflang y el sitemap.
+export function postPaths(id: string): Record<Locale, string> {
+  const find = (loc: Locale) => getPosts(loc).find((p) => p.id === id)?.slug ?? id;
+  return { en: `/blog/${find('en')}/`, es: `/blog/${find('es')}/` };
+}
+
+// Rutas de artículos que cambian entre idiomas: ruta en un idioma → ruta en el otro (sin prefijo).
+export function postSwitchMap(): Record<string, Partial<Record<Locale, string>>> {
+  const map: Record<string, Partial<Record<Locale, string>>> = {};
+  for (const p of getPosts('es')) {
+    const paths = postPaths(p.id);
+    if (paths.en !== paths.es) { map[paths.en] = paths; map[paths.es] = paths; }
+  }
+  return map;
 }
 
 export async function renderMarkdown(md: string): Promise<string> {

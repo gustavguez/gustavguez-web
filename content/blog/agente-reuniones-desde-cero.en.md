@@ -3,6 +3,7 @@ title: "I built an agent that turns your meetings into tasks, a daily plan and a
 description: "An AI agent from scratch in Python, no frameworks: an LLM, six tools and a loop that turn meeting notes into tasks, a daily plan and an .ics for your calendar."
 date: 2026-12-16
 tag: AI
+slug: meeting-tasks-agent-from-scratch
 readingTime: 18 min
 ---
 

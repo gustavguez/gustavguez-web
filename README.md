@@ -84,6 +84,7 @@ Campos útiles:
 - `draft: true` → no se publica (borrador).
 - Sin `date` → aparece como "Borrador".
 - `example: true` → solo se ve con `npm run dev`, no en la web publicada.
+- `slug: otro-nombre` → cambia la URL de ese idioma. Sirve para darle a la versión en inglés (`.en.md`) un slug en inglés: `content/blog/mi-articulo.en.md` con `slug: my-article` queda en `/blog/my-article/`, y la versión en español sigue en `/es/blog/mi-articulo/`. El selector EN / ES, el hreflang y el sitemap ya saben que son el mismo artículo.
 
 **La chuleta de formato está en `docs/muestra-de-formato.md`** (fuera de `content/`, así no se publica). Tiene cada elemento listo para copiar. Si querés verla renderizada, copiala a `content/blog/` y abrí `/blog/muestra-de-formato/` con `npm run dev` (tiene `example: true`, así que no sale en la web publicada).
 

@@ -1,0 +1,3 @@
+# Redirecciones (Netlify y Cloudflare Pages leen este archivo).
+# La versión en inglés del artículo del agente estuvo unos minutos en el slug en español.
+/blog/agente-reuniones-desde-cero/  /blog/meeting-tasks-agent-from-scratch/  301

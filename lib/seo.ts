@@ -8,6 +8,7 @@ type Opts = {
   image?: string;            // ruta en /public; por defecto, la foto de Gus
   type?: 'website' | 'article' | 'profile';
   noindex?: boolean;         // true = que Google no la indexe (páginas "Próximamente")
+  paths?: Record<Locale, string>; // rutas distintas por idioma (artículos con slug traducido)
 };
 
 // Metadatos completos de una página: título, descripción, canonical,
@@ -19,13 +20,14 @@ export function pageMeta(loc: Locale, path: string, o: Opts = {}): Metadata {
   const fullTitle = o.title ? `${o.title} · ${SITE.name}` : d.homeTitle;
   // Imagen para compartir, una por idioma (1200×630, la que muestran LinkedIn, WhatsApp y X).
   const images = [o.image ? { url: o.image, alt: o.title ?? d.ogAlt } : { url: d.ogImage, width: 1200, height: 630, alt: d.ogAlt }];
-  const url = lp(loc, path);
+  const at = (l: Locale) => lp(l, o.paths?.[l] ?? path);
+  const url = at(loc);
   return {
     ...(o.title ? { title: o.title } : {}),
     description,
     alternates: {
       canonical: url,
-      languages: { en: lp('en', path), es: lp('es', path), 'x-default': lp('en', path) },
+      languages: { en: at('en'), es: at('es'), 'x-default': at('en') },
       types: { 'application/rss+xml': '/rss.xml' },
     },
     openGraph: { type: o.type ?? 'website', url, siteName: SITE.name, locale: OG_LOCALE[loc], alternateLocale: OG_LOCALE[loc === 'en' ? 'es' : 'en'], title: fullTitle, description, images },
