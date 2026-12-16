@@ -54,7 +54,7 @@ export default function AIView({ loc }: { loc: Locale }) {
       <section style={{ ...line, paddingTop: 'clamp(56px,7vw,90px)' }}><div className="wrap">
         <div className="sec-head"><span className="eyebrow">{h.nowEyebrow}</span><h2>{h.nowH}</h2></div>
         <div className="build">{NOW.map((n) => (
-          <div className="build-row" key={n.title.es}><span className={`badge ${toneClass(n.tone)}`}>{n.label[loc]}</span><h3>{n.title[loc]}</h3><p>{n.text[loc]}</p></div>
+          <div className="build-row" key={n.title.es}><span className={`badge ${toneClass(n.tone)}`}>{n.label[loc]}</span><h3>{n.href ? <Link href={lp(loc, n.href)}>{n.title[loc]} →</Link> : n.title[loc]}</h3><p>{n.text[loc]}</p></div>
         ))}</div>
         <div style={{ marginTop: 28 }}><Link className="btn btn-ghost" href={lp(loc, '/angular/')}>{d.toAngular}</Link></div>
       </div></section>

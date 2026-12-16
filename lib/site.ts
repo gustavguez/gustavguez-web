@@ -122,9 +122,10 @@ export const RECORRIDOS: { n: string; level: T; title: T; short: T; req: T }[] =
   { n: '3', level: { en: 'Level 3', es: 'Nivel 3' }, title: { en: 'Agents and MCP', es: 'Agentes y MCP' }, short: { en: 'The agent as a loop, tools as functions, and what makes it reliable.', es: 'El agente como bucle, las tools como funciones y lo que lo vuelve confiable.' }, req: { en: 'Fundamentals + AI basics', es: 'Fundamentos + Bases de IA' } },
 ];
 
-export const NOW: { tone: string; label: T; title: T; text: T }[] = [
+// href (opcional): ruta interna, sin el /es/ (por ejemplo un artículo publicado). El título pasa a ser un link.
+export const NOW: { tone: string; label: T; title: T; text: T; href?: string }[] = [
   { tone: 'prod', label: { en: 'In progress', es: 'En curso' }, title: { en: 'Setting up the YouTube channel', es: 'Armando el canal de YouTube' }, text: { en: 'Recording the first Programming basics videos: how code thinks, before the syntax.', es: 'Grabando los primeros videos de Básicos de programación: cómo piensa el código, antes de la sintaxis.' } },
-  { tone: 'soon', label: { en: 'Next', es: 'Después' }, title: { en: 'An agent from scratch in Python', es: 'Un agente desde cero con Python' }, text: { en: 'No frameworks: the loop, the tools and the memory written by hand to understand every piece.', es: 'Sin frameworks: el bucle, las tools y la memoria escritos a mano para entender cada pieza.' } },
+  { tone: 'ok', label: { en: 'Published', es: 'Publicado' }, href: '/blog/agente-reuniones-desde-cero/', title: { en: 'An agent from scratch in Python', es: 'Un agente desde cero con Python' }, text: { en: 'No frameworks: the loop, the tools and the memory written by hand to understand every piece.', es: 'Sin frameworks: el bucle, las tools y la memoria escritos a mano para entender cada pieza.' } },
   { tone: 'soon', label: { en: 'Later', es: 'Más adelante' }, title: { en: 'Adding MCPs to the agent', es: 'Sumarle MCPs al agente' }, text: { en: 'Connecting tools to it over MCP and sharing what changes, what breaks and how much it costs.', es: 'Conectarle herramientas por MCP y contar qué cambia, qué se rompe y cuánto cuesta.' } },
 ];
 
