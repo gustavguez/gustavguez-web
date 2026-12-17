@@ -10,7 +10,7 @@ readingTime: 18 min
 
 ¿Cuántas veces saliste de una reunión con una lista de "hay que..." anotada a las apuradas, y a la semana nadie se acordaba de la mitad? Este agente existe para eso.
 
-Le pasás las notas desordenadas de una reunión y en segundos te devuelve tres cosas: las tareas con prioridad, fecha y estimación; el plan de tu día según las horas que tenés; y un archivo `.ics` que abrís en Google Calendar, Apple Calendar u Outlook. Son unas 380 líneas de Python, sin frameworks y sin instalar nada.
+Le pasás las notas desordenadas de una reunión y en segundos te devuelve tres cosas: las tareas con prioridad, fecha y estimación; el plan de tu día según las horas que tenés; y un archivo `.ics` que abrís en Google Calendar, Apple Calendar u Outlook. Son unas 450 líneas de Python, sin frameworks y sin instalar nada.
 
 Las notas de entrada son estas, escritas como se escriben de verdad en una reunión: a las apuradas, sin tildes y con signos de pregunta de más.
 
@@ -199,21 +199,22 @@ Hay una decisión de diseño importante en `plan_day`: **no se la dejamos al mod
 **Persistencia.** Un archivo `tasks.json`. Es lo más simple que funciona y se puede abrir para ver qué hizo el agente.
 
 <figure class="fig">
-  <svg viewBox="0 0 760 300" role="img" aria-label="Dos archivos de Python y un JSON: todo el agente" font-size="13"><defs><marker id="arq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--rail)"></path></marker></defs><text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--fg)">Dos archivos de Python y un JSON: todo el agente</text><g fill="none" stroke-width="1.25" style="stroke:var(--rail)"><path d="M204 100H258" marker-end="url(#arq-arrow)"></path><path d="M502 100H554" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"></path><path d="M380 140V194" marker-end="url(#arq-arrow)"></path><path d="M502 236H554" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"></path></g><g><rect x="24" y="60" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="40" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">Terminal</text><text x="40" y="108" font-size="11.5" style="fill:var(--fg)">main(): input() y print()</text><text x="40" y="124" font-size="11.5" style="fill:var(--muted)">Vos escribís acá</text></g><g><rect x="260" y="60" width="240" height="80" rx="8" fill-opacity="0.12" stroke-width="2" style="fill:var(--accent);stroke:var(--accent)"></rect><text x="276" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">agent.py</text><text x="276" y="108" font-size="11.5" style="fill:var(--fg)">call_llm(): un POST HTTP</text><text x="276" y="124" font-size="11.5" style="fill:var(--fg)">run_agent(): el bucle</text></g><g><rect x="556" y="60" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="572" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">API del LLM</text><text x="572" y="108" font-size="11.5" style="fill:var(--fg)">Decide: texto o tool_use</text><text x="572" y="124" font-size="11.5" style="fill:var(--muted)">No ejecuta nada</text></g><g><rect x="260" y="196" width="240" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="276" y="222" font-size="14" font-weight="600" style="fill:var(--fg)">tools.py</text><text x="276" y="244" font-size="11.5" style="fill:var(--fg)">6 funciones Python comunes</text><text x="276" y="260" font-size="11.5" style="fill:var(--fg)">+ su descripción en JSON Schema</text></g><g><rect x="556" y="196" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="572" y="222" font-size="14" font-weight="600" style="fill:var(--fg)">Archivos locales</text><text x="572" y="244" font-size="11.5" style="fill:var(--fg)">tasks.json, notes/, .ics</text><text x="572" y="260" font-size="11.5" style="fill:var(--muted)">Memoria de largo plazo</text></g><text x="231" y="90" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">texto</text><text x="528" y="90" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">HTTP</text><text x="392" y="172" font-size="11.5" style="fill:var(--muted)">ejecuta la función pedida</text><text x="528" y="226" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">JSON</text></svg>
+  <svg viewBox="0 0 760 300" role="img" aria-label="Tres archivos de Python y un JSON: todo el agente" font-size="13"><defs><marker id="arq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--rail)"></path></marker></defs><text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--fg)">Tres archivos de Python y un JSON: todo el agente</text><g fill="none" stroke-width="1.25" style="stroke:var(--rail)"><path d="M204 100H258" marker-end="url(#arq-arrow)"></path><path d="M502 100H554" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"></path><path d="M380 140V194" marker-end="url(#arq-arrow)"></path><path d="M502 236H554" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"></path></g><g><rect x="24" y="60" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="40" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">Terminal</text><text x="40" y="108" font-size="11.5" style="fill:var(--fg)">main(): input() y print()</text><text x="40" y="124" font-size="11.5" style="fill:var(--muted)">Vos escribís acá</text></g><g><rect x="260" y="60" width="240" height="80" rx="8" fill-opacity="0.12" stroke-width="2" style="fill:var(--accent);stroke:var(--accent)"></rect><text x="276" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">agent.py</text><text x="276" y="108" font-size="11.5" style="fill:var(--fg)">run_agent(): el bucle</text><text x="276" y="124" font-size="11.5" style="fill:var(--fg)">providers.py: Anthropic u OpenAI</text></g><g><rect x="556" y="60" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="572" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">API del LLM</text><text x="572" y="108" font-size="11.5" style="fill:var(--fg)">Decide: texto o tool_use</text><text x="572" y="124" font-size="11.5" style="fill:var(--muted)">No ejecuta nada</text></g><g><rect x="260" y="196" width="240" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="276" y="222" font-size="14" font-weight="600" style="fill:var(--fg)">tools.py</text><text x="276" y="244" font-size="11.5" style="fill:var(--fg)">6 funciones Python comunes</text><text x="276" y="260" font-size="11.5" style="fill:var(--fg)">+ su descripción en JSON Schema</text></g><g><rect x="556" y="196" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="572" y="222" font-size="14" font-weight="600" style="fill:var(--fg)">Archivos locales</text><text x="572" y="244" font-size="11.5" style="fill:var(--fg)">tasks.json, notes/, .ics</text><text x="572" y="260" font-size="11.5" style="fill:var(--muted)">Memoria de largo plazo</text></g><text x="231" y="90" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">texto</text><text x="528" y="90" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">HTTP</text><text x="392" y="172" font-size="11.5" style="fill:var(--muted)">ejecuta la función pedida</text><text x="528" y="226" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">JSON</text></svg>
   <figcaption>Figura 4. La arquitectura del agente, en 5 piezas.</figcaption>
 </figure>
 
-El único archivo que "sabe" que existe un LLM es `agent.py`. Las herramientas son funciones comunes que podrías usar sin ningún agente, y eso hace fácil probarlas por separado. El código está en inglés, como cualquier repo que quieras compartir; el post y el agente hablan en español.
+El único archivo que "sabe" con qué API habla es `providers.py`. Las herramientas son funciones comunes que podrías usar sin ningún agente, y eso hace fácil probarlas por separado. El código está en inglés, como cualquier repo que quieras compartir; el post y el agente hablan en español.
 
 ## Código paso a paso
 
-Todo el agente son dos archivos: `tools.py` (257 líneas, la mitad son descripciones) y `agent.py` (117 líneas). Solo necesitás Python 3.10 o superior y una API key. No hay nada que instalar.
+Todo el agente son tres archivos: `tools.py` (257 líneas, la mitad son descripciones), `providers.py` (116 líneas, los adaptadores de Anthropic y OpenAI) y `agent.py` (80 líneas). Solo necesitás Python 3.10 o superior y una API key de Anthropic o de OpenAI. No hay nada que instalar.
 
 ```text
 meeting-tasks-agent/
 ├── tools.py          # 6 funciones + su JSON Schema
-├── agent.py          # LLM + bucle + terminal
-├── test_offline.py   # prueba con un LLM falso
+├── providers.py      # adaptadores: Anthropic y OpenAI
+├── agent.py          # instrucciones + bucle + terminal
+├── test_offline.py   # prueba con los dos proveedores, sin API key
 └── notes/
     └── meeting.md    # notas de ejemplo
 ```
@@ -291,39 +292,65 @@ FUNCTIONS = {
 }
 ```
 
-### Paso 3: hablar con el modelo es un POST
+### Paso 3: hablar con el modelo (Anthropic u OpenAI)
 
-Sin SDK: `urllib` de la librería estándar. Mandamos el modelo, las instrucciones (`system`), las herramientas y el historial. También sumamos los tokens, que vamos a necesitar para los resultados.
+Sin SDK: `urllib` de la librería estándar y un POST. El agente funciona con Anthropic o con OpenAI, y acá aparece una idea de diseño importante: **el bucle no sabe con qué API habla**. Habla un idioma neutro, donde un "turno" es el texto del modelo más una lista de pedidos de herramientas (`id`, `name`, `input`). Cada proveedor es un adaptador chico que traduce entre ese idioma y su API.
 
-<div class="code-title">agent.py</div>
+Las dos APIs piden lo mismo con distinto formato:
+
+| | Anthropic (Messages API) | OpenAI (Responses API) |
+| --- | --- | --- |
+| Endpoint | `POST /v1/messages` | `POST /v1/responses` |
+| Instrucciones | `system` | `instructions` |
+| Schema de la herramienta | `input_schema` | `parameters` |
+| Pedido de herramienta | bloque `tool_use` con `id` | item `function_call` con `call_id` y argumentos como texto JSON |
+| Resultado | bloque `tool_result` con `tool_use_id` | item `function_call_output` con `call_id` |
+| Tokens | `usage.input_tokens` / `output_tokens` | `usage.input_tokens` / `output_tokens` |
+
+Con OpenAI usamos la Responses API y no Chat Completions, porque los modelos recientes de OpenAI solo llaman herramientas a través de ella.
+
+Este es el adaptador de OpenAI. El de Anthropic tiene la misma forma: `add_user_message`, `call` y `add_tool_results`.
+
+<div class="code-title">providers.py</div>
 
 ```python
-API_URL = "https://api.anthropic.com/v1/messages"
-MODEL = os.environ.get("MODEL", "claude-sonnet-5-5")
+class OpenAIProvider:
+    """OpenAI Responses API: POST /v1/responses (needed for tool calling on recent models)."""
+    name = "openai"
+    key_env = "OPENAI_API_KEY"
+    default_model = "gpt-6.2-sol"
 
-def call_llm(messages):
-    body = {
-        "model": MODEL,
-        "max_tokens": 1024,
-        "system": system_prompt(),  # rebuilt on every call: it always knows today's date
-        "tools": TOOLS,
-        "messages": messages,
-    }
-    request = urllib.request.Request(
-        API_URL,
-        data=json.dumps(body).encode("utf-8"),
-        headers={
-            "content-type": "application/json",
-            "x-api-key": os.environ["ANTHROPIC_API_KEY"],
-            "anthropic-version": "2023-06-01",
-        },
-    )
-    with urllib.request.urlopen(request) as r:
-        response = json.load(r)
-    tokens["input"] += response["usage"]["input_tokens"]
-    tokens["output"] += response["usage"]["output_tokens"]
-    return response
+    def __init__(self, model, tools, post=http_post):
+        self.model, self.post = model, post
+        # Same tools, different wrapper: OpenAI calls the JSON Schema "parameters".
+        self.tools = [{"type": "function", "name": t["name"], "description": t["description"],
+                       "parameters": t["input_schema"], "strict": False} for t in tools]
+
+    def call(self, history, system):
+        response = self.post(
+            "https://api.openai.com/v1/responses",
+            {"authorization": f"Bearer {os.environ.get(self.key_env, '')}"},
+            {"model": self.model, "instructions": system, "tools": self.tools, "input": history},
+        )
+        history.extend(response["output"])  # every output item goes back as input next turn
+        text, calls = [], []
+        for item in response["output"]:
+            if item["type"] == "message":
+                text += [p["text"] for p in item["content"] if p["type"] == "output_text"]
+            elif item["type"] == "function_call":
+                calls.append({"id": item["call_id"], "name": item["name"],
+                              "input": json.loads(item["arguments"] or "{}")})
+        usage = response.get("usage", {})
+        return {"text": "".join(text), "tool_calls": calls,
+                "input_tokens": usage.get("input_tokens", 0),
+                "output_tokens": usage.get("output_tokens", 0)}
+
+    def add_tool_results(self, history, results):
+        history.extend({"type": "function_call_output", "call_id": call_id, "output": output}
+                       for call_id, output in results)
 ```
+
+El proveedor se elige solo: el que tenga la API key configurada, o el que digas con `PROVIDER=openai`. `MODEL` cambia el modelo sin tocar el código.
 
 Las instrucciones del sistema son cortas y concretas, y cada regla responde a una falla que queremos evitar. La fecha de hoy es clave: sin ella el modelo no puede convertir "el viernes" en una fecha. La última regla hace que el agente responda en el idioma de quien le escribe, aunque el código esté en inglés.
 
@@ -343,7 +370,7 @@ Rules:
 
 ### Paso 4: el bucle (el corazón del agente)
 
-Esta es la traducción directa del diagrama ReAct. Cada vuelta: llamamos al modelo, guardamos su respuesta y, si pidió herramientas, las ejecutamos y devolvemos los resultados emparejados por `tool_use_id`.
+Esta es la traducción directa del diagrama ReAct, y es igual para los dos proveedores. Cada vuelta: le pedimos un turno al modelo; si pidió herramientas, las ejecutamos y le devolvemos los resultados emparejados por `id`.
 
 <div class="code-title">agent.py</div>
 
@@ -359,31 +386,28 @@ def execute(name, arguments):
     except Exception as e:  # the error goes back to the model as an observation
         return f"Error running {name}: {e}"
 
-def run_agent(messages, llm=call_llm):
+def run_agent(provider, history):
     for _ in range(MAX_STEPS):
-        response = llm(messages)                                     # think
-        messages.append({"role": "assistant", "content": response["content"]})
+        turn = provider.call(history, system_prompt())               # think
+        tokens["input"] += turn["input_tokens"]
+        tokens["output"] += turn["output_tokens"]
 
-        if response["stop_reason"] != "tool_use":                    # done
-            return "".join(b["text"] for b in response["content"] if b["type"] == "text")
+        if not turn["tool_calls"]:                                    # done
+            return turn["text"]
 
         results = []
-        for block in response["content"]:                            # act
-            if block["type"] == "tool_use":
-                print(f"  → {block['name']}({json.dumps(block['input'], ensure_ascii=False)})")
-                output = execute(block["name"], block["input"])
-                results.append({"type": "tool_result",
-                                "tool_use_id": block["id"],
-                                "content": output})
-        messages.append({"role": "user", "content": results})        # observe
+        for call in turn["tool_calls"]:                               # act
+            print(f"  → {call['name']}({json.dumps(call['input'], ensure_ascii=False)})")
+            results.append((call["id"], execute(call["name"], call["input"])))
+        provider.add_tool_results(history, results)                   # observe
 
     return "I stopped: hit the step limit before finishing."
 ```
 
 Dos detalles que suelen confundir:
 
-- Los resultados de las herramientas se mandan con `role: "user"`. Para la API, todo lo que no dice el modelo viene "del lado del usuario".
-- El parámetro `llm=call_llm` permite inyectar un modelo falso para probar (paso 6).
+- Cada API guarda el historial a su manera. En Anthropic, los resultados de las herramientas van en un mensaje con `role: "user"`; en OpenAI, como items `function_call_output`. Por eso el historial lo arma el adaptador y el bucle nunca lo toca.
+- `run_agent` recibe el proveedor por parámetro. Eso permite probarlo con respuestas falsas (paso 6).
 
 ### Paso 5: una terminal para charlar
 
@@ -391,41 +415,42 @@ Dos detalles que suelen confundir:
 
 ```python
 def main():
-    messages = []  # short-term memory: the whole conversation
+    provider = pick_provider(TOOLS)
+    print(f"Task agent ({provider.name} · {provider.model}). Type 'exit' to quit.")
+    history = []  # short-term memory: the whole conversation, in the provider's format
     while True:
         text = input("\nYou: ").strip()
         if text.lower() in ("exit", "quit", "salir"):
             break
-        messages.append({"role": "user", "content": text})
-        print(f"\nAgent: {run_agent(messages)}")
+        provider.add_user_message(history, text)
+        print(f"\nAgent: {run_agent(provider, history)}")
         print(f"  (tokens so far: {tokens['input']} input / {tokens['output']} output)")
 ```
 
 ### Paso 6: probar el bucle sin gastar tokens
 
-Como `run_agent` recibe el LLM por parámetro, podemos pasarle una función que responde un guion fijo. Así verificamos el bucle, las herramientas y el historial antes de conectar el modelo real. El guion simula exactamente el caso de la intro:
+Como cada adaptador recibe la función que hace el POST, la prueba le pasa una falsa que devuelve respuestas guionadas **en el formato real de cada API**. Así verificamos el bucle, las herramientas y los dos adaptadores sin gastar tokens. El guion es el caso de la intro, y se corre con los dos proveedores:
 
 <div class="code-title">test_offline.py</div>
 
 ```python
-SCRIPT = [
-    {"stop_reason": "tool_use", "content": [call("t1", "read_notes", filename="meeting.md")]},
-    {"stop_reason": "tool_use", "content": [call("t2", "add_tasks", tasks=[
-        {"title": "Enviar textos de la home al cliente", "project": "Lanzamiento web",
-         "priority": "high", "due": in_days(1), "hours": 0.5},
-        # ... 5 more tasks
-    ])]},
-    {"stop_reason": "tool_use", "content": [
-        call("t3", "plan_day", available_hours=4),
-        call("t4", "export_calendar", filename="tasks_test.ics"),
-    ]},
-    {"stop_reason": "end_turn", "content": [{"type": "text", "text": "Creé 6 tareas..."}]},
+TURNS = [
+    [("read_notes", {"filename": "meeting.md"})],
+    [("add_tasks", {"tasks": TASKS})],
+    [("plan_day", {"available_hours": 4}), ("export_calendar", {"filename": "tasks_test.ics"})],
+    [],  # final answer
 ]
 
-def fake_llm(messages):
-    return SCRIPT.pop(0)
+def scripted_post(make_response, requests):
+    script = [make_response(n, calls) for n, calls in enumerate(TURNS)]
+    def post(url, headers, body):
+        requests.append((url, body))
+        return script.pop(0)
+    return post
 
-print(run_agent(messages, llm=fake_llm))
+# The same scenario, in each API's real format:
+run_scenario(AnthropicProvider, anthropic_response)  # tool_use / tool_result blocks
+run_scenario(OpenAIProvider, openai_response)        # function_call / function_call_output items
 ```
 
 ### Correrlo
@@ -433,20 +458,29 @@ print(run_agent(messages, llm=fake_llm))
 <div class="code-title">terminal</div>
 
 ```bash
-export ANTHROPIC_API_KEY="tu-key"
+export ANTHROPIC_API_KEY="tu-key"   # o: export OPENAI_API_KEY="tu-key"
 python agent.py
 ```
 
-Podés cambiar de modelo sin tocar el código con la variable `MODEL`.
+Si configurás las dos keys, usa Anthropic salvo que agregues `PROVIDER=openai`. Con `MODEL` cambiás de modelo sin tocar el código.
 
 ## Resultados
 
-**Prueba sin API (real).** El bucle hizo 4 vueltas y usó 4 herramientas distintas. Creó 6 tareas, armó un plan de 3,5 h y exportó 5 eventos al `.ics`:
+**Prueba sin API (real).** Con cada proveedor, el bucle hizo 4 vueltas y usó 4 herramientas distintas. Creó 6 tareas, armó un plan de 3,5 h y exportó 5 eventos al `.ics`:
 
 <div class="code-title">terminal</div>
 
 ```console
 $ python test_offline.py
+
+[anthropic]
+  → read_notes({"filename": "meeting.md"})
+  → add_tasks({"tasks": [ ...6 tareas... ]})
+  → plan_day({"available_hours": 4})
+  → export_calendar({"filename": "tasks_test.ics"})
+Agent: Creé 6 tareas. Hoy te entran 3 (3,5 h) y exporté 5 al calendario.
+
+[openai]
   → read_notes({"filename": "meeting.md"})
   → add_tasks({"tasks": [ ...6 tareas... ]})
   → plan_day({"available_hours": 4})
@@ -454,12 +488,12 @@ $ python test_offline.py
 Agent: Creé 6 tareas. Hoy te entran 3 (3,5 h) y exporté 5 al calendario.
 
 Daily plan the model received:
-  #1 Enviar textos de la home al cliente (0.5 h, due 2026-12-08)
-  #2 Revisar formulario de contacto en iPhone (2 h, due 2026-12-09)
-  #3 Instalar certificado SSL del dominio nuevo (1 h, due 2026-12-11)
+  #1 Enviar textos de la home al cliente (0.5 h, due 2026-12-18)
+  #2 Revisar formulario de contacto en iPhone (2 h, due 2026-12-19)
+  #3 Instalar certificado SSL del dominio nuevo (1 h, due 2026-12-21)
   Left out: ['Hacer deploy a producción', 'Armar presupuesto anual de hosting', 'Diseñar newsletter de lanzamiento']
 
-OK: 4 turns, 4 different tools, 6 tasks, a 3.5 h plan and 5 events in the .ics.
+OK: same loop, 2 providers. Each one: 4 turns, 6 tasks, a 3.5 h plan, 5 events in the .ics.
 ```
 
 Y cuando algo sale mal, las herramientas no rompen el programa: devuelven un error que se entiende. Esto es lo que el modelo "ve" cuando se equivoca:
@@ -484,7 +518,7 @@ Después de cada respuesta la terminal muestra los tokens acumulados. Fijate có
 
 ## Próximos pasos
 
-En unas 380 líneas armamos un asistente que de verdad te ahorra tiempo, y adentro están las cuatro piezas de cualquier agente: modelo, herramientas, bucle y estado. Los frameworks agregan comodidad encima de esto, pero no cambian la idea.
+En unas 450 líneas armamos un asistente que de verdad te ahorra tiempo, y adentro están las cuatro piezas de cualquier agente: modelo, herramientas, bucle y estado. Los frameworks agregan comodidad encima de esto, pero no cambian la idea.
 
 Para seguir creciendo:
 

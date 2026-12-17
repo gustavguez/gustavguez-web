@@ -11,7 +11,7 @@ readingTime: 18 min
 
 How many times have you walked out of a meeting with a list of "we need to..." scribbled in a hurry, and a week later nobody remembered half of it? This agent exists for that.
 
-You hand it the messy notes from a meeting and in seconds it gives you three things back: the tasks with priority, due date and estimate; your plan for the day based on the hours you have; and an `.ics` file you can open in Google Calendar, Apple Calendar or Outlook. It's about 380 lines of Python, no frameworks and nothing to install.
+You hand it the messy notes from a meeting and in seconds it gives you three things back: the tasks with priority, due date and estimate; your plan for the day based on the hours you have; and an `.ics` file you can open in Google Calendar, Apple Calendar or Outlook. It's about 450 lines of Python, no frameworks and nothing to install.
 
 These are the input notes, written the way people really write in a meeting: in a rush, with no capital letters and too many question marks.
 
@@ -200,21 +200,22 @@ There's an important design decision in `plan_day`: **we don't leave it to the m
 **Persistence.** A `tasks.json` file. It's the simplest thing that works, and you can open it to see what the agent did.
 
 <figure class="fig">
-  <svg viewBox="0 0 760 300" role="img" aria-label="Two Python files and a JSON: the whole agent" font-size="13"><defs><marker id="arq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--rail)"></path></marker></defs><text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--fg)">Two Python files and a JSON: the whole agent</text><g fill="none" stroke-width="1.25" style="stroke:var(--rail)"><path d="M204 100H258" marker-end="url(#arq-arrow)"></path><path d="M502 100H554" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"></path><path d="M380 140V194" marker-end="url(#arq-arrow)"></path><path d="M502 236H554" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"></path></g><g><rect x="24" y="60" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="40" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">Terminal</text><text x="40" y="108" font-size="11.5" style="fill:var(--fg)">main(): input() and print()</text><text x="40" y="124" font-size="11.5" style="fill:var(--muted)">You type here</text></g><g><rect x="260" y="60" width="240" height="80" rx="8" fill-opacity="0.12" stroke-width="2" style="fill:var(--accent);stroke:var(--accent)"></rect><text x="276" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">agent.py</text><text x="276" y="108" font-size="11.5" style="fill:var(--fg)">call_llm(): one HTTP POST</text><text x="276" y="124" font-size="11.5" style="fill:var(--fg)">run_agent(): the loop</text></g><g><rect x="556" y="60" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="572" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">LLM API</text><text x="572" y="108" font-size="11.5" style="fill:var(--fg)">Decides: text or tool_use</text><text x="572" y="124" font-size="11.5" style="fill:var(--muted)">Runs nothing</text></g><g><rect x="260" y="196" width="240" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="276" y="222" font-size="14" font-weight="600" style="fill:var(--fg)">tools.py</text><text x="276" y="244" font-size="11.5" style="fill:var(--fg)">6 plain Python functions</text><text x="276" y="260" font-size="11.5" style="fill:var(--fg)">+ their JSON Schema description</text></g><g><rect x="556" y="196" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="572" y="222" font-size="14" font-weight="600" style="fill:var(--fg)">Local files</text><text x="572" y="244" font-size="11.5" style="fill:var(--fg)">tasks.json, notes/, .ics</text><text x="572" y="260" font-size="11.5" style="fill:var(--muted)">Long-term memory</text></g><text x="231" y="90" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">text</text><text x="528" y="90" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">HTTP</text><text x="392" y="172" font-size="11.5" style="fill:var(--muted)">runs the requested function</text><text x="528" y="226" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">JSON</text></svg>
+  <svg viewBox="0 0 760 300" role="img" aria-label="Three Python files and a JSON: the whole agent" font-size="13"><defs><marker id="arq-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--rail)"></path></marker></defs><text x="24" y="32" font-size="15" font-weight="600" style="fill:var(--fg)">Three Python files and a JSON: the whole agent</text><g fill="none" stroke-width="1.25" style="stroke:var(--rail)"><path d="M204 100H258" marker-end="url(#arq-arrow)"></path><path d="M502 100H554" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"></path><path d="M380 140V194" marker-end="url(#arq-arrow)"></path><path d="M502 236H554" marker-start="url(#arq-arrow)" marker-end="url(#arq-arrow)"></path></g><g><rect x="24" y="60" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="40" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">Terminal</text><text x="40" y="108" font-size="11.5" style="fill:var(--fg)">main(): input() and print()</text><text x="40" y="124" font-size="11.5" style="fill:var(--muted)">You type here</text></g><g><rect x="260" y="60" width="240" height="80" rx="8" fill-opacity="0.12" stroke-width="2" style="fill:var(--accent);stroke:var(--accent)"></rect><text x="276" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">agent.py</text><text x="276" y="108" font-size="11.5" style="fill:var(--fg)">run_agent(): the loop</text><text x="276" y="124" font-size="11.5" style="fill:var(--fg)">providers.py: Anthropic or OpenAI</text></g><g><rect x="556" y="60" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="572" y="86" font-size="14" font-weight="600" style="fill:var(--fg)">LLM API</text><text x="572" y="108" font-size="11.5" style="fill:var(--fg)">Decides: text or tool_use</text><text x="572" y="124" font-size="11.5" style="fill:var(--muted)">Runs nothing</text></g><g><rect x="260" y="196" width="240" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="276" y="222" font-size="14" font-weight="600" style="fill:var(--fg)">tools.py</text><text x="276" y="244" font-size="11.5" style="fill:var(--fg)">6 plain Python functions</text><text x="276" y="260" font-size="11.5" style="fill:var(--fg)">+ their JSON Schema description</text></g><g><rect x="556" y="196" width="180" height="80" rx="8" fill="none" fill-opacity="1" stroke-width="1.25" style="stroke:var(--rail)"></rect><text x="572" y="222" font-size="14" font-weight="600" style="fill:var(--fg)">Local files</text><text x="572" y="244" font-size="11.5" style="fill:var(--fg)">tasks.json, notes/, .ics</text><text x="572" y="260" font-size="11.5" style="fill:var(--muted)">Long-term memory</text></g><text x="231" y="90" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">text</text><text x="528" y="90" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">HTTP</text><text x="392" y="172" font-size="11.5" style="fill:var(--muted)">runs the requested function</text><text x="528" y="226" text-anchor="middle" font-size="11.5" style="fill:var(--muted)">JSON</text></svg>
   <figcaption>Figure 4. The agent's architecture, in 5 pieces.</figcaption>
 </figure>
 
-The only file that "knows" an LLM exists is `agent.py`. The tools are ordinary functions you could use without any agent, which makes them easy to test on their own.
+The only file that "knows" which API it talks to is `providers.py`. The tools are ordinary functions you could use without any agent, which makes them easy to test on their own.
 
 ## The code, step by step
 
-The whole agent is two files: `tools.py` (257 lines, half of them descriptions) and `agent.py` (117 lines). All you need is Python 3.10 or newer and an API key. There's nothing to install.
+The whole agent is three files: `tools.py` (257 lines, half of them descriptions), `providers.py` (116 lines, the Anthropic and OpenAI adapters) and `agent.py` (80 lines). All you need is Python 3.10 or newer and an Anthropic or OpenAI API key. There's nothing to install.
 
 ```text
 meeting-tasks-agent/
 ├── tools.py          # 6 functions + their JSON Schema
-├── agent.py          # LLM + loop + terminal
-├── test_offline.py   # test with a fake LLM
+├── providers.py      # adapters: Anthropic and OpenAI
+├── agent.py          # instructions + loop + terminal
+├── test_offline.py   # test with both providers, no API key
 └── notes/
     └── meeting.md    # sample notes
 ```
@@ -292,39 +293,65 @@ FUNCTIONS = {
 }
 ```
 
-### Step 3: talking to the model is a POST
+### Step 3: talking to the model (Anthropic or OpenAI)
 
-No SDK: `urllib` from the standard library. We send the model, the instructions (`system`), the tools and the history. We also add up the tokens, which we'll need for the results.
+No SDK: `urllib` from the standard library and a POST. The agent works with Anthropic or OpenAI, and this is where an important design idea shows up: **the loop doesn't know which API it's talking to**. It speaks a neutral language, where a "turn" is the model's text plus a list of tool requests (`id`, `name`, `input`). Each provider is a small adapter that translates between that language and its API.
 
-<div class="code-title">agent.py</div>
+Both APIs ask for the same things in a different format:
+
+| | Anthropic (Messages API) | OpenAI (Responses API) |
+| --- | --- | --- |
+| Endpoint | `POST /v1/messages` | `POST /v1/responses` |
+| Instructions | `system` | `instructions` |
+| Tool schema | `input_schema` | `parameters` |
+| Tool request | `tool_use` block with `id` | `function_call` item with `call_id` and arguments as a JSON string |
+| Result | `tool_result` block with `tool_use_id` | `function_call_output` item with `call_id` |
+| Tokens | `usage.input_tokens` / `output_tokens` | `usage.input_tokens` / `output_tokens` |
+
+With OpenAI we use the Responses API rather than Chat Completions, because recent OpenAI models only call tools through it.
+
+This is the OpenAI adapter. The Anthropic one has the same shape: `add_user_message`, `call` and `add_tool_results`.
+
+<div class="code-title">providers.py</div>
 
 ```python
-API_URL = "https://api.anthropic.com/v1/messages"
-MODEL = os.environ.get("MODEL", "claude-sonnet-5-5")
+class OpenAIProvider:
+    """OpenAI Responses API: POST /v1/responses (needed for tool calling on recent models)."""
+    name = "openai"
+    key_env = "OPENAI_API_KEY"
+    default_model = "gpt-6.2-sol"
 
-def call_llm(messages):
-    body = {
-        "model": MODEL,
-        "max_tokens": 1024,
-        "system": system_prompt(),  # rebuilt on every call: it always knows today's date
-        "tools": TOOLS,
-        "messages": messages,
-    }
-    request = urllib.request.Request(
-        API_URL,
-        data=json.dumps(body).encode("utf-8"),
-        headers={
-            "content-type": "application/json",
-            "x-api-key": os.environ["ANTHROPIC_API_KEY"],
-            "anthropic-version": "2023-06-01",
-        },
-    )
-    with urllib.request.urlopen(request) as r:
-        response = json.load(r)
-    tokens["input"] += response["usage"]["input_tokens"]
-    tokens["output"] += response["usage"]["output_tokens"]
-    return response
+    def __init__(self, model, tools, post=http_post):
+        self.model, self.post = model, post
+        # Same tools, different wrapper: OpenAI calls the JSON Schema "parameters".
+        self.tools = [{"type": "function", "name": t["name"], "description": t["description"],
+                       "parameters": t["input_schema"], "strict": False} for t in tools]
+
+    def call(self, history, system):
+        response = self.post(
+            "https://api.openai.com/v1/responses",
+            {"authorization": f"Bearer {os.environ.get(self.key_env, '')}"},
+            {"model": self.model, "instructions": system, "tools": self.tools, "input": history},
+        )
+        history.extend(response["output"])  # every output item goes back as input next turn
+        text, calls = [], []
+        for item in response["output"]:
+            if item["type"] == "message":
+                text += [p["text"] for p in item["content"] if p["type"] == "output_text"]
+            elif item["type"] == "function_call":
+                calls.append({"id": item["call_id"], "name": item["name"],
+                              "input": json.loads(item["arguments"] or "{}")})
+        usage = response.get("usage", {})
+        return {"text": "".join(text), "tool_calls": calls,
+                "input_tokens": usage.get("input_tokens", 0),
+                "output_tokens": usage.get("output_tokens", 0)}
+
+    def add_tool_results(self, history, results):
+        history.extend({"type": "function_call_output", "call_id": call_id, "output": output}
+                       for call_id, output in results)
 ```
+
+The provider is picked automatically: whichever has its API key set, or the one you name with `PROVIDER=openai`. `MODEL` changes the model without touching the code.
 
 The system instructions are short and concrete, and each rule answers a failure we want to avoid. Today's date is key: without it the model can't turn "friday" into a date. The last rule makes the agent reply in the language of whoever writes to it.
 
@@ -344,7 +371,7 @@ Rules:
 
 ### Step 4: the loop (the heart of the agent)
 
-This is a direct translation of the ReAct diagram. On every turn: we call the model, store its reply and, if it asked for tools, we run them and send back the results paired by `tool_use_id`.
+This is a direct translation of the ReAct diagram, and it's the same for both providers. On every turn: we ask the model for a turn; if it asked for tools, we run them and send back the results paired by `id`.
 
 <div class="code-title">agent.py</div>
 
@@ -360,31 +387,28 @@ def execute(name, arguments):
     except Exception as e:  # the error goes back to the model as an observation
         return f"Error running {name}: {e}"
 
-def run_agent(messages, llm=call_llm):
+def run_agent(provider, history):
     for _ in range(MAX_STEPS):
-        response = llm(messages)                                     # think
-        messages.append({"role": "assistant", "content": response["content"]})
+        turn = provider.call(history, system_prompt())               # think
+        tokens["input"] += turn["input_tokens"]
+        tokens["output"] += turn["output_tokens"]
 
-        if response["stop_reason"] != "tool_use":                    # done
-            return "".join(b["text"] for b in response["content"] if b["type"] == "text")
+        if not turn["tool_calls"]:                                    # done
+            return turn["text"]
 
         results = []
-        for block in response["content"]:                            # act
-            if block["type"] == "tool_use":
-                print(f"  → {block['name']}({json.dumps(block['input'], ensure_ascii=False)})")
-                output = execute(block["name"], block["input"])
-                results.append({"type": "tool_result",
-                                "tool_use_id": block["id"],
-                                "content": output})
-        messages.append({"role": "user", "content": results})        # observe
+        for call in turn["tool_calls"]:                               # act
+            print(f"  → {call['name']}({json.dumps(call['input'], ensure_ascii=False)})")
+            results.append((call["id"], execute(call["name"], call["input"])))
+        provider.add_tool_results(history, results)                   # observe
 
     return "I stopped: hit the step limit before finishing."
 ```
 
 Two details that often confuse people:
 
-- Tool results are sent with `role: "user"`. For the API, everything the model doesn't say comes "from the user's side".
-- The `llm=call_llm` parameter lets us inject a fake model for testing (step 6).
+- Each API keeps the history its own way. With Anthropic, tool results go in a message with `role: "user"`; with OpenAI, as `function_call_output` items. That's why the adapter builds the history and the loop never touches it.
+- `run_agent` takes the provider as a parameter. That lets us test it with fake responses (step 6).
 
 ### Step 5: a terminal to chat
 
@@ -392,41 +416,42 @@ Two details that often confuse people:
 
 ```python
 def main():
-    messages = []  # short-term memory: the whole conversation
+    provider = pick_provider(TOOLS)
+    print(f"Task agent ({provider.name} · {provider.model}). Type 'exit' to quit.")
+    history = []  # short-term memory: the whole conversation, in the provider's format
     while True:
         text = input("\nYou: ").strip()
         if text.lower() in ("exit", "quit", "salir"):
             break
-        messages.append({"role": "user", "content": text})
-        print(f"\nAgent: {run_agent(messages)}")
+        provider.add_user_message(history, text)
+        print(f"\nAgent: {run_agent(provider, history)}")
         print(f"  (tokens so far: {tokens['input']} input / {tokens['output']} output)")
 ```
 
 ### Step 6: test the loop without spending tokens
 
-Since `run_agent` takes the LLM as a parameter, we can pass it a function that replies with a fixed script. That way we check the loop, the tools and the history before plugging in the real model. The script simulates exactly the case from the intro. The sample notes in the repo are in Spanish, so the task titles in the test are too:
+Each adapter takes the function that does the POST, so the test passes it a fake one that returns scripted responses **in each API's real format**. That way we check the loop, the tools and both adapters without spending tokens. The script is the case from the intro, and it runs against both providers. The sample notes in the repo are in Spanish, so the task titles in the test are too:
 
 <div class="code-title">test_offline.py</div>
 
 ```python
-SCRIPT = [
-    {"stop_reason": "tool_use", "content": [call("t1", "read_notes", filename="meeting.md")]},
-    {"stop_reason": "tool_use", "content": [call("t2", "add_tasks", tasks=[
-        {"title": "Enviar textos de la home al cliente", "project": "Lanzamiento web",
-         "priority": "high", "due": in_days(1), "hours": 0.5},
-        # ... 5 more tasks
-    ])]},
-    {"stop_reason": "tool_use", "content": [
-        call("t3", "plan_day", available_hours=4),
-        call("t4", "export_calendar", filename="tasks_test.ics"),
-    ]},
-    {"stop_reason": "end_turn", "content": [{"type": "text", "text": "Creé 6 tareas..."}]},
+TURNS = [
+    [("read_notes", {"filename": "meeting.md"})],
+    [("add_tasks", {"tasks": TASKS})],
+    [("plan_day", {"available_hours": 4}), ("export_calendar", {"filename": "tasks_test.ics"})],
+    [],  # final answer
 ]
 
-def fake_llm(messages):
-    return SCRIPT.pop(0)
+def scripted_post(make_response, requests):
+    script = [make_response(n, calls) for n, calls in enumerate(TURNS)]
+    def post(url, headers, body):
+        requests.append((url, body))
+        return script.pop(0)
+    return post
 
-print(run_agent(messages, llm=fake_llm))
+# The same scenario, in each API's real format:
+run_scenario(AnthropicProvider, anthropic_response)  # tool_use / tool_result blocks
+run_scenario(OpenAIProvider, openai_response)        # function_call / function_call_output items
 ```
 
 ### Run it
@@ -434,20 +459,29 @@ print(run_agent(messages, llm=fake_llm))
 <div class="code-title">terminal</div>
 
 ```bash
-export ANTHROPIC_API_KEY="tu-key"
+export ANTHROPIC_API_KEY="your-key"   # or: export OPENAI_API_KEY="your-key"
 python agent.py
 ```
 
-You can switch models without touching the code through the `MODEL` variable.
+If you set both keys, it uses Anthropic unless you add `PROVIDER=openai`. `MODEL` switches models without touching the code.
 
 ## Results
 
-**Offline test (real run).** The loop took 4 turns and used 4 different tools. It created 6 tasks, built a 3.5 h plan and exported 5 events to the `.ics`:
+**Offline test (real run).** With each provider, the loop took 4 turns and used 4 different tools. It created 6 tasks, built a 3.5 h plan and exported 5 events to the `.ics`:
 
 <div class="code-title">terminal</div>
 
 ```console
 $ python test_offline.py
+
+[anthropic]
+  → read_notes({"filename": "meeting.md"})
+  → add_tasks({"tasks": [ ...6 tareas... ]})
+  → plan_day({"available_hours": 4})
+  → export_calendar({"filename": "tasks_test.ics"})
+Agent: Creé 6 tareas. Hoy te entran 3 (3,5 h) y exporté 5 al calendario.
+
+[openai]
   → read_notes({"filename": "meeting.md"})
   → add_tasks({"tasks": [ ...6 tareas... ]})
   → plan_day({"available_hours": 4})
@@ -455,12 +489,12 @@ $ python test_offline.py
 Agent: Creé 6 tareas. Hoy te entran 3 (3,5 h) y exporté 5 al calendario.
 
 Daily plan the model received:
-  #1 Enviar textos de la home al cliente (0.5 h, due 2026-12-08)
-  #2 Revisar formulario de contacto en iPhone (2 h, due 2026-12-09)
-  #3 Instalar certificado SSL del dominio nuevo (1 h, due 2026-12-11)
+  #1 Enviar textos de la home al cliente (0.5 h, due 2026-12-18)
+  #2 Revisar formulario de contacto en iPhone (2 h, due 2026-12-19)
+  #3 Instalar certificado SSL del dominio nuevo (1 h, due 2026-12-21)
   Left out: ['Hacer deploy a producción', 'Armar presupuesto anual de hosting', 'Diseñar newsletter de lanzamiento']
 
-OK: 4 turns, 4 different tools, 6 tasks, a 3.5 h plan and 5 events in the .ics.
+OK: same loop, 2 providers. Each one: 4 turns, 6 tasks, a 3.5 h plan, 5 events in the .ics.
 ```
 
 And when something goes wrong, the tools don't crash the program: they return an error that makes sense. This is what the model "sees" when it gets something wrong:
@@ -485,7 +519,7 @@ After every reply the terminal shows the running token count. Watch how the inpu
 
 ## Next steps
 
-In about 380 lines we built an assistant that actually saves you time, and inside it are the four pieces of any agent: model, tools, loop and state. Frameworks add convenience on top of this, but they don't change the idea.
+In about 450 lines we built an assistant that actually saves you time, and inside it are the four pieces of any agent: model, tools, loop and state. Frameworks add convenience on top of this, but they don't change the idea.
 
 To keep going:
 
