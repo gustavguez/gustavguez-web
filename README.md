@@ -218,3 +218,13 @@ public/                   ← imágenes y archivos que se sirven tal cual
 - Textos fijos de la interfaz: `lib/i18n.tsx` (bloque `en` y bloque `es`).
 - Datos editables con texto (empresas, charlas, recorridos, "ahora", certificaciones): `lib/site.ts`, cada texto como `{ en: '...', es: '...' }`.
 - Markdown: `content/projects/slug.md` es español y `content/projects/slug.en.md` es inglés (igual en `content/blog/`). Si falta el `.en.md`, la web en inglés muestra el texto en español.
+
+## Aplausos
+
+Al final de cada artículo y proyecto hay un botón de aplausos. Los totales se guardan en **Netlify Blobs** con dos funciones de Netlify (`netlify/functions/`):
+
+- `GET /api/claps?key=blog/<id>`: total de un artículo o proyecto.
+- `POST /api/clap`: suma de 1 a 10 aplausos. Acepta **5 envíos por minuto por IP**; si alguien se pasa, recibe un 429.
+- Solo se aceptan claves de artículos y proyectos que existen: `npm run build` arma la lista sola (`scripts/claps-keys.mjs`).
+
+**Estadísticas:** en Netlify, en *Site configuration → Environment variables*, creá `CLAPS_STATS_TOKEN` con una clave larga y después hacé un deploy nuevo. Las stats quedan en `https://gustavguez.com/api/claps?token=TU_CLAVE`. Sin esa variable, las stats no se pueden ver.

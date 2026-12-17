@@ -2,9 +2,11 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Botón de aplausos. Cada lector puede aplaudir hasta MAX veces por página (se recuerda en localStorage).
-// Los clics se juntan y se mandan de una vez a /api/claps (función de Netlify, ver netlify/functions/claps.mts).
+// Los clics se juntan y se mandan de una vez a /api/clap (funciones de Netlify en netlify/functions/).
+// El servidor acepta 5 envíos por minuto por IP: si responde 429, se reintenta más tarde.
 const MAX = 10;
-const API = '/api/claps';
+const READ = '/api/claps';
+const WRITE = '/api/clap';
 
 export default function Claps({ id, loc, labels }: { id: string; loc: string; labels: { clap: string; one: string; many: string; thanks: string } }) {
   const lsKey = `claps:${id}`;
@@ -16,7 +18,7 @@ export default function Claps({ id, loc, labels }: { id: string; loc: string; la
 
   useEffect(() => {
     setMine(Number(localStorage.getItem(lsKey)) || 0);
-    fetch(`${API}?key=${encodeURIComponent(id)}`)
+    fetch(`${READ}?key=${encodeURIComponent(id)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => d && typeof d.count === 'number' && setTotal(d.count))
       .catch(() => {});
@@ -26,8 +28,11 @@ export default function Claps({ id, loc, labels }: { id: string; loc: string; la
     const n = pending.current;
     if (!n) return;
     pending.current = 0;
-    fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: id, n }), keepalive: true })
-      .then((r) => (r.ok ? r.json() : null))
+    fetch(WRITE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: id, n }), keepalive: true })
+      .then((r) => {
+        if (r.status === 429) { pending.current += n; timer.current = setTimeout(flush, 20000); return null; }
+        return r.ok ? r.json() : null;
+      })
       .then((d) => d && typeof d.count === 'number' && setTotal(d.count))
       .catch(() => {});
   };
@@ -43,7 +48,7 @@ export default function Claps({ id, loc, labels }: { id: string; loc: string; la
     setPop((p) => p + 1);
     pending.current += 1;
     clearTimeout(timer.current);
-    timer.current = setTimeout(flush, 900);
+    timer.current = setTimeout(flush, 1500);
   };
 
   const done = mine >= MAX;
