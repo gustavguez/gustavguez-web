@@ -149,6 +149,11 @@ export const DICT = {
     },
     soon: { eyebrow: 'Coming soon', h: 'This isn’t open yet.', lede: 'The paths and the channel are on their way. For now you can see what I’m working on.', projects: 'See projects', home: 'Back home', title: 'Coming soon' },
     notFound: { eyebrow: 'Error 404', h: 'This page doesn’t exist.', lede: 'The link may be old or mistyped.', home: 'Back home', projects: 'See projects' },
+    liked: {
+      hPost: 'Did you like this post?', hProject: 'Did you like this project?',
+      p: 'Give it a clap (or ten) so I know what to keep writing about, and follow me on my socials for what’s next.',
+      clap: 'Clap', one: 'clap', many: 'claps', thanks: 'Thanks!', follow: 'Follow me',
+    },
     copy: { copy: 'Copy', copied: 'Copied', fallback: 'Select and copy' },
   },
   es: {
@@ -278,6 +283,11 @@ export const DICT = {
     },
     soon: { eyebrow: 'Próximamente', h: 'Esto todavía no está abierto.', lede: 'Los recorridos y el canal se vienen. Por ahora podés ver en qué estoy trabajando.', projects: 'Ver proyectos', home: 'Volver al inicio', title: 'Próximamente' },
     notFound: { eyebrow: 'Error 404', h: 'Esta página no existe.', lede: 'Puede que el link esté viejo o mal escrito.', home: 'Volver al inicio', projects: 'Ver proyectos' },
+    liked: {
+      hPost: '¿Te gustó este artículo?', hProject: '¿Te gustó este proyecto?',
+      p: 'Regalame un aplauso (o diez) así sé qué te sirve, y seguime en mis redes para enterarte de lo que viene.',
+      clap: 'Aplaudir', one: 'aplauso', many: 'aplausos', thanks: '¡Gracias!', follow: 'Seguime',
+    },
     copy: { copy: 'Copiar', copied: 'Copiado', fallback: 'Seleccioná y copiá' },
   },
 };

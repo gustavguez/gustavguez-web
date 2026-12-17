@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPosts, getProjects, formatDate, renderMarkdown } from '@/lib/content';
 import { lp, t, type Locale } from '@/lib/i18n';
+import LikedIt from '@/components/LikedIt';
 
 export default async function PostView({ loc, slug }: { loc: Locale; slug: string }) {
   const d = t(loc).blog;
@@ -30,6 +31,7 @@ export default async function PostView({ loc, slug }: { loc: Locale; slug: strin
           {project && <div className="box"><h4>{d.project}</h4><Link className="rel" href={L(`/projects/${project.slug}/`)}><span className="rel-thumb">◆</span><span><b>{project.name}</b><span>{project.status}</span></span></Link></div>}
         </aside>
       </div>
+      <LikedIt loc={loc} id={post.id} kind="blog" />
       {next.slug !== post.slug && (
         <Link className="next" href={L(`/blog/${next.slug}/`)} style={{ marginBlock: 'clamp(48px,6vw,80px)' }}>
           <span style={{ display: 'grid', gap: 6 }}><span className="eyebrow">{d.next}</span><h3>{next.title}</h3><span style={{ color: 'var(--muted)' }}>{next.description}</span></span>

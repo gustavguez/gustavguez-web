@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import PostRow from '@/components/PostRow';
 import { getPosts, getProjects, renderMarkdown, toneClass } from '@/lib/content';
 import { lp, t, type Locale } from '@/lib/i18n';
+import LikedIt from '@/components/LikedIt';
 
 export default async function ProjectView({ loc, slug }: { loc: Locale; slug: string }) {
   const d = t(loc).projects;
@@ -55,6 +56,7 @@ export default async function ProjectView({ loc, slug }: { loc: Locale; slug: st
           <div className="box"><h4>{d.stack}</h4><span className="chips">{p.stack.map((x) => <span key={x}>{x}</span>)}</span></div>
         </aside>
       </div>
+      <div className="wrap"><LikedIt loc={loc} id={p.slug} kind="projects" /></div>
       {cta && (
         <a className="project-cta" href={ext(cta.url)} target="_blank" rel="noopener">
           <span className="project-cta-text">
