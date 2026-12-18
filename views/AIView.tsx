@@ -50,6 +50,11 @@ export default function AIView({ loc }: { loc: Locale }) {
           <div className="box no"><h4>{h.forNo}</h4><ul>{h.no.map((x) => <li key={x}>{x}</li>)}</ul></div>
         </div>
       </div></section>
+
+      <section style={{ ...line, paddingTop: 'clamp(56px,7vw,90px)' }}><div className="wrap">
+        <div className="sec-head"><span className="eyebrow">{d.angularEyebrow}</span><h2>{d.angularH}</h2></div>
+        <div style={{ marginTop: 28 }}><Link className="btn btn-primary" href={lp(loc, '/angular/')}>{d.toAngular}</Link></div>
+      </div></section>
     </>
   );
 }
