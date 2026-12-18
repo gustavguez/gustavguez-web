@@ -34,6 +34,7 @@ export default function AngularView({ loc }: { loc: Locale }) {
             { src: '/img/talks/gus-charla.jpg', alt: d.talkPhotoAlt },
             { src: '/img/talks/angular-18-charla.jpg', alt: d.talkPhotoAlts[0], pos: '72% 50%' },
             { src: '/img/talks/angular-mvd-agenda.jpg', alt: d.talkPhotoAlts[1], pos: '40% 50%' },
+            { src: '/img/talks/standalone-charla.jpg', alt: d.talkPhotoAlts[2], pos: '45% 50%' },
           ]} />
         </div>
       </div></section>
