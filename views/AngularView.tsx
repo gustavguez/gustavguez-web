@@ -17,6 +17,7 @@ export default function AngularView({ loc }: { loc: Locale }) {
   const d = t(loc).angularPage;
   const posts = getPosts(loc).filter((p) => /angular/i.test(p.tag));
   const mvd = COMMUNITIES[0];
+  const aiPost = getPosts(loc).find((p) => /\b(ia|ai)\b/i.test(p.tag));
   const stats = ANGULAR_MVD_STATS.filter((s) => s.value);
   return (
     <>
@@ -57,7 +58,7 @@ export default function AngularView({ loc }: { loc: Locale }) {
         </div>
         {stats.length > 0 && <div className="facts" style={{ marginTop: 14 }}>{stats.map((s) => <div key={s.label.en}><b>{s.value}</b><span>{s.label[loc]}</span></div>)}</div>}
       
-        <div className="hero-cta" style={{ marginTop: 28 }}><a className="btn btn-primary" href="#charla">{d.speakCta}</a><Link className="btn btn-ghost" href={lp(loc, '/ai/')}>{d.toAi}</Link></div>
+        <div className="hero-cta" style={{ marginTop: 28 }}><a className="btn btn-primary" href="#charla">{d.speakCta}</a></div>
       </div></section>
 
       {posts.length > 0 && <section id="articulos" style={line}><div className="wrap">
@@ -75,6 +76,20 @@ export default function AngularView({ loc }: { loc: Locale }) {
         ))}</div>
       </div></section>}
 
+      <section style={{ ...line, paddingTop: 'clamp(56px,7vw,90px)' }}><div className="wrap">
+        <div className="sec-head"><span className="eyebrow">{d.aiEyebrow}</span><h2>{d.aiH}</h2><p className="lede">{d.aiLede}</p></div>
+        <div className="eco" style={{ gridTemplateColumns: `repeat(${aiPost ? 2 : 1},minmax(0,1fr))` }}>
+          {aiPost && <Link className="pillar" href={lp(loc, `/blog/${aiPost.slug}/`)}>
+            <span className="pillar-img"><img src="/img/pillars/agent.svg" alt="" loading="lazy" /></span>
+            <h3>{d.aiPostH}</h3><p>{d.aiPostP}</p><span className="go">{d.aiPostGo} →</span>
+          </Link>}
+          <Link className="pillar" href={lp(loc, '/ai/')}>
+            <span className="pillar-img"><img src="/img/pillars/ai.svg" alt="" loading="lazy" /></span>
+            <h3>{d.aiBaseH}</h3><p>{d.aiBaseP}</p><span className="go">{d.aiBaseGo} →</span>
+          </Link>
+        </div>
+        <div style={{ marginTop: 28 }}><Link className="btn btn-primary" href={lp(loc, '/ai/')}>{d.toAi}</Link></div>
+      </div></section>
     </>
   );
 }
