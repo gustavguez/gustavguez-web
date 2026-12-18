@@ -1,10 +1,10 @@
-// Página /ai/: recorridos, canal, artículos de IA y lo que estoy construyendo con IA.
+// Página /ai/: recorridos, canal y artículos de IA.
 import Link from 'next/link';
 import RoutesMap from '@/components/RoutesMap';
 import Lock from '@/components/Lock';
-import { NOW, SITE } from '@/lib/site';
+import { SITE } from '@/lib/site';
 import PostCard from '@/components/PostCard';
-import { getPosts, toneClass } from '@/lib/content';
+import { getPosts } from '@/lib/content';
 import { lp, t, type Locale } from '@/lib/i18n';
 
 const line = { borderTop: '1px solid var(--line)' };
@@ -49,14 +49,6 @@ export default function AIView({ loc }: { loc: Locale }) {
           <div className="box"><h4>{h.forYes}</h4><ul>{h.yes.map((x) => <li key={x}>{x}</li>)}</ul></div>
           <div className="box no"><h4>{h.forNo}</h4><ul>{h.no.map((x) => <li key={x}>{x}</li>)}</ul></div>
         </div>
-      </div></section>
-
-      <section style={{ ...line, paddingTop: 'clamp(56px,7vw,90px)' }}><div className="wrap">
-        <div className="sec-head"><span className="eyebrow">{h.nowEyebrow}</span><h2>{h.nowH}</h2></div>
-        <div className="build">{NOW.map((n) => (
-          <div className="build-row" key={n.title.es}><span className={`badge ${toneClass(n.tone)}`}>{n.label[loc]}</span><h3>{n.href ? <Link href={lp(loc, n.href[loc])}>{n.title[loc]} →</Link> : n.title[loc]}</h3><p>{n.text[loc]}</p></div>
-        ))}</div>
-        <div style={{ marginTop: 28 }}><Link className="btn btn-ghost" href={lp(loc, '/angular/')}>{d.toAngular}</Link></div>
       </div></section>
     </>
   );

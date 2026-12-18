@@ -61,7 +61,6 @@ export const DICT = {
       forYes: 'It’s for you if…', forNo: 'It’s not for you if…',
       yes: ['You’re starting from zero and want to understand how code thinks.', 'You already code and want to go deeper, with fundamentals and judgment.', 'You use AI and want to understand what happens underneath, or be able to check what it does for you.'],
       no: ['You’re looking for shortcuts to automate everything without understanding it.', 'You want promises of easy money or a guaranteed job.', 'You’re into tricks without fundamentals.'],
-      nowEyebrow: 'Under construction, in the open', nowH: 'What I’m building right now.',
       projEyebrow: 'Personal projects', projH: 'Things I build to learn.',
       projLede: 'My own projects, separate from the companies. Each one has its page, its status and the blog posts that tell how it’s going.',
       blogEyebrow: 'From the blog', blogH: 'What I’ve been writing.', blogAll: 'See all posts',
@@ -86,10 +85,9 @@ export const DICT = {
       speakCta: 'Get in touch', toAi: 'I also teach AI from the ground up →',
     },
     aiPage: {
-      metaTitle: 'Artificial intelligence', metaDesc: 'Gustavo Rodríguez and AI: learning paths from programming basics to agents and MCP, the channel and what I’m building, explained from the ground up.',
+      metaTitle: 'Artificial intelligence', metaDesc: 'Gustavo Rodríguez and AI: learning paths from programming basics to agents and MCP and the channel, explained from the ground up.',
       eyebrow: 'Artificial intelligence', h: 'AI, explained from the ground up.',
       lede: 'Paths, videos and projects to understand what happens underneath: from how code thinks to building agents. Everything free.',
-      toAngular: 'My Angular work: talks and community →',
       writingEyebrow: 'Writing', writingH: 'AI articles.', writingAll: 'See the whole blog',
     },
     routes: {
@@ -195,7 +193,6 @@ export const DICT = {
       forYes: 'Es para vos si…', forNo: 'No es para vos si…',
       yes: ['Empezás de cero y querés entender cómo piensa el código.', 'Ya programás y querés profundizar con fundamentos y criterio.', 'Usás IA y querés entender qué pasa por debajo, o poder validar lo que hace por vos.'],
       no: ['Buscás atajos para automatizarlo todo sin entenderlo.', 'Querés promesas de dinero fácil o empleo garantizado.', 'Te interesan trucos sin fundamentos.'],
-      nowEyebrow: 'En construcción, a la vista', nowH: 'Lo que estoy armando ahora.',
       projEyebrow: 'Proyectos personales', projH: 'Cosas que construyo para aprender.',
       projLede: 'Proyectos propios, separados de las empresas. Cada uno tiene su página, su estado y los artículos del blog que cuentan cómo avanza.',
       blogEyebrow: 'Del blog', blogH: 'Lo que voy escribiendo.', blogAll: 'Ver todos los artículos',
@@ -220,10 +217,9 @@ export const DICT = {
       speakCta: 'Escribime', toAi: 'También enseño IA desde la base →',
     },
     aiPage: {
-      metaTitle: 'Inteligencia artificial', metaDesc: 'Gustavo Rodríguez e IA: recorridos de los básicos de programación a agentes y MCP, el canal y lo que estoy construyendo, explicado desde la base.',
+      metaTitle: 'Inteligencia artificial', metaDesc: 'Gustavo Rodríguez e IA: recorridos de los básicos de programación a agentes y MCP y el canal, explicado desde la base.',
       eyebrow: 'Inteligencia artificial', h: 'IA, explicada desde la base.',
       lede: 'Recorridos, videos y proyectos para entender qué pasa por debajo: de cómo piensa el código a construir agentes. Todo gratis.',
-      toAngular: 'Mi trabajo con Angular: charlas y comunidad →',
       writingEyebrow: 'Escritura', writingH: 'Artículos de IA.', writingAll: 'Ver todo el blog',
     },
     routes: {
