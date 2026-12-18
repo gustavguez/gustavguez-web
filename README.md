@@ -157,7 +157,7 @@ Casi todo lo que no es un artículo o un proyecto está ahí:
 
 - **`LAUNCH: true`**: la web sale solo con blog y proyectos. Recorridos, el canal y YouTube se ven en gris como "Próximamente" en la home (en el footer directamente no aparecen), y `/paths` y `/channel` muestran una página "Próximamente". Cuando tengas el canal, cambialo a `false` (y avisame para armar las páginas de recorridos y canal).
 - **`COMPANIES`**: Solcre, Dendra y Bloque, con tu rol y una descripción.
-- **`SOCIAL`**: GitHub, LinkedIn, X e Instagram del footer. Un link con la URL vacía no se muestra.
+- **`SOCIAL`**: GitHub, LinkedIn, X, Instagram y YouTube del footer. Un link con la URL vacía no se muestra.
 - **`TALKS`**: charlas anteriores. Cada una se despliega con su descripción, el link para descargar las diapositivas y, si hay, el video de YouTube (con su miniatura).
 - **`NOW`**: la sección "Lo que estoy armando ahora".
 - **`newsletterNetlify`** y **`newsletterAction`**: ver abajo.

@@ -40,6 +40,7 @@ export const SOCIAL = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gustavguez' },
   { label: 'X (Twitter)', url: 'https://x.com/gustavguez' },
   { label: 'Instagram', url: 'https://www.instagram.com/gustavguez' },
+  { label: 'YouTube', url: 'https://www.youtube.com/@gustavguez' },
 ];
 
 // Contacto para organizadores de eventos (página /angular/). Si el email está vacío, el botón lleva a LinkedIn.
