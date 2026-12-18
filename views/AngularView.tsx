@@ -48,7 +48,7 @@ export default function AngularView({ loc }: { loc: Locale }) {
         <Talks loc={loc} />
       </div></section>
 
-      <section style={line}><div className="wrap">
+      <section id="comunidad" style={line}><div className="wrap">
         <div className="sec-head"><span className="eyebrow">{d.communityEyebrow}</span><h2>{d.communityH}</h2><p className="lede">{d.communityLede}</p></div>
         <div className="xp-community" style={{ marginTop: 0 }}>
           <a className="xp-community-logo" href={ext(mvd.url)} target="_blank" rel="noopener" aria-label={mvd.name}><img src={mvd.logo} alt="" width={mvd.logoW} height={mvd.logoH} /></a>
@@ -60,7 +60,7 @@ export default function AngularView({ loc }: { loc: Locale }) {
         <div className="hero-cta" style={{ marginTop: 28 }}><a className="btn btn-primary" href="#charla">{d.speakCta}</a><Link className="btn btn-ghost" href={lp(loc, '/ai/')}>{d.toAi}</Link></div>
       </div></section>
 
-      {posts.length > 0 && <section style={line}><div className="wrap">
+      {posts.length > 0 && <section id="articulos" style={line}><div className="wrap">
         <div className="sec-head"><span className="eyebrow">{d.writingEyebrow}</span><h2>{d.writingH}</h2></div>
         <div className="post-grid">{posts.slice(0, 6).map((p) => <PostCard key={p.slug} post={p} loc={loc} />)}</div>
         <div style={{ marginTop: 22 }}><Link className="btn btn-ghost" href={lp(loc, '/blog/')}>{d.writingAll}</Link></div>
