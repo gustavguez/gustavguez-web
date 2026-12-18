@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 import { SITE } from '@/lib/site';
+import { ext } from '@/lib/ext';
 import { lp, stripLocale, t, LOCALES, type Locale } from '@/lib/i18n';
 
 // switchMap: artículos cuyo slug cambia según el idioma (ruta sin prefijo → ruta en cada idioma).
@@ -17,7 +18,7 @@ export default function Header({ loc, hasPosts = true, switchMap = {} }: { loc: 
     { href: '/angular/', label: d.nav.angular },
     { href: '/ai/', label: d.nav.ai },
     { href: '/paths/', label: d.nav.paths, prelaunch: true },
-    { href: '/channel/', label: d.nav.channel, prelaunch: true },
+    { href: SITE.youtube, label: d.nav.channel, external: true },
     { href: '/projects/', label: d.nav.projects },
     { href: '/blog/', label: d.nav.blog, empty: !hasPosts },
     { href: '/about/', label: d.nav.about },
@@ -28,9 +29,10 @@ export default function Header({ loc, hasPosts = true, switchMap = {} }: { loc: 
       <Link className="brand" href={lp(loc, '/')} aria-label={d.nav.homeAria}><Logo />gustavguez</Link>
       <button className="menu-btn" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{d.nav.menu}</button>
       <nav className={`main${open ? ' open' : ''}`} id="nav" onClick={() => setOpen(false)}>
-        {items.map((i) => (
-          <Link key={i.href} href={lp(loc, i.href)} aria-current={isOn(i.href) ? 'page' : undefined}>{i.label}</Link>
-        ))}
+        {items.map((i) => i.external
+          ? <a key={i.href} href={ext(i.href)} target="_blank" rel="noopener">{i.label}</a>
+          : <Link key={i.href} href={lp(loc, i.href)} aria-current={isOn(i.href) ? 'page' : undefined}>{i.label}</Link>
+        )}
         <Link className="btn btn-primary" href={lp(loc, '/projects/')}>{d.nav.cta}</Link>
       </nav>
       <div className="lang" role="group" aria-label={d.lang.label}>

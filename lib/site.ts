@@ -19,6 +19,8 @@ export const SITE = {
   newsletterAction: '',
   // ID del contenedor de Google Tag Manager. Vacío = no se carga.
   gtmId: 'GTM-WFPJXGV7',
+  // Canal de YouTube. Mientras no exista la página /channel, «El canal» (header y footer) lleva directo acá.
+  youtube: 'https://www.youtube.com/@gustavguez',
 };
 
 // logo: archivo en public/img/companies/. logoH/logoW: tamaño en px para que los tres se vean parejos. logoMono: true = logo de un solo color, se pinta con el color del texto (sirve en tema claro y oscuro).
@@ -40,7 +42,7 @@ export const SOCIAL = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gustavguez' },
   { label: 'X (Twitter)', url: 'https://x.com/gustavguez' },
   { label: 'Instagram', url: 'https://www.instagram.com/gustavguez' },
-  { label: 'YouTube', url: 'https://www.youtube.com/@gustavguez' },
+  { label: 'YouTube', url: SITE.youtube },
 ];
 
 // Contacto para organizadores de eventos (página /angular/). Si el email está vacío, el botón lleva a LinkedIn.
