@@ -23,9 +23,14 @@ export default function PortraitTilt() {
       el.style.setProperty('--mx', x.toFixed(3)); el.style.setProperty('--my', y.toFixed(3));
       raf = requestAnimationFrame(tick);
     };
+    // Solo anima mientras la foto está en pantalla: al bajar por la página deja de gastar batería.
+    const io = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (entry.isIntersecting) raf = requestAnimationFrame(tick);
+    });
+    io.observe(el);
     window.addEventListener('pointermove', onMove, { passive: true });
-    raf = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('pointermove', onMove); };
+    return () => { io.disconnect(); cancelAnimationFrame(raf); window.removeEventListener('pointermove', onMove); };
   }, []);
   return <span ref={ref} hidden />;
 }

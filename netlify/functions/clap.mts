@@ -6,6 +6,8 @@ import type { Config } from '@netlify/functions';
 import KEYS from './claps-keys.json' with { type: 'json' };
 
 const MAX_POR_ENVIO = 10;
+const INTENTOS = 10; // si dos personas aplauden justo a la vez, se reintenta en vez de pisar el número
+const pausa = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -18,7 +20,18 @@ export default async (req: Request) => {
   if (!KEYS.includes(key) || !(n >= 1 && n <= MAX_POR_ENVIO)) return json({ error: 'datos inválidos' }, 400);
 
   const store = getStore({ name: 'claps', consistency: 'strong' });
-  const count = (Number((await store.get(key)) ?? 0) || 0) + n;
+  for (let i = 0; i < INTENTOS; i++) {
+    // Escritura condicional: solo se guarda si nadie cambió el número desde que lo leímos.
+    const actual = await store.getWithMetadata(key);
+    const count = (Number(actual?.data) || 0) + n;
+    const res = actual?.etag
+      ? await store.set(key, String(count), { onlyIfMatch: actual.etag })
+      : await store.set(key, String(count), { onlyIfNew: true });
+    if (res.modified) return json({ key, count });
+    await pausa(20 + Math.random() * 80 * (i + 1)); // espera un poco distinta cada vez para no chocar de nuevo
+  }
+  // Muchísima concurrencia (no debería pasar): se guarda igual, como antes, para no perder el aplauso.
+  const count = (Number(await store.get(key)) || 0) + n;
   await store.set(key, String(count));
   return json({ key, count });
 };

@@ -7,6 +7,14 @@ import { useEffect, useRef, useState } from 'react';
 const MAX = 10;
 const READ = '/api/claps';
 const WRITE = '/api/clap';
+const SEND_AFTER_MS = 1500;    // espera a que el lector termine de aplaudir antes de mandar
+const RETRY_AFTER_MS = 20000;  // si el servidor dice 429 (demasiados envíos), reintenta después
+
+// localStorage puede fallar (navegación privada en algunos navegadores, cookies bloqueadas): ahí se sigue sin recordar.
+const storage = {
+  get: (k: string) => { try { return Number(localStorage.getItem(k)) || 0; } catch { return 0; } },
+  set: (k: string, v: number) => { try { localStorage.setItem(k, String(v)); } catch { /* sin memoria local */ } },
+};
 
 export default function Claps({ id, loc, labels }: { id: string; loc: string; labels: { clap: string; one: string; many: string; thanks: string } }) {
   const lsKey = `claps:${id}`;
@@ -17,7 +25,7 @@ export default function Claps({ id, loc, labels }: { id: string; loc: string; la
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
-    setMine(Number(localStorage.getItem(lsKey)) || 0);
+    setMine(storage.get(lsKey));
     fetch(`${READ}?key=${encodeURIComponent(id)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => d && typeof d.count === 'number' && setTotal(d.count))
@@ -30,7 +38,7 @@ export default function Claps({ id, loc, labels }: { id: string; loc: string; la
     pending.current = 0;
     fetch(WRITE, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: id, n }), keepalive: true })
       .then((r) => {
-        if (r.status === 429) { pending.current += n; timer.current = setTimeout(flush, 20000); return null; }
+        if (r.status === 429) { pending.current += n; timer.current = setTimeout(flush, RETRY_AFTER_MS); return null; }
         return r.ok ? r.json() : null;
       })
       .then((d) => d && typeof d.count === 'number' && setTotal(d.count))
@@ -43,12 +51,12 @@ export default function Claps({ id, loc, labels }: { id: string; loc: string; la
     if (mine >= MAX) return;
     const m = mine + 1;
     setMine(m);
-    localStorage.setItem(lsKey, String(m));
+    storage.set(lsKey, m);
     setTotal((t) => (t ?? 0) + 1);
     setPop((p) => p + 1);
     pending.current += 1;
     clearTimeout(timer.current);
-    timer.current = setTimeout(flush, 1500);
+    timer.current = setTimeout(flush, SEND_AFTER_MS);
   };
 
   const done = mine >= MAX;

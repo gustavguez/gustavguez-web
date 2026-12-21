@@ -2,7 +2,7 @@
 // Corre sola antes de cada build (script "prebuild"). Así nadie puede crear claves inventadas.
 import fs from 'node:fs';
 const keys = ['blog', 'projects'].flatMap((dir) =>
-  fs.readdirSync(`content/${dir}`)
+  (fs.existsSync(`content/${dir}`) ? fs.readdirSync(`content/${dir}`) : [])
     .filter((f) => f.endsWith('.md') && !/\.[a-z]{2}\.md$/.test(f))
     .map((f) => `${dir}/${f.replace(/\.md$/, '')}`),
 );
