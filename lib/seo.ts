@@ -46,7 +46,7 @@ export function personJsonLd(loc: Locale) {
     url: SITE.url + lp(loc, '/'),
     image: `${SITE.url}/img/gus.jpg`,
     jobTitle: t(loc).role,
-    address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressCountry: 'UY' },
+    address: { '@type': 'PostalAddress', addressCountry: 'UY' },
     sameAs: SOCIAL.filter((s) => s.url).map((s) => s.url),
     worksFor: COMPANIES.map((c) => ({ '@type': 'Organization', name: c.name, url: c.url })),
     memberOf: COMMUNITIES.map((c) => ({ '@type': 'Organization', name: c.name, url: c.url })),
