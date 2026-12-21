@@ -21,7 +21,7 @@ export default function LikedIt({ loc, id, kind }: { loc: Locale; id: string; ki
         <h2 id={`liked-${id}`}>{kind === 'blog' ? d.hPost : d.hProject}</h2>
         <p>{d.p}</p>
       </div>
-      <Claps id={`${kind}/${id}`} loc={loc} labels={{ clap: d.clap, one: d.one, many: d.many, thanks: d.thanks }} />
+      <Claps key={`${kind}/${id}`} id={`${kind}/${id}`} loc={loc} labels={{ clap: d.clap, one: d.one, many: d.many, thanks: d.thanks }} />
       <div className="liked-social">
         <span className="eyebrow">{d.follow}</span>
         <ul>

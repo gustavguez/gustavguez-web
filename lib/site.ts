@@ -7,16 +7,12 @@ export const SITE = {
   // Tu dominio final (se usa para el RSS y al compartir links).
   url: 'https://gustavguez.com',
   author: 'Gustavo Rodríguez',
-  city: 'Montevideo',
+  // Dónde está Gus. Va «Uruguay» y no la ciudad: la web piensa en público internacional.
+  country: 'Uruguay',
   years: '17+',
   // LAUNCH = true: la web sale solo con blog y proyectos.
   // Recorridos y canal se muestran bloqueados ("Próximamente").
   LAUNCH: true,
-  // Newsletter con Netlify Forms (los emails quedan en el panel de Netlify → Forms).
-  newsletterNetlify: true,
-  // Alternativa: URL del formulario de otro servicio (Buttondown, Kit...). Solo se usa si newsletterNetlify es false.
-  // Las dos apagadas = el formulario se muestra deshabilitado con "Muy pronto".
-  newsletterAction: '',
   // ID del contenedor de Google Tag Manager. Vacío = no se carga.
   gtmId: 'GTM-WFPJXGV7',
   // Canal de YouTube. Mientras no exista la página /channel, «El canal» (header y footer) lleva directo acá.
@@ -45,12 +41,6 @@ export const SOCIAL = [
   { label: 'YouTube', url: SITE.youtube },
 ];
 
-// Contacto para organizadores de eventos (página /angular/). Si el email está vacío, el botón lleva a LinkedIn.
-export const SPEAKING = {
-  email: '',
-  fallback: 'https://www.linkedin.com/in/gustavguez',
-};
-
 // Números de Angular MVD para la página /angular/, tal como aparecen en meetup.com/angular-mvd. Un número vacío no se muestra.
 export const ANGULAR_MVD_STATS: { value: string; label: T }[] = [
   { value: '2.000', label: { en: 'members on Meetup', es: 'miembros en Meetup' } },
@@ -60,9 +50,6 @@ export const ANGULAR_MVD_STATS: { value: string; label: T }[] = [
 
 // Próximas charlas. Cuando no hay ninguna, la página muestra la invitación a organizadores.
 export const UPCOMING_TALKS: { title: T; date: T; event: string; url: string }[] = [];
-
-// Temas que puedo dar como charla. Vacío = no se muestra la lista.
-export const TALK_TOPICS: { title: T; desc: T }[] = [];
 
 // Open source relacionado con Angular. Se muestra en /angular/.
 export const ANGULAR_OSS: { name: string; url: string; desc: T; year: string }[] = [];

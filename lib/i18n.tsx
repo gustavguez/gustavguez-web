@@ -34,7 +34,7 @@ export const DICT = {
     hero: {
       h1: ['Learn.', 'Understand.', 'Build'],
       intro: <>I’m Gustavo Rodríguez. I’ve been building software for more than <strong>17 years</strong>. I work with <strong>Angular</strong> and <strong>artificial intelligence</strong>, I organize Angular MVD and I share what I learn.</>,
-      ctaProjects: 'See my projects', ctaAbout: 'About me', ctaAngular: 'Angular: talks and community', ctaAi: 'Learn AI', ctaPath: 'Pick your path', ctaWho: 'Get to know me',
+      ctaAngular: 'Angular: talks and community', ctaAi: 'Learn AI', ctaPath: 'Pick your path', ctaWho: 'Get to know me',
       photoAlt: 'Gustavo Rodríguez smiling, portrait on a dark background', eyebrow: 'Angular + AI',
       hola: 'hi!', rec: 'Angular MVD', term: '$ ng serve', building: 'building', note: ['always', 'trying things'],
       tag: 'years building software',
@@ -73,7 +73,7 @@ export const DICT = {
     },
     angularPage: {
       metaTitle: 'Angular', metaDesc: 'Gustavo Rodríguez and Angular: talks with video and slides, Angular MVD (the Angular community in Uruguay) and articles.',
-      eyebrow: 'Angular', h: 'Angular, from Montevideo.',
+      eyebrow: 'Angular', h: 'Angular, from Uruguay.',
       lede: 'I’ve worked with Angular since its early days. I organize Angular MVD, the Angular community in Uruguay, and I give talks about what I learn.',
       facts: [{ v: 'Angular MVD', l: 'organizer since Nov 2026' }],
       talksN: 'talks', talksEyebrow: 'Talks', talksH: 'Talks I’ve given.', talksLede: 'With the video when it was recorded, and the slides always.',
@@ -175,7 +175,7 @@ export const DICT = {
     hero: {
       h1: ['Aprender.', 'Entender.', 'Construir'],
       intro: <>Soy Gustavo Rodríguez. Hace más de <strong>17 años</strong> que desarrollo software. Trabajo con <strong>Angular</strong> e <strong>inteligencia artificial</strong>, organizo Angular MVD y comparto lo que aprendo.</>,
-      ctaProjects: 'Ver mis proyectos', ctaAbout: 'Sobre mí', ctaAngular: 'Angular: charlas y comunidad', ctaAi: 'Aprender IA', ctaPath: 'Elegí tu recorrido', ctaWho: 'Conocé quién soy',
+      ctaAngular: 'Angular: charlas y comunidad', ctaAi: 'Aprender IA', ctaPath: 'Elegí tu recorrido', ctaWho: 'Conocé quién soy',
       photoAlt: 'Gustavo Rodríguez sonriendo, retrato sobre fondo oscuro', eyebrow: 'Angular + IA',
       hola: '¡hola!', rec: 'Angular MVD', term: '$ ng serve', building: 'construyendo', note: ['siempre', 'probando cosas'],
       tag: 'años construyendo software',
@@ -214,7 +214,7 @@ export const DICT = {
     },
     angularPage: {
       metaTitle: 'Angular', metaDesc: 'Gustavo Rodríguez y Angular: charlas con video y diapositivas, Angular MVD (la comunidad de Angular en Uruguay) y artículos.',
-      eyebrow: 'Angular', h: 'Angular, desde Montevideo.',
+      eyebrow: 'Angular', h: 'Angular, desde Uruguay.',
       lede: 'Trabajo con Angular desde sus inicios. Organizo Angular MVD, la comunidad de Angular en Uruguay, y doy charlas sobre lo que aprendo.',
       facts: [{ v: 'Angular MVD', l: 'organizador desde nov 2026' }],
       talksN: 'charlas', talksEyebrow: 'Charlas', talksH: 'Charlas que di.', talksLede: 'Con el video cuando se grabó, y siempre con las diapositivas.',
