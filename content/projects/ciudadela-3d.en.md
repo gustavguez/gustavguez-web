@@ -18,6 +18,7 @@ log:
   - { when: "v0.9", text: "The timeline from 1724 to 2026 and game mode.", done: true }
   - { when: "Last stretch", text: "The city between 1867 and today, filled in with Overture Maps.", done: true }
   - { when: "v43 to v53", text: "The front door: a welcome screen, a tour down San Carlos, labels, period photos and a search that takes you there.", done: true }
+  - { when: "v54 and v55", text: "The map in English and the visual stage: sky, river, afternoon light and stone on the walls.", done: true }
   - { when: "Next", text: "The moat on the south front and the location of the San Juan Gate." }
 ---
 
@@ -27,7 +28,7 @@ I built a 3D reconstruction of walled Montevideo around 1810 that runs in the br
 
 From the start I set myself one rule that ruled over all the others: **this is history**. Whatever shows up on screen is a claim about the past, so every piece says where it comes from and how sure it is: *documented*, *approximate*, *conjectural* or *setting*. Anything without a source is marked as assumed. And I only used open sources: OpenStreetMap, not Google.
 
-Here’s how it went, stage by stage: the first realistic 3D, the jump to ink drawing, the city one cadastre at a time, the timeline, game mode, the stretch that fills the city between 1867 and today, and finally how you get in.
+Here’s how it went, stage by stage: the first realistic 3D, the jump to ink drawing, the city one cadastre at a time, the timeline, game mode, the stretch that fills the city between 1867 and today, how you get in and, finally, the visual stage.
 
 ## Stage 1: the first 3D, realistic (v0.1 to v0.4)
 
@@ -171,6 +172,30 @@ With the city built, the simplest and most noticeable thing was missing: how you
 
 </div>
 
+## Stage 9: sky, river and light (v54 and v55)
+
+v54 added the map in English, keeping historical names in Spanish. In v55 I went back to what you see: the painted version had a flat beige sky, a river that looked like concrete and grey shadows. I wanted it to have more impact.
+
+<figure class="fig">
+  <img src="/img/projects/ciudadela-3d/v55-opening-view.jpg" alt="The map’s opening view before and after v55: on the left, beige sky and grey water; on the right, blue sky, a brown river with a lighter shoreline and afternoon light on the rooftops" width="1280" height="800" loading="lazy">
+  <figcaption>The map’s opening view: before on the left, v55 on the right.</figcaption>
+</figure>
+
+- **The sky.** It has clouds and afternoon light. The horizon turns golden on the sun’s side.
+- **The river.** Still brown, like the Río de la Plata, but now it has waves, reflects the sky and gets lighter near the 1810 coastline.
+- **The light.** The sun dropped from 36° to 26°: shadows are longer and corners get darker, so the houses have more volume.
+- **Stone and grass.** Up close you can see the courses of the wall, and the fields mix green with dry grass.
+- **The edge of the model.** To the east the land fades into the haze, so the cut is less noticeable.
+
+<figure class="fig">
+  <img src="/img/projects/ciudadela-3d/v55-ciudadela-gate.jpg" alt="The Ciudadela Gate in v55, seen from the bridge: a wall with visible stones, a cloudy sky and long shadows" width="1280" height="800" loading="lazy">
+  <figcaption>The Ciudadela Gate in v55. The pattern of each stone is setting.</figcaption>
+</figure>
+
+In stage 3 I dropped realism because it promised more certainty than there is, and that care still stands. Ink mode keeps its style, and "Sources and method" makes clear that the sky, the reflections, the shadows and the pattern of each stone are *setting*: they don’t represent a documented day or how the wall was actually built.
+
+An old bug turned up along the way. On standard-resolution screens, when the map opened, the ground covered the low houses across half the city. The dirt is drawn slightly in front of the grass so they don’t mix, and from far away that margin was taller than a house. Now it shrinks with distance.
+
 ## What I learned and what’s left
 
 - **The data, in one place.** Fixing the history means editing `data.js`, not touching the 3D.
@@ -182,6 +207,7 @@ What’s still pending:
 
 - the moat on the south front, which in 1810 was unfinished;
 - the location of the San Juan Gate, which the sources disagree on;
+- measuring on phones how smoothly v55 runs, since it asks more of the device;
 - the houses between 1867 and today, which are still an assumed filler because I don’t have a source loaded for those years;
 - the height of today’s buildings that OpenStreetMap doesn’t have, which is assumed;
 - comparing the assumed proportions of the Solís, the Salvo, the Estévez and Thays’s square with open Commons photos.

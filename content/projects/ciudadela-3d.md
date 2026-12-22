@@ -18,6 +18,7 @@ log:
   - { when: "v0.9", text: "La línea de tiempo de 1724 a 2026 y el modo juego.", done: true }
   - { when: "Último tramo", text: "La ciudad entre 1867 y hoy, completada con Overture Maps.", done: true }
   - { when: "v43 a v53", text: "La puerta de entrada: bienvenida, recorrido por San Carlos, carteles, fotos de época y un buscador que lleva.", done: true }
+  - { when: "v54 y v55", text: "El mapa en inglés y la etapa gráfica: cielo, río, luz de tarde y piedra en la muralla.", done: true }
   - { when: "Próximo", text: "El foso del frente sur y la ubicación del Portón de San Juan." }
 ---
 
@@ -25,7 +26,7 @@ Armé una reconstrucción en 3D de Montevideo amurallado hacia 1810 que corre en
 
 Desde el principio me puse una regla que mandó sobre todas las demás: **esto es historia**. Lo que aparece en pantalla es una afirmación sobre el pasado, así que cada pieza dice de dónde sale y qué tan segura es: *documentado*, *aproximado*, *conjetural* o *ambientación*. Lo que no tiene fuente queda marcado como supuesto. Y usé sólo fuentes libres: OpenStreetMap, no Google.
 
-Acá cuento cómo fue, etapa por etapa: el primer 3D realista, el salto al dibujo a tinta, la ciudad catastro por catastro, la línea de tiempo, el modo juego, el tramo que llena la ciudad entre 1867 y hoy, y por último cómo se entra.
+Acá cuento cómo fue, etapa por etapa: el primer 3D realista, el salto al dibujo a tinta, la ciudad catastro por catastro, la línea de tiempo, el modo juego, el tramo que llena la ciudad entre 1867 y hoy, cómo se entra y, por último, la etapa gráfica.
 
 ## Etapa 1: el primer 3D, realista (v0.1 a v0.4)
 
@@ -169,6 +170,30 @@ Con la ciudad armada, faltaba lo más simple y lo que más se nota: cómo se ent
 
 </div>
 
+## Etapa 9: cielo, río y luz (v54 y v55)
+
+La v54 sumó el mapa en inglés, con los nombres históricos en español. En la v55 volví sobre lo que se ve: la versión pintada tenía un cielo beige liso, un río que parecía cemento y sombras grises. Quería que tuviera más impacto.
+
+<figure class="fig">
+  <img src="/img/projects/ciudadela-3d/v55-opening-view.jpg" alt="La vista con la que abre el mapa, antes y después de la v55: a la izquierda, cielo beige y agua gris; a la derecha, cielo celeste, río pardo con la orilla clara y luz de tarde sobre los techos" width="1280" height="800" loading="lazy">
+  <figcaption>La vista con la que abre el mapa: antes a la izquierda, la v55 a la derecha.</figcaption>
+</figure>
+
+- **El cielo.** Tiene nubes y luz de tarde. El horizonte se vuelve dorado del lado del sol.
+- **El río.** Sigue pardo, como el Río de la Plata, pero ahora tiene olas, refleja el cielo y se aclara cerca de la costa de 1810.
+- **La luz.** El sol bajó de 36° a 26°: las sombras son más largas y los rincones se oscurecen, así que las casas tienen más volumen.
+- **La piedra y el pasto.** De cerca se ven las hiladas de la muralla, y el campo mezcla verde con pasto seco.
+- **El borde del modelo.** Hacia el este el terreno se pierde en la bruma, en lugar de notarse tanto el corte.
+
+<figure class="fig">
+  <img src="/img/projects/ciudadela-3d/v55-ciudadela-gate.jpg" alt="La Puerta de la Ciudadela en la v55, vista desde el puente: muralla con las piedras a la vista, cielo con nubes y sombras largas" width="1280" height="800" loading="lazy">
+  <figcaption>La Puerta de la Ciudadela en la v55. El dibujo de cada piedra es ambientación.</figcaption>
+</figure>
+
+En la etapa 3 dejé el realismo porque prometía más certeza de la que hay, y ese cuidado sigue. El modo tinta conserva su estilo, y «Fuentes y método» aclara que el cielo, los reflejos, las sombras y el dibujo de cada piedra son *ambientación*: no representan un día documentado ni cómo estaba armado el muro.
+
+De paso apareció un error viejo. En pantallas de resolución común, al abrir el mapa, el suelo tapaba las casas bajas de media ciudad. La tierra se dibuja apenas por delante del pasto para que no se mezclen, y de lejos ese margen era más alto que una casa. Ahora se achica con la distancia.
+
 ## Lo que aprendí y lo que falta
 
 - **Los datos, en un solo lugar.** Corregir la historia es editar `data.js`, no tocar el 3D.
@@ -180,6 +205,7 @@ Lo que queda pendiente:
 
 - el foso del frente sur, que en 1810 estaba sin terminar;
 - la ubicación del Portón de San Juan, que las fuentes discuten;
+- medir en teléfonos la fluidez de la v55, que le pide más al equipo;
 - las casas entre 1867 y hoy, que siguen siendo un relleno supuesto porque no tengo fuente cargada para esos años;
 - la altura de los edificios de hoy que OpenStreetMap no tiene, que es supuesta;
 - comparar las proporciones supuestas del Solís, el Salvo, el Estévez y la plaza de Thays con fotos libres de Commons.
