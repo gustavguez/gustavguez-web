@@ -51,6 +51,9 @@ export const ANGULAR_MVD_STATS: { value: string; label: T }[] = [
 // Próximas charlas. Cuando no hay ninguna, la página muestra la invitación a organizadores.
 export const UPCOMING_TALKS: { title: T; date: T; event: string; url: string }[] = [];
 
+// Mi lista pública de X con los Google Developer Experts de Angular. Se muestra en /angular/. Vacío = no se muestra.
+export const ANGULAR_GDE_LIST = 'https://x.com/i/lists/2134995688370868328';
+
 // Open source relacionado con Angular. Se muestra en /angular/.
 export const ANGULAR_OSS: { name: string; url: string; desc: T; year: string }[] = [];
 
