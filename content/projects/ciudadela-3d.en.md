@@ -18,7 +18,7 @@ log:
   - { when: "v0.9", text: "The timeline from 1724 to 2026 and game mode.", done: true }
   - { when: "Last stretch", text: "The city between 1867 and today, filled in with Overture Maps.", done: true }
   - { when: "v43 to v53", text: "The front door: a welcome screen, a tour down San Carlos, labels, period photos and a search that takes you there.", done: true }
-  - { when: "v54 and v55", text: "The map in English and the visual stage: sky, river, afternoon light and stone on the walls.", done: true }
+  - { when: "v54 and v55", text: "The map in English and, with Claude Opus 5.6, the visual stage: sky, river, afternoon light and stone on the walls.", done: true }
   - { when: "Next", text: "The moat on the south front and the location of the San Juan Gate." }
 ---
 
@@ -174,7 +174,7 @@ With the city built, the simplest and most noticeable thing was missing: how you
 
 ## Stage 9: sky, river and light (v54 and v55)
 
-v54 added the map in English, keeping historical names in Spanish. In v55 I went back to what you see: the painted version had a flat beige sky, a river that looked like concrete and grey shadows. I wanted it to have more impact.
+v54 added the map in English, keeping historical names in Spanish. v55 took advantage of the release of Claude Opus 5.6: I asked it to improve the map’s graphics, to give them more impact, and to show me a before and after. It started from a painted version with a flat beige sky, a river that looked like concrete and grey shadows.
 
 <figure class="fig">
   <img src="/img/projects/ciudadela-3d/v55-opening-view.jpg" alt="The map’s opening view before and after v55: on the left, beige sky and grey water; on the right, blue sky, a brown river with a lighter shoreline and afternoon light on the rooftops" width="1280" height="800" loading="lazy">

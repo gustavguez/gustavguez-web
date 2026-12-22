@@ -18,7 +18,7 @@ log:
   - { when: "v0.9", text: "La línea de tiempo de 1724 a 2026 y el modo juego.", done: true }
   - { when: "Último tramo", text: "La ciudad entre 1867 y hoy, completada con Overture Maps.", done: true }
   - { when: "v43 a v53", text: "La puerta de entrada: bienvenida, recorrido por San Carlos, carteles, fotos de época y un buscador que lleva.", done: true }
-  - { when: "v54 y v55", text: "El mapa en inglés y la etapa gráfica: cielo, río, luz de tarde y piedra en la muralla.", done: true }
+  - { when: "v54 y v55", text: "El mapa en inglés y, con Claude Opus 5.6, la etapa gráfica: cielo, río, luz de tarde y piedra en la muralla.", done: true }
   - { when: "Próximo", text: "El foso del frente sur y la ubicación del Portón de San Juan." }
 ---
 
@@ -172,7 +172,7 @@ Con la ciudad armada, faltaba lo más simple y lo que más se nota: cómo se ent
 
 ## Etapa 9: cielo, río y luz (v54 y v55)
 
-La v54 sumó el mapa en inglés, con los nombres históricos en español. En la v55 volví sobre lo que se ve: la versión pintada tenía un cielo beige liso, un río que parecía cemento y sombras grises. Quería que tuviera más impacto.
+La v54 sumó el mapa en inglés, con los nombres históricos en español. La v55 aprovechó la salida de Claude Opus 5.6: le pedí que mejorara la parte gráfica del mapa, para que tuviera más impacto, y que me mostrara un antes y después. Partía de una versión pintada con un cielo beige liso, un río que parecía cemento y sombras grises.
 
 <figure class="fig">
   <img src="/img/projects/ciudadela-3d/v55-opening-view.jpg" alt="La vista con la que abre el mapa, antes y después de la v55: a la izquierda, cielo beige y agua gris; a la derecha, cielo celeste, río pardo con la orilla clara y luz de tarde sobre los techos" width="1280" height="800" loading="lazy">
