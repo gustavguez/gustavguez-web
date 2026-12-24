@@ -6,7 +6,7 @@ import Talks from '@/components/Talks';
 import PostCard from '@/components/PostCard';
 import PhotoSlides from '@/components/PhotoSlides';
 import { personJsonLd } from '@/lib/seo';
-import { TALKS, COMMUNITIES, ANGULAR_MVD_STATS, ANGULAR_GDE_LIST, ANGULAR_OSS, UPCOMING_TALKS } from '@/lib/site';
+import { TALKS, COMMUNITIES, ANGULAR_MVD_STATS, ANGULAR_X_LISTS, ANGULAR_OSS, UPCOMING_TALKS } from '@/lib/site';
 import { getPosts } from '@/lib/content';
 import { host } from '@/components/Footer';
 import { lp, t, type Locale } from '@/lib/i18n';
@@ -61,13 +61,13 @@ export default function AngularView({ loc }: { loc: Locale }) {
         <div className="hero-cta" style={{ marginTop: 28 }}><a className="btn btn-primary" href="#charla">{d.speakCta}</a></div>
       </div></section>
 
-      {ANGULAR_GDE_LIST && <section id="gde" style={line}><div className="wrap">
-        <div className="sec-head"><span className="eyebrow">{d.gdeEyebrow}</span><h2>{d.gdeH}</h2><p className="lede">{d.gdeLede}</p></div>
-        <div className="xp-community" style={{ marginTop: 0 }}>
+      {ANGULAR_X_LISTS.length > 0 && <section id="gde" style={line}><div className="wrap">
+        <div className="sec-head"><span className="eyebrow">{d.listsEyebrow}</span><h2>{d.listsH}</h2><p className="lede">{d.listsLede}</p></div>
+        {ANGULAR_X_LISTS.map((l, i) => <div className="xp-community" key={l.url} style={i === 0 ? { marginTop: 0 } : undefined}>
           <span className="xp-community-logo"><svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4 5.5-6.4Zm-1.2 17.9h1.9L7.1 4.2H5.1l11.9 16Z" /></svg></span>
-          <div className="xp-community-txt"><span className="mono" style={{ color: 'var(--dim)' }}>{d.gdeCardK}</span><h3>{d.gdeCardH}</h3><p>{d.gdeCardP}</p></div>
-          <a className="co-link" href={ext(ANGULAR_GDE_LIST)} target="_blank" rel="noopener">{d.gdeGo} ↗</a>
-        </div>
+          <div className="xp-community-txt"><span className="mono" style={{ color: 'var(--dim)' }}>{l.by[loc]}</span><h3>{l.name}</h3><p>{l.desc[loc]}</p></div>
+          <a className="co-link" href={ext(l.url)} target="_blank" rel="noopener">{d.listsGo} ↗</a>
+        </div>)}
       </div></section>}
 
       {posts.length > 0 && <section id="articulos" style={line}><div className="wrap">

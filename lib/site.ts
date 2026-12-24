@@ -51,8 +51,11 @@ export const ANGULAR_MVD_STATS: { value: string; label: T }[] = [
 // Próximas charlas. Cuando no hay ninguna, la página muestra la invitación a organizadores.
 export const UPCOMING_TALKS: { title: T; date: T; event: string; url: string }[] = [];
 
-// Mi lista pública de X con los Google Developer Experts de Angular. Se muestra en /angular/. Vacío = no se muestra.
-export const ANGULAR_GDE_LIST = 'https://x.com/i/lists/2134995688370868328';
+// Listas de X para seguir a gente de Angular. Se muestran en /angular/. Sin ninguna, la sección no aparece.
+export const ANGULAR_X_LISTS: { name: string; url: string; by: T; desc: T }[] = [
+  { name: 'Angular GDEs', url: 'https://x.com/i/lists/2134995688370868328', by: { en: 'My list', es: 'Mi lista' }, desc: { en: 'The Google Developer Experts: people Google recognizes for what they know and what they share. I put this list together to keep up with what they post.', es: 'Los Google Developer Experts: gente que Google reconoce por lo que sabe y por lo que comparte. Armé esta lista para estar al día con lo que publican.' } },
+  { name: 'Angular Hispano', url: 'https://x.com/i/lists/1351506586880061440', by: { en: 'From the community', es: 'De la comunidad' }, desc: { en: 'The list from the Spanish-speaking Angular community. It already has quite a few followers.', es: 'La lista de la comunidad de Angular en español. Ya la siguen varios.' } },
+];
 
 // Open source relacionado con Angular. Se muestra en /angular/.
 export const ANGULAR_OSS: { name: string; url: string; desc: T; year: string }[] = [];
