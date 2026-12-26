@@ -19,13 +19,14 @@ log:
   - { when: "Último tramo", text: "La ciudad entre 1867 y hoy, completada con Overture Maps.", done: true }
   - { when: "v43 a v53", text: "La puerta de entrada: bienvenida, recorrido por San Carlos, carteles, fotos de época y un buscador que lleva.", done: true }
   - { when: "v54 y v55", text: "El mapa en inglés y, con Claude Opus 5.6, la etapa gráfica: cielo, río, luz de tarde y piedra en la muralla.", done: true }
+  - { when: "v56", text: "Tu esquina en 1810: ponés una dirección de Ciudad Vieja y ves qué había ahí.", done: true }
 ---
 
 Armé una reconstrucción en 3D de Montevideo amurallado hacia 1810 que corre en el navegador, sin instalar nada. Está la Ciudadela, las murallas, las calles con sus nombres coloniales y las casas, todo dibujado a tinta como un plano de época. Se puede sobrevolar, caminar por las calles, mover los años hasta hoy y jugar a encontrar personajes de la historia.
 
 Desde el principio me puse una regla que mandó sobre todas las demás: **esto es historia**. Lo que aparece en pantalla es una afirmación sobre el pasado, así que cada pieza dice de dónde sale y qué tan segura es: *documentado*, *aproximado*, *conjetural* o *ambientación*. Lo que no tiene fuente queda marcado como supuesto. Y usé sólo fuentes libres: OpenStreetMap, no Google.
 
-Acá cuento cómo fue, etapa por etapa: el primer 3D realista, el salto al dibujo a tinta, la ciudad catastro por catastro, la línea de tiempo, el modo juego, el tramo que llena la ciudad entre 1867 y hoy, cómo se entra y, por último, la etapa gráfica.
+Acá cuento cómo fue, etapa por etapa: el primer 3D realista, el salto al dibujo a tinta, la ciudad catastro por catastro, la línea de tiempo, el modo juego, el tramo que llena la ciudad entre 1867 y hoy, cómo se entra, la etapa gráfica y, por último, un buscador para ver qué había en tu esquina.
 
 ## Etapa 1: el primer 3D, realista (v0.1 a v0.4)
 
@@ -192,6 +193,20 @@ La v54 sumó el mapa en inglés, con los nombres históricos en español. La v55
 En la etapa 3 dejé el realismo porque prometía más certeza de la que hay, y ese cuidado sigue. El modo tinta conserva su estilo, y «Fuentes y método» aclara que el cielo, los reflejos, las sombras y el dibujo de cada piedra son *ambientación*: no representan un día documentado ni cómo estaba armado el muro.
 
 De paso apareció un error viejo. En pantallas de resolución común, al abrir el mapa, el suelo tapaba las casas bajas de media ciudad. La tierra se dibuja apenas por delante del pasto para que no se mezclen, y de lejos ese margen era más alto que una casa. Ahora se achica con la distancia.
+
+## Etapa 10: tu esquina en 1810 (v56)
+
+Hasta acá el mapa mostraba la ciudad entera. Ahora también se puede empezar por un lugar propio: en [Tu esquina en 1810](https://ciudadela.gustavguez.com/esquina/) ponés una dirección o una esquina de Ciudad Vieja, el mapa vuela hasta ahí y te cuenta qué había.
+
+<figure class="fig">
+  <img src="/img/projects/ciudadela-3d/v56-your-corner.jpg" alt="La misma vista de la Plaza Matriz en el mapa 3D: a la izquierda hacia 1810, de tierra, con la feria y la Matriz en obra; a la derecha en 2026, con árboles y edificios" width="1200" height="630" loading="lazy">
+  <figcaption>La misma vista de la Plaza Matriz, hacia 1810 y en 2026.</figcaption>
+</figure>
+
+- **Qué te dice.** Cómo se llamaba tu calle, si quedaba adentro o afuera de la muralla y qué tenías cerca. En [Rincón 681](https://ciudadela.gustavguez.com/esquina/#rincon-681) pasaba la muralla, y todavía quedan restos. En la [Rambla 25 de Agosto 218](https://ciudadela.gustavguez.com/esquina/#rambla-25-de-agosto-218) había agua: era la bahía.
+- **Qué no te dice.** Quién vivía en tu puerta ni qué casa había en tu número. No tengo un registro casa por casa de 1810, así que las casas son supuestas y cada frase aclara qué tan segura es.
+- **De dónde salen los números.** Son los oficiales de Montevideo, con licencia de datos abiertos. Si el número que buscás no figura, usa el más cercano de la misma vereda y te avisa.
+- **El antes y el ahora.** Al final arma una imagen con la misma vista en 1810 y en 2026, para descargar o compartir.
 
 ## Lo que aprendí
 

@@ -19,6 +19,7 @@ log:
   - { when: "Last stretch", text: "The city between 1867 and today, filled in with Overture Maps.", done: true }
   - { when: "v43 to v53", text: "The front door: a welcome screen, a tour down San Carlos, labels, period photos and a search that takes you there.", done: true }
   - { when: "v54 and v55", text: "The map in English and, with Claude Opus 5.6, the visual stage: sky, river, afternoon light and stone on the walls.", done: true }
+  - { when: "v56", text: "Your corner in 1810: type an address in Ciudad Vieja and see what was there.", done: true }
 ---
 
 <!-- Versión en inglés de ciudadela-3d.md. Si cambiás uno, acordate de actualizar el otro. -->
@@ -27,7 +28,7 @@ I built a 3D reconstruction of walled Montevideo around 1810 that runs in the br
 
 From the start I set myself one rule that ruled over all the others: **this is history**. Whatever shows up on screen is a claim about the past, so every piece says where it comes from and how sure it is: *documented*, *approximate*, *conjectural* or *setting*. Anything without a source is marked as assumed. And I only used open sources: OpenStreetMap, not Google.
 
-Here’s how it went, stage by stage: the first realistic 3D, the jump to ink drawing, the city one cadastre at a time, the timeline, game mode, the stretch that fills the city between 1867 and today, how you get in and, finally, the visual stage.
+Here’s how it went, stage by stage: the first realistic 3D, the jump to ink drawing, the city one cadastre at a time, the timeline, game mode, the stretch that fills the city between 1867 and today, how you get in, the visual stage and, finally, a search to see what stood at your corner.
 
 ## Stage 1: the first 3D, realistic (v0.1 to v0.4)
 
@@ -194,6 +195,20 @@ v54 added the map in English, keeping historical names in Spanish. v55 took adva
 In stage 3 I dropped realism because it promised more certainty than there is, and that care still stands. Ink mode keeps its style, and "Sources and method" makes clear that the sky, the reflections, the shadows and the pattern of each stone are *setting*: they don’t represent a documented day or how the wall was actually built.
 
 An old bug turned up along the way. On standard-resolution screens, when the map opened, the ground covered the low houses across half the city. The dirt is drawn slightly in front of the grass so they don’t mix, and from far away that margin was taller than a house. Now it shrinks with distance.
+
+## Stage 10: your corner in 1810 (v56)
+
+Until now the map showed the whole city. Now you can also start from a place of your own: in [Your corner in 1810](https://ciudadela.gustavguez.com/en/your-corner/) you type an address or a corner in Ciudad Vieja, the map flies there and tells you what was there.
+
+<figure class="fig">
+  <img src="/img/projects/ciudadela-3d/v56-your-corner.jpg" alt="The same view of Plaza Matriz in the 3D map: on the left around 1810, a dirt square with the market and the Matriz under construction; on the right in 2026, with trees and buildings" width="1200" height="630" loading="lazy">
+  <figcaption>The same view of Plaza Matriz, around 1810 and in 2026.</figcaption>
+</figure>
+
+- **What it tells you.** What your street was called, whether it was inside or outside the wall and what was nearby. The wall ran through [Rincón 681](https://ciudadela.gustavguez.com/en/your-corner/#rincon-681), and there are still remains. At [Rambla 25 de Agosto 218](https://ciudadela.gustavguez.com/en/your-corner/#rambla-25-de-agosto-218) there was water: it was the bay.
+- **What it doesn’t tell you.** Who lived at your door or which house stood at your number. I don’t have a house-by-house record for 1810, so the houses are assumed and every sentence says how sure it is.
+- **Where the numbers come from.** They’re Montevideo’s official ones, under an open data license. If the number you’re looking for isn’t listed, it uses the closest one on the same side of the street and lets you know.
+- **Before and after.** At the end it makes an image with the same view in 1810 and in 2026, to download or share.
 
 ## What I learned
 
