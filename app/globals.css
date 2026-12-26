@@ -375,6 +375,10 @@ a.is-locked:hover{border-color:var(--line)!important;transform:none!important;co
 /* elementos ricos del artículo */
 .prose > *,.post-grid-2 > *{min-width:0}
 .prose{min-width:0}
+.prose details.fuentes{border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-size:16px;line-height:1.55}
+.prose details.fuentes summary{cursor:pointer;font-weight:700}
+.prose details.fuentes ul{margin:12px 0 4px;padding-left:18px;display:grid;gap:10px;overflow-wrap:anywhere}
+.prose #fuentes{scroll-margin-top:90px}
 .prose kbd{font-family:var(--f-mono);font-size:.8em;border:1px solid var(--rail);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:var(--surface)}
 .callout{border-radius:8px;padding:16px 18px;display:grid;gap:4px;border:1px solid var(--line);background:var(--surface)}
 .callout b{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}

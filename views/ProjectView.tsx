@@ -51,6 +51,7 @@ export default async function ProjectView({ loc, slug }: { loc: Locale; slug: st
           {p.links.length > 0 && <div className="box"><h4>{d.links}</h4><ul>{p.links.map((l) => (
             <li key={l.label}>{l.url.startsWith('http')
               ? <a href={ext(l.url)} target="_blank" rel="noopener"><b>{l.label}</b> ↗</a>
+              : l.url.startsWith('#') ? <a href={l.url}><b>{l.label}</b> ↓</a>
               : <><b style={{ color: 'var(--fg)' }}>{l.label}</b>&nbsp;<span style={{ color: 'var(--dim)' }}>{l.url}</span></>}</li>
           ))}</ul></div>}
           <div className="box"><h4>{d.stack}</h4><span className="chips">{p.stack.map((x) => <span key={x}>{x}</span>)}</span></div>

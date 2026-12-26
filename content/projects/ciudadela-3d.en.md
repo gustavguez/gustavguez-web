@@ -10,6 +10,7 @@ order: 1                    # el número más bajo aparece primero
 cover: /img/projects/ciudadela-3d/v05-san-carlos-street.jpg   # imagen para compartir el proyecto
 links:
   - { label: Viewer, url: "https://ciudadela.gustavguez.com" }
+  - { label: "All the sources", url: "#fuentes" }
 cta: { label: "Open the 3D viewer", url: "https://ciudadela.gustavguez.com" }   # botón flotante; si no está, usa el primer enlace
 log:
   - { when: "v0.1 to v0.4", text: "The first realistic 3D, with my own textures and the certainty layer.", done: true }
@@ -218,3 +219,112 @@ Until now the map showed the whole city. Now you can also start from a place of 
 - **Look at every change.** I tested every version in the browser with screenshots, and that’s how bugs like the monument floating over the pit of the demolished Ciudadela showed up.
 
 You can explore the viewer at [Walled Montevideo](https://ciudadela.gustavguez.com).
+
+<!-- fuentes:inicio -->
+<h2 id="fuentes">All 73 sources</h2>
+
+These are all the sources behind the map, with the same number they carry on each place’s card. 65 have a link so you can check them. The other 8 are listed without one. Titles and authors appear as they do in the map, mostly in Spanish.
+
+<details class="fuentes">
+<summary>Maps and land registries (20)</summary>
+<ul>
+<li><b>S2</b> Plano de Montevideo Colonial. Principales edificios y fortificaciones (ilustración, firma ilegible)</li>
+<li><b>S3</b> Plano del Montevideo colonial (ilustración a color, libro)</li>
+<li><b>S6</b> Superposición de la Ciudadela sobre el catastro actual</li>
+<li><b>S29</b> <a href="https://pares.mcu.es/ParesBusquedas20/catalogo/description/16839">Plano de la Ciudadela de San Felipe de Montevideo, con vista del frente principal y perfil (Montevideo, 28 de octubre de 1744)</a>. Diego Cardozo; Archivo General de Indias, MP-BUENOS_AIRES,56 (imagen: © Archivos Estatales, PARES)</li>
+<li><b>S37</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/6477">Plano de Montevideo de 1840 (manuscrito, con referencias A-O y nombres de las calles)</a>. Anónimo; fotocopia de un manuscrito de la colección de J. M. Fernández Saldaña (Biblioteca Nacional de Uruguay, D.02.218)</li>
+<li><b>S40</b> Plano Catastro de Montevideo, secciones 1.ª a 4.ª (libros 1 a 4: plano de cada sección, planos de cada manzana y planillas de referencia). Catastro de Juan Capurro (c. 1865-1867)</li>
+<li><b>S41</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5495">Plano de Montevideo en el Río de la Plata ... en que se manifiesta el orden de su defensa (manuscrito)</a>. Anónimo; Biblioteca Nacional, I.01.383 (s. f. (c. 1806-1807: la BN lo fecha «18--»))</li>
+<li><b>S42</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5577">Monte-Video taken by assault, by the British forces ... Jany. 20th 1807</a>. John Luffman (Londres, 17 abr. 1807); Biblioteca Nacional (1807)</li>
+<li><b>S43</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5539">Plano de Montevideo por el coronel de ingenieros D. José M. Reyes</a>. José María Reyes; litografía Oriental, copia del original de la Biblioteca Pública; Biblioteca Nacional (1829)</li>
+<li><b>S44</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5506">Plano topográfico del pueblo de Montevideo</a>. J. M. Castaño, copia del de Bacle y Cía. (Buenos Aires, 1829); Biblioteca Nacional (1829)</li>
+<li><b>S45</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5596">Plano de reforma de la traza de la plaza exterior del Mercado Viejo y de sus adyacencias (proyecto de C. Zucchi, decreto del 28 ene. 1837)</a>. Carlo Zucchi; Biblioteca Nacional (1837)</li>
+<li><b>S46</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5557">Copia del plano topográfico de la Ciudadela con los terrenos y calles que la rodean, abrazando también parte de la nueva población</a>. Dirección General de Obras Públicas (copia fiel del original de su archivo); Biblioteca Nacional (copia del 14 may. 1866 de un original posterior a 1836)</li>
+<li><b>S47</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5522">Plano que demuestra las reformas de la traza de la Ciudad que propone al Superior Gobierno la Comisión Topográfica con respecto al Mercado y sus inmediaciones</a>. Comisión Topográfica; Biblioteca Nacional (hay otra copia en alta resolución, handle 5523) (c. 1860)</li>
+<li><b>S48</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5538">Plano de la Plazoleta de la Ciudadela</a>. Dirección General de Obras Públicas; Biblioteca Nacional (c. 1860)</li>
+<li><b>S49</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5610">Plano topográfico de la ciudad y cercanías de Montevideo en el que se demuestra las posiciones de las fuerzas de la plaza y las del ejército sitiador</a>. Agrimensor Pedro Pico; Biblioteca Nacional (hay versión de 36 MB) (1846)</li>
+<li><b>S50</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5632">Plano de Montevideo, antigua y nueva ciudad</a>. Anónimo; Biblioteca Nacional (versión original de 12 MB) (1848)</li>
+<li><b>S51</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/33802">Colección «Planos Catastrales»: planos de lotes y casas de la «antigua ciudad» (manzanas 4, 16, 23, 29, 36, 61, 72, 86, 105, 108...)</a>. Agrimensores varios; Biblioteca Nacional (1865-1873)</li>
+<li><b>S52</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5566">Plano de la ciudad de Montevideo y sus alrededores hasta el Paso Molino, el camino Larrañaga y el arroyo de los Pocitos</a>. P. D'Albenas (litografía Lemercier) (1867)</li>
+<li><b>S53</b> <a href="https://bibliotecadigital.bibna.gub.uy/jspui/handle/123456789/5588">Último plano de Montevideo ampliado según los datos oficiales...</a>. G. Monegal (Mége y Aubriot) (1877)</li>
+<li><b>S54</b> <a href="https://bibliotecavirtual.defensa.gob.es">Plano de la Ciudad de Montevideo (con «Explicación» de 16 lugares, 26 calles y 22 baterías)</a>. José del Pozo (firmado en Montevideo, marzo de 1812); manuscrito a pluma y acuarela, con sello del Depósito Topográfico de Ingenieros; Archivo General Militar de Madrid, URY-1/3</li>
+</ul>
+</details>
+
+<details class="fuentes">
+<summary>Books and studies (10)</summary>
+<ul>
+<li><b>S9</b> <a href="https://cidadesfortificadas.paginas.ufsc.br/files/2011/03/2010_6sem_palestra_murallas_Baroffio_revisto_02.pdf">Espacio Muralla Abierta (ponencia, VI Seminario de Ciudades Fortificadas, 2010)</a>. Eduardo Baroffio Burastero</li>
+<li><b>S14</b> <a href="https://www.hectortierno.org/DocApuntes/CiudadVieja_Nomeclatura.pdf">Nomenclatura de la Ciudad Vieja (1778-1843)</a>. Héctor Tierno</li>
+<li><b>S18</b> <a href="https://cidadesfortificadas.paginas.ufsc.br/files/2011/03/2005_1sem_palestra_Alvarez_ponencia.pdf">Las fortificaciones de Montevideo (ponencia, I Seminario de Ciudades Fortificadas, 2005)</a>. Álvarez</li>
+<li><b>S19</b> <a href="https://municipioc.montevideo.gub.uy/sites/municipioc/files/300A-Fasciculo03.pdf">Montevideo 300 años, Fascículo 03 (incluye el dibujo de Brambila &quot;Montevideo desde la aguada&quot;, c. 1789-1794)</a>. Municipio C / Intendencia de Montevideo</li>
+<li><b>S27</b> <a href="https://www.americanistas.es/wp-content/uploads/2024/07/s02-006-Luque-Azcona-Emilio-Evolucion-urbana-de-Montevideo-en-el-siglo-XVIII-un-mundo-de-frontera-luchas-y-contrabando-Simposio-de-Medina-1999.pdf">Evolución urbana de Montevideo en el siglo XVIII</a>. Emilio Luque Azcona (1999)</li>
+<li><b>S30</b> <a href="https://www.cipetur.com/index.php/espacio-de-socios/item/344-montevideo-fortificado-%E2%80%9Cde-cubo-a-cubo%E2%80%9D">Montevideo fortificado &quot;de cubo a cubo&quot;</a>. CIPETUR</li>
+<li><b>S31</b> <a href="https://archive.org/stream/montevideo-antiguo-tomo-1-isidoro-de-maria-1957/MONTEVIDEO%20ANTIGUO%20TOMO%201%20%20Isidoro%20de%20Maria%201957_djvu.txt">Montevideo antiguo. Tradiciones y recuerdos (t. 1)</a>. Isidoro De María (1887-95; ed. 1957)</li>
+<li><b>S32</b> <a href="https://archive.org/stream/b30471059/b30471059_djvu.txt">Memoria histórica del Hospital de Caridad de Montevideo</a>. Comisión del Hospital (s. XIX)</li>
+<li><b>S36</b> <a href="https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/documentos/publicaciones/Espacios%20de%20cotidianidad%20al%20sur%20de%20Ciudad%20Vieja.%20Mata%20et%20al.%202020_compressed.pdf">Espacios de cotidianidad al sur de Ciudad Vieja</a>. Mata et al. (2020), MEC</li>
+<li><b>S68</b> <a href="https://montevideoantiguo.net/images/libros/cronologia/Cronologia_de_Montevideo.pdf">Cronología de Montevideo 1724-1990</a>. Intendencia Municipal de Montevideo (1990), copia en Montevideo Antiguo</li>
+</ul>
+</details>
+
+<details class="fuentes">
+<summary>Articles and web pages (26)</summary>
+<ul>
+<li><b>S1</b> <a href="https://www.laizquierdadiario.com.uy/La-Puerta-de-la-Ciudadela">&quot;La Puerta de la Ciudadela&quot; (Monumentos Montevideo)</a>. La Izquierda Diario</li>
+<li><b>S10</b> <a href="https://montevideo.gub.uy/sites/default/files/documentos/caminatour-web.pdf">Caminatour Ciudad Vieja (folleto)</a>. Intendencia de Montevideo</li>
+<li><b>S11</b> <a href="https://en.wikipedia.org/wiki/Gateway_of_the_Citadel">Gateway of the Citadel</a>. Wikipedia (EN)</li>
+<li><b>S12</b> <a href="https://www.xn--lamaana-7za.uy/cultura/280-anos-de-la-construccion-de-la-ciudadela-de-montevideo">280 años de la construcción de la Ciudadela de Montevideo</a>. Daniel Torena, La Mañana (2021)</li>
+<li><b>S13</b> <a href="https://hectortierno.blogspot.com/2013/08/montevideo-amurallada.html">Montevideo amurallada (con nomenclatura colonial y ubicación de cada obra sobre calles actuales)</a>. Héctor Tierno (2013)</li>
+<li><b>S15</b> <a href="http://blogs.montevideo.com.uy/blognoticia_23865_1.html">&quot;Acerca de patrimonios varios&quot;: la Ciudadela (cita el informe de Joseph Antonio de Borja: lado exterior de 70 toesas)</a>. Blog en Montevideo.com.uy (2009)</li>
+<li><b>S16</b> <a href="https://www.montevideoantiguo.net/el-regreso-de-la-puerta-ciudadela/">El regreso de la Puerta de la Ciudadela (cita Mundo Uruguayo nº 2052, 1958: muros de 7 varas de espesor y 11 de alto, foso de 20 varas)</a>. Montevideo Antiguo</li>
+<li><b>S17</b> <a href="https://www.raicesuruguay.com/raices/visitando_mvdantiguo.html">Visitando el Montevideo antiguo (reconstrucción virtual de J. Grompone: muralla de 12 varas)</a>. Revista Raíces</li>
+<li><b>S20</b> <a href="https://mumi.montevideo.gub.uy/complejo-cultural-muralla-abierta/historia-del-predio">Complejo Cultural Muralla Abierta: historia del predio (escarpa y contraescarpa de San Pascual)</a>. MUMI, Intendencia de Montevideo</li>
+<li><b>S21</b> <a href="https://es.wikipedia.org/wiki/Cabildo_de_Montevideo">Cabildo de Montevideo</a>. Wikipedia (ES)</li>
+<li><b>S22</b> <a href="https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_Montevideo">Catedral Metropolitana de Montevideo</a>. Wikipedia (ES)</li>
+<li><b>S23</b> <a href="http://memoriaviva5.blogspot.com/2008/08/la-iglesia-matriz.html">La Iglesia Matriz (historia de la obra, 1790-1804 y torres posteriores)</a>. Blog Memoria Viva (2008)</li>
+<li><b>S24</b> <a href="https://es.wikipedia.org/wiki/Casa_del_Gobernador_(Montevideo)">Casa del Gobernador (Montevideo)</a>. Wikipedia (ES)</li>
+<li><b>S25</b> <a href="https://es.wikipedia.org/wiki/Casa_de_Comedias_(Montevideo)">Casa de Comedias (Montevideo)</a>. Wikipedia (ES)</li>
+<li><b>S26</b> <a href="https://mvdciudadvieja.blogspot.com/2009/06/bovedas.html">Las Bóvedas</a>. Blog Montevideo Ciudad Vieja (2009) y Montevideo Antiguo</li>
+<li><b>S55</b> <a href="http://amigosmuseosanbernardino.blogspot.com/">Iglesia y convento de San Francisco (San Bernardino): fechas de la demolición</a>. Blog Amigos del Museo San Bernardino; Revista Raíces, «Postales del Montevideo colonial» (<a href="https://www.raicesuruguay.com/raices/postales_mvdcolonial.html">another link</a>)</li>
+<li><b>S57</b> <a href="https://es.wikipedia.org/wiki/Monumento_a_Artigas">Monumento a Artigas (artículo) y Monumento a Artigas (Montevideo Antiguo)</a>. Wikipedia en español; Montevideo Antiguo (<a href="https://www.montevideoantiguo.net/monumento-a-artigas/">another link</a>)</li>
+<li><b>S58</b> <a href="https://en.wikipedia.org/wiki/Plaza_Independencia">Plaza Independencia (artículo)</a>. Wikipedia en inglés</li>
+<li><b>S60</b> <a href="https://es.wikipedia.org/wiki/Plaza_Matriz">Plaza Matriz (artículo, sección «Fuente») y Constitution Square</a>. Wikipedia en español y en inglés (<a href="https://en.wikipedia.org/wiki/Constitution_Square,_Montevideo">another link</a>)</li>
+<li><b>S62</b> <a href="https://es.wikipedia.org/wiki/Catedral_Metropolitana_de_Montevideo">Catedral Metropolitana de Montevideo (artículo)</a>. Wikipedia en español</li>
+<li><b>S63</b> <a href="https://www.gub.uy/ministerio-transporte-obras-publicas/comunicacion/publicaciones/cabildo-montevideo">Cabildo de Montevideo (MTOP) y Cabildo de Montevideo (artículo)</a>. Ministerio de Transporte y Obras Públicas; Wikipedia en español (<a href="https://es.wikipedia.org/wiki/Cabildo_de_Montevideo">another link</a>)</li>
+<li><b>S65</b> <a href="https://montevideo.gub.uy/sites/default/files/biblioteca/historiadelaplazaindependencia.pdf">Historia de la Plaza Independencia; Plaza de la Independencia (Inventario Patrimonial Ciudad Vieja); Plaza Independencia (Montevideo) (artículo); M. Montañez, «La memoria de Thays en Montevideo»</a>. Intendencia de Montevideo; Wikipedia en español; Margarita Montañez (CIC-BA) (<a href="https://es.wikipedia.org/wiki/Plaza_Independencia_(Montevideo)">another link 1</a>, <a href="https://digital.cic.gba.gob.ar/bitstreams/4c4b0d2b-d864-4efc-89cf-d1ef717405d1/download">another link 2</a>)</li>
+<li><b>S66</b> <a href="https://montevideo.gub.uy/areas-tematicas/cultura-y-tiempo-libre/teatro-solis">Teatro Solís: Intendencia de Montevideo (cultura e institucional), Inventario del Patrimonio de la Ciudad Vieja, Centro de Fotografía («170 años del Teatro Solís»), Wikipedia</a>. Intendencia de Montevideo; CdF; Wikipedia en español e inglés; F. Robles Cairo (<a href="https://montevideo.gub.uy/sites/default/files/biblioteca/inventariodelpatrimoniodelaciudadvieja-teatrosolis.pdf">another link 1</a>, <a href="https://es.wikipedia.org/wiki/Teatro_Sol%C3%ADs">another link 2</a>)</li>
+<li><b>S67</b> <a href="https://es.wikipedia.org/wiki/Palacio_Salvo">Palacio Salvo: Wikipedia (es, en), Intendencia de Montevideo, Resolución MEC 1144/996, CTBUH, M. Bonicatto</a>. Wikipedia; Intendencia de Montevideo; IMPO; Council on Tall Buildings and Urban Habitat (<a href="https://www.impo.com.uy/bases/resoluciones/1144-1996/1">another link 1</a>, <a href="https://montevideo.gub.uy/areas-tematicas/turismo/palacio-salvo">another link 2</a>)</li>
+<li><b>S69</b> <a href="https://en.wikipedia.org/wiki/Est%C3%A9vez_Palace">Estévez Palace (artículo)</a>. Wikipedia en inglés</li>
+<li><b>S70</b> <a href="https://es.hispanopedia.com/wiki/Puerto_de_Montevideo">Puerto de Montevideo (artículo, copia de Wikipedia en español)</a>. Wikipedia en español (vía Hispanopedia)</li>
+</ul>
+</details>
+
+<details class="fuentes">
+<summary>Photos and engravings (10)</summary>
+<ul>
+<li><b>S4</b> Fotografía &quot;Entrada del Mercado Viejo&quot;, 1868</li>
+<li><b>S5</b> Fotografía actual de la Puerta (Plaza Independencia)</li>
+<li><b>S7</b> Dibujo: el mercado visto desde el mirador de Juan M. Pérez</li>
+<li><b>S8</b> Fotos de la Puerta en la Escuela de Artes y Oficios (1892-1959)</li>
+<li><b>S28</b> <a href="https://archive.org/details/picturesqueillus00vida">Picturesque Illustrations of Buenos Ayres and Monte Video</a>. Emeric Essex Vidal (1820)</li>
+<li><b>S38</b> <a href="https://cdf.montevideo.gub.uy/catalogo">Demolición del Mercado Viejo (la Ciudadela), foto 0873FMHB</a>. Centro de Fotografía de Montevideo (CdF), Grupo de Series Históricas</li>
+<li><b>S39</b> <a href="https://cdf.montevideo.gub.uy/catalogo">Maqueta de la Ciudadela, foto 0341FMHA</a>. Centro de Fotografía de Montevideo (CdF), Grupo de Series Históricas</li>
+<li><b>S59</b> <a href="https://commons.wikimedia.org/wiki/Category:Monumento_a_Artigas">Fotos del Monumento a Artigas y del Mausoleo (Wikimedia Commons)</a>. Felipe Restrepo Acosta (2016) y Mike Peel (2023), en Wikimedia Commons</li>
+<li><b>S61</b> <a href="https://commons.wikimedia.org/wiki/Category:Plaza_Constitución,_Montevideo">Fotos de la Plaza Constitución, la Catedral, el Cabildo y la fuente (Wikimedia Commons)</a>. Varios autores, en Wikimedia Commons</li>
+<li><b>S72</b> <a href="https://commons.wikimedia.org/wiki/Category:Images_from_Centro_de_Fotograf%C3%ADa_de_Montevideo">Fotografías y grabados de época de Montevideo (1857-1954), en las fichas de los lugares</a>. Centro de Fotografía de Montevideo (CdF) y Biblioteca Nacional, vía Wikimedia Commons</li>
+</ul>
+</details>
+
+<details class="fuentes">
+<summary>Open data and code (7)</summary>
+<ul>
+<li><b>S33</b> <a href="https://github.com/mormonnegro/baires-interactivo">Buenos Aires, de 1867 a 1950 (visor 3D del plano topográfico de 1867; código MIT)</a>. @mormonnegro</li>
+<li><b>S34</b> <a href="https://github.com/maxm/mvdgis">Calles de Montevideo (cartografía de la Intendencia de Montevideo, pasada a formato OpenStreetMap en 2010)</a>. Intendencia de Montevideo; conversión del usuario de GitHub maxm</li>
+<li><b>S35</b> <a href="https://github.com/liber-dovat/mapa-topologico">Curvas de nivel de Montevideo cada 2 m (GeoJSON)</a>. liber-dovat (github.com/liber-dovat/mapa-topologico, 2016)</li>
+<li><b>S56</b> <a href="https://www.openstreetmap.org/copyright">Edificios de OpenStreetMap (Centro y Ciudad Vieja de Montevideo)</a>. © colaboradores de OpenStreetMap</li>
+<li><b>S64</b> <a href="https://docs.overturemaps.org/guides/buildings/">Overture Maps, tema buildings (release 2026-11-18.0)</a>. Overture Maps Foundation; datos de OpenStreetMap, Microsoft ML Buildings y Google Open Buildings</li>
+<li><b>S71</b> <a href="https://www.openstreetmap.org/relation/2747806">OpenStreetMap: el puerto de Montevideo (grúas, tanques, escollera, muelle, cinta y vías)</a>. Colaboradores de OpenStreetMap (licencia ODbL)</li>
+<li><b>S73</b> <a href="https://catalogodatos.gub.uy/dataset/ide-direcciones-geograficas-del-uruguay">Direcciones oficiales de Montevideo (números de puerta)</a>. Intendencia de Montevideo e Infraestructura de Datos Espaciales del Uruguay, vía OpenAddresses y Overture Maps (release 2026-12-16.0)</li>
+</ul>
+</details>
+<!-- fuentes:fin -->
