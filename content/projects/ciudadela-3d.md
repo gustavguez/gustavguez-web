@@ -19,7 +19,6 @@ log:
   - { when: "Último tramo", text: "La ciudad entre 1867 y hoy, completada con Overture Maps.", done: true }
   - { when: "v43 a v53", text: "La puerta de entrada: bienvenida, recorrido por San Carlos, carteles, fotos de época y un buscador que lleva.", done: true }
   - { when: "v54 y v55", text: "El mapa en inglés y, con Claude Opus 5.6, la etapa gráfica: cielo, río, luz de tarde y piedra en la muralla.", done: true }
-  - { when: "Próximo", text: "El foso del frente sur y la ubicación del Portón de San Juan." }
 ---
 
 Armé una reconstrucción en 3D de Montevideo amurallado hacia 1810 que corre en el navegador, sin instalar nada. Está la Ciudadela, las murallas, las calles con sus nombres coloniales y las casas, todo dibujado a tinta como un plano de época. Se puede sobrevolar, caminar por las calles, mover los años hasta hoy y jugar a encontrar personajes de la historia.
@@ -194,20 +193,11 @@ En la etapa 3 dejé el realismo porque prometía más certeza de la que hay, y e
 
 De paso apareció un error viejo. En pantallas de resolución común, al abrir el mapa, el suelo tapaba las casas bajas de media ciudad. La tierra se dibuja apenas por delante del pasto para que no se mezclen, y de lejos ese margen era más alto que una casa. Ahora se achica con la distancia.
 
-## Lo que aprendí y lo que falta
+## Lo que aprendí
 
 - **Los datos, en un solo lugar.** Corregir la historia es editar `data.js`, no tocar el 3D.
 - **Decir qué es supuesto.** La capa de certeza y la ficha de cada lugar me permitieron mostrar una ciudad entera sin fingir que sé todo.
 - **Aprender de un proyecto parecido.** El visor de Buenos Aires me ahorró meses de prueba y error en el dibujo.
 - **Mirar cada cambio.** Probé cada versión en el navegador con capturas, y así aparecieron errores como el monumento flotando sobre el pozo de la Ciudadela demolida.
-
-Lo que queda pendiente:
-
-- el foso del frente sur, que en 1810 estaba sin terminar;
-- la ubicación del Portón de San Juan, que las fuentes discuten;
-- medir en teléfonos la fluidez de la v55, que le pide más al equipo;
-- las casas entre 1867 y hoy, que siguen siendo un relleno supuesto porque no tengo fuente cargada para esos años;
-- la altura de los edificios de hoy que OpenStreetMap no tiene, que es supuesta;
-- comparar las proporciones supuestas del Solís, el Salvo, el Estévez y la plaza de Thays con fotos libres de Commons.
 
 Podés recorrer el visor en [Montevideo amurallado](https://ciudadela.gustavguez.com).

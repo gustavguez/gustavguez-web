@@ -19,7 +19,6 @@ log:
   - { when: "Last stretch", text: "The city between 1867 and today, filled in with Overture Maps.", done: true }
   - { when: "v43 to v53", text: "The front door: a welcome screen, a tour down San Carlos, labels, period photos and a search that takes you there.", done: true }
   - { when: "v54 and v55", text: "The map in English and, with Claude Opus 5.6, the visual stage: sky, river, afternoon light and stone on the walls.", done: true }
-  - { when: "Next", text: "The moat on the south front and the location of the San Juan Gate." }
 ---
 
 <!-- Versión en inglés de ciudadela-3d.md. Si cambiás uno, acordate de actualizar el otro. -->
@@ -196,20 +195,11 @@ In stage 3 I dropped realism because it promised more certainty than there is, a
 
 An old bug turned up along the way. On standard-resolution screens, when the map opened, the ground covered the low houses across half the city. The dirt is drawn slightly in front of the grass so they don’t mix, and from far away that margin was taller than a house. Now it shrinks with distance.
 
-## What I learned and what’s left
+## What I learned
 
 - **The data, in one place.** Fixing the history means editing `data.js`, not touching the 3D.
 - **Say what’s assumed.** The certainty layer and each place’s card let me show a whole city without pretending I know everything.
 - **Learn from a similar project.** The Buenos Aires viewer saved me months of trial and error on the drawing.
 - **Look at every change.** I tested every version in the browser with screenshots, and that’s how bugs like the monument floating over the pit of the demolished Ciudadela showed up.
-
-What’s still pending:
-
-- the moat on the south front, which in 1810 was unfinished;
-- the location of the San Juan Gate, which the sources disagree on;
-- measuring on phones how smoothly v55 runs, since it asks more of the device;
-- the houses between 1867 and today, which are still an assumed filler because I don’t have a source loaded for those years;
-- the height of today’s buildings that OpenStreetMap doesn’t have, which is assumed;
-- comparing the assumed proportions of the Solís, the Salvo, the Estévez and Thays’s square with open Commons photos.
 
 You can explore the viewer at [Walled Montevideo](https://ciudadela.gustavguez.com).
